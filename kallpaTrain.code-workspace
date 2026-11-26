@@ -1,0 +1,24 @@
+{
+  "folders": [
+    {
+      "name": "kallpaTrain (Docs & Infra)",
+      "path": "."
+    },
+    {
+      "name": "backend (FastAPI)",
+      "path": "backend"
+    },
+    {
+      "name": "app (Flutter)",
+      "path": "app"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.git": true,
+      "**/__pycache__": true,
+      "**/.venv": true
+    },
+    "python.defaultInterpreterPath": "${workspaceFolder:backend (FastAPI)}/.venv/Scripts/python.exe"
+  }
+}

@@ -1,0 +1,15 @@
+# Repositorios independientes anidados
+backend/
+app/
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
