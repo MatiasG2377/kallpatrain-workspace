@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-11-26T20:00:23.261Z",
+        "reason": "Stitch project 14220815807116685334 designTheme defines Plus Jakarta Sans as official bodyFontFamily"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>KallpaTrain™ — Brand Identity &amp; Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #0E0E10;
+      --surface: #131315;
+      --card-low: #1B1B1D;
+      --card-high: #242428;
+      --border: #2C2C31;
+      --border-strong: #39393B;
+      --flame: #FF5A1F;
+      --flame-text: #FF8A60;
+      --ember: #FF4500;
+      --amber: #FFB800;
+      --text: #FFFFFF;
+      --text-sec: #D4D4D8;
+      --text-muted: #A1A1AA;
+      --success: #22C55E;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --info: #38BDF8;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 13mm 15mm 12mm 15mm;
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    .cover-page {
+      background: var(--canvas);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--flame-text);
+    }
+
+    .page-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', 'Segoe UI', sans-serif;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.04;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-sec);
+      font-size: 13px;
+      margin: 0 0 14px 0;
+      max-width: 640px;
+    }
+
+    .accent { color: var(--flame-text); }
+    .amber { color: var(--amber); }
+
+    .card {
+      background: var(--card-low);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .card-high {
+      background: var(--card-high);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: #241916;
+      color: var(--flame-text);
+      border: 1px solid var(--flame);
+    }
+
+    .pill-amber {
+      background: #231E12;
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Cover specifics — crisp architectural layout */
+    .cover-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .cover-rule {
+      width: 56px;
+      height: 4px;
+      background: var(--flame);
+    }
+
+    .cover-lockup {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .cover-lockup img {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .meta-box {
+      background: var(--card-low);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .meta-box .k {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .meta-box .v {
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--amber);
+    }
+
+    td { color: #E4E4E7; }
+
+    /* Swatches */
+    .swatch {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card-low);
+    }
+
+    .swatch-color {
+      height: 46px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .swatch-info {
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .swatch-info strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .swatch-info span {
+      color: var(--text-sec);
+      font-size: 12px;
+    }
+
+    .ratio-bar {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      height: 34px;
+      border-radius: 8px;
+      background: #0B0B0D;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    .ratio-60 { width: 60%; border-radius: 5px; background: #131315; display: flex; align-items: center; justify-content: center; padding: 0 8px; font-size: 12px; font-family: 'JetBrains Mono', monospace; color: var(--text-sec); }
+    .ratio-30 { width: 30%; border-radius: 5px; background: #242428; display: flex; align-items: center; justify-content: center; padding: 0 8px; font-size: 12px; font-family: 'JetBrains Mono', monospace; color: var(--text); }
+    .ratio-10 { width: 10%; border-radius: 5px; background: #FF5A1F; display: flex; align-items: center; justify-content: center; padding: 0 6px; font-size: 12px; font-family: 'JetBrains Mono', monospace; color: #0E0E10; font-weight: 800; }
+
+    /* Logo grid */
+    .logo-box {
+      background: var(--card-low);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+    }
+
+    .logo-stage {
+      height: 84px;
+      border-radius: 8px;
+      background: #0B0B0D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .logo-stage.light {
+      background: #F4F4F5;
+      border-color: #D4D4D8;
+    }
+
+    .logo-stage img {
+      max-width: 100%;
+      max-height: 68px;
+      object-fit: contain;
+    }
+
+    .logo-cap strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 12.5px;
+    }
+
+    .logo-cap span {
+      color: var(--text-sec);
+      font-size: 12px;
+    }
+
+    /* Typography specimens */
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .outfit { font-family: 'Outfit', sans-serif; }
+    .jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* UI Mock components */
+    .ui-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: var(--flame);
+      color: #0E0E10;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .ui-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      color: #FFFFFF;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .ui-chip {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #242428;
+      color: #D4D4D8;
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .ui-chip.active {
+      background: #241916;
+      color: var(--flame-text);
+      border: 1px solid var(--flame);
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #242428;
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--flame);
+    }
+
+    .stepper-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #1B1B1D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .code-block {
+      background: #0B0B0D;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.2px;
+      line-height: 1.55;
+      color: #E4E4E7;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    ul.clean {
+      margin: 4px 0 0 0;
+      padding-left: 16px;
+    }
+    ul.clean li {
+      margin: 4px 0;
+      color: #D4D4D8;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: PORTADA ==================== -->
+<section class="page cover-page">
+  <div class="topbar">
+    <span class="eyebrow">KALLPATRAIN™ · BRAND BOOK v1.0</span>
+    <span class="page-tag">SISTEMA VISUAL · MAGMA &amp; FUEGO</span>
+  </div>
+
+  <div class="cover-center">
+    <div class="cover-rule"></div>
+
+    <div class="cover-lockup">
+      <img src="assets/app-icon-squircle.svg" alt="KallpaTrain App Icon" />
+      <div>
+        <h1>Kallpa<span style="color:var(--flame);">Train</span></h1>
+        <p style="margin:8px 0 0 0; color:var(--text-sec); font-size:15px; max-width:480px;">
+          Entrenamiento híbrido de <strong style="color:#fff">Fuerza, Running y Readaptación</strong> guiado por datos reales, control de carga e inteligencia artificial.
+        </p>
+      </div>
+    </div>
+
+    <div class="card" style="padding:18px; border-color: var(--border-strong);">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:18px;">
+        <img src="assets/logo-horizontal.svg" alt="KallpaTrain Horizontal" style="height:70px;" />
+        <div style="text-align:right;">
+          <div class="eyebrow" style="color:var(--amber);">Origen Etimológico</div>
+          <div style="font-family:'Outfit',sans-serif; font-size:16px; font-weight:700; margin-top:2px;">
+            “Kallpa” (Quechua)
+          </div>
+          <div style="color:var(--text-sec); font-size:12px; max-width:250px;">
+            Fuerza vital, energía cinética y resistencia sostenida bajo disciplina.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-meta">
+      <div class="meta-box">
+        <div class="k">Sistema Cromático</div>
+        <div class="v accent">Magma &amp; Fuego</div>
+      </div>
+      <div class="meta-box">
+        <div class="k">Acento Primario</div>
+        <div class="v mono">#FF5A1F</div>
+      </div>
+      <div class="meta-box">
+        <div class="k">Tipografía Base</div>
+        <div class="v">Outfit + Jakarta</div>
+      </div>
+      <div class="meta-box">
+        <div class="k">Plataforma Target</div>
+        <div class="v">Flutter · Dark OLED</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>KALLPATRAIN · HYBRID ATHLETICS SYSTEM</span>
+    <span>01 / 07</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2: ESENCIA, POSICIONAMIENTO Y VOZ ==================== -->
+<section class="page">
+  <div>
+    <div class="topbar">
+      <span class="eyebrow">01 · ESTRATEGIA Y PERSONALIDAD</span>
+      <span class="page-tag">POSICIONAMIENTO · VOZ Y TONO</span>
+    </div>
+
+    <h2>Esencia de Marca &amp; <span class="accent">Voz</span></h2>
+    <p class="subtitle">
+      KallpaTrain combina telemetría deportiva precisa con un acompañamiento cercano, seguro y basado en biomecánica para atletas híbridos.
+    </p>
+
+    <div class="grid-3" style="margin-bottom:12px;">
+      <div class="card">
+        <span class="pill" style="margin-bottom:8px;">Pilar 01</span>
+        <h3>Precisión Cinética</h3>
+        <p style="margin:0; color:var(--text-sec); font-size:12px;">
+          Claridad visual instantánea durante series pesadas o intervalos de running. Cero ruido decorativo: cada número (ritmo, RPE, kg, bpm) se lee en milisegundos.
+        </p>
+      </div>
+      <div class="card">
+        <span class="pill pill-amber" style="margin-bottom:8px;">Pilar 02</span>
+        <h3>Progresión Segura</h3>
+        <p style="margin:0; color:var(--text-sec); font-size:12px;">
+          Entrenar fuerte sin romperse. La marca protege articulaciones mediante fases progresivas, reglas de 24 horas y señales claras ante dolor o fatiga.
+        </p>
+      </div>
+      <div class="card">
+        <span class="pill" style="margin-bottom:8px;">Pilar 03</span>
+        <h3>Inteligencia Híbrida</h3>
+        <p style="margin:0; color:var(--text-sec); font-size:12px;">
+          No sustituye el esfuerzo: lo organiza. Equilibra volumen de carrera y fuerza según equipo real, altitud y historial del usuario.
+        </p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <h3>Matriz de Personalidad (Somos vs. No Somos)</h3>
+      <table>
+        <thead>
+          <tr><th>Atributo</th><th>KallpaTrain SÍ es</th><th>KallpaTrain NO es</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Disciplinado</strong></td>
+            <td>Directo, estructurado, basado en métricas y fases reales.</td>
+            <td>Frases motivacionales vacías ni promesas mágicas de “abdomen en 7 días”.</td>
+          </tr>
+          <tr>
+            <td><strong>Científico-cercano</strong></td>
+            <td>Explica el porqué (RPE, RAMP, regla 24h) en lenguaje claro.</td>
+            <td>Jerga médica inaccesible ni tono frío de hoja de cálculo.</td>
+          </tr>
+          <tr>
+            <td><strong>Protector</strong></td>
+            <td>Prioriza técnica, control de dolor 0–10 y retorno gradual.</td>
+            <td>Cultura tóxica de “sin dolor no hay ganancia” o entrenar al fallo sin criterio.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Tono de Comunicación por Contexto en App</h3>
+      <table>
+        <thead>
+          <tr><th>Contexto UI</th><th>Tono</th><th>Ejemplo oficial de microcopy</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Onboarding</strong></td>
+            <td>Claro, ágil, alentador</td>
+            <td>“Cuéntanos qué equipo tienes hoy; ajustaremos tu plan al instante.”</td>
+          </tr>
+          <tr>
+            <td><strong>Sesión activa</strong></td>
+            <td>Ultra breve, imperativo</td>
+            <td>“Bloque 2 · 6×400 m en Z4 · Descanso 90 s”</td>
+          </tr>
+          <tr>
+            <td><strong>Alerta de dolor (≥ 3/10)</strong></td>
+            <td>Firme, preventivo, calmado</td>
+            <td>“Molestia detectada: reducimos el rango o cambiamos a variante segura.”</td>
+          </tr>
+          <tr>
+            <td><strong>Récord / Hito (PR)</strong></td>
+            <td>Enérgico, concreto</td>
+            <td>“¡Nuevo hito! 3 semanas sin reacción articular. Paso desbloqueado.”</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>KALLPATRAIN · BRAND GUIDELINES</span>
+    <span>02 / 07</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3: SISTEMA DE LOGOTIPOS ==================== -->
+<section class="page">
+  <div>
+    <div class="topbar">
+      <span class="eyebrow">02 · ARQUITECTURA DE MARCA</span>
+      <span class="page-tag">LOGOTIPOS · UNIFICADOS · SIN ESLÓGANES</span>
+    </div>
+
+    <h2>Sistema de Logotipo <span class="accent">Unificado</span></h2>
+    <p class="subtitle">
+      Las 6 versiones comparten exactamente la misma geometría del isotipo “K” (pilar vertical, diagonales a 45° y punto orbital solar) y el wordmark limpio <strong>KallpaTrain</strong> sin subclaims.
+    </p>
+
+    <div class="grid-2" style="margin-bottom:10px;">
+      <div class="logo-box">
+        <div class="logo-stage">
+          <img src="assets/logo-horizontal.svg" alt="Logotipo Principal Horizontal" />
+        </div>
+        <div class="logo-cap">
+          <strong>A. Logotipo Principal Horizontal (Full Color)</strong>
+          <span>Cabeceras, splash screen, onboarding y presentaciones oficiales.</span>
+        </div>
+      </div>
+
+      <div class="logo-box">
+        <div class="logo-stage">
+          <img src="assets/isotipo-magma.svg" alt="Isotipo Magma" style="height:68px;" />
+        </div>
+        <div class="logo-cap">
+          <strong>B. Isotipo “K” Magma &amp; Fuego</strong>
+          <span>Badges internos, loaders, sellos de agua y espacios reducidos.</span>
+        </div>
+      </div>
+
+      <div class="logo-box">
+        <div class="logo-stage">
+          <img src="assets/app-icon-squircle.svg" alt="App Icon Squircle" style="height:72px;" />
+        </div>
+        <div class="logo-cap">
+          <strong>C. App Icon / Squircle</strong>
+          <span>iOS App Store, Google Play, launcher móvil y avatares sociales.</span>
+        </div>
+      </div>
+
+      <div class="logo-box">
+        <div class="logo-stage">
+          <img src="assets/logo-monocromo-negativo.svg" alt="Monocromo Edición Oscura" />
+        </div>
+        <div class="logo-cap">
+          <strong>D. Edición Monocromo Oscura</strong>
+          <span>Superficies neutras cuando se evita acento naranja competitivo.</span>
+        </div>
+      </div>
+
+      <div class="logo-box">
+        <div class="logo-stage">
+          <img src="assets/logo-monocromo-blanco-puro.svg" alt="Monocromo Blanco Puro" />
+        </div>
+        <div class="logo-cap">
+          <strong>E. Monocromo 100% Blanco Puro (1-Tinta)</strong>
+          <span>Serigrafía sobre ropa técnica negra, cinturones y bordados.</span>
+        </div>
+      </div>
+
+      <div class="logo-box">
+        <div class="logo-stage light">
+          <img src="assets/logo-monocromo-negro-puro.svg" alt="Monocromo Negro Puro" />
+        </div>
+        <div class="logo-cap">
+          <strong>F. Monocromo 100% Negro Puro (Positivo)</strong>
+          <span>Papelería, facturas, sellos de tinta y fondos blancos/kraft.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Área de Respeto y Tamaños Mínimos</h3>
+        <ul class="clean">
+          <li><strong>Clear Space:</strong> margen libre mínimo equivalente a la altura de la letra <strong>“K”</strong> en los 4 lados.</li>
+          <li><strong>Mínimo Digital:</strong> 120 px de ancho (horizontal) · 24×24 px (isotipo).</li>
+          <li><strong>Mínimo Impreso:</strong> 30 mm de ancho (horizontal) · 10 mm (isotipo).</li>
+          <li><strong>Consistencia:</strong> todas las versiones usan tinta plana sin degradados ni eslóganes añadidos.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color: var(--danger);">
+        <h3 style="color:#FCA5A5;">Usos Prohibidos (Don’ts)</h3>
+        <ul class="clean">
+          <li>No rotar ni inclinar el isotipo fuera de sus ejes originales.</li>
+          <li>No deformar la proporción 1:1 del contenedor del isotipo.</li>
+          <li>No añadir subtítulos o eslóganes distintos entre variantes.</li>
+          <li>No aplicar brillos, sombras borrosas ni colores fuera de paleta.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>KALLPATRAIN · BRAND GUIDELINES</span>
+    <span>03 / 07</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4: PALETA DE COLORES ==================== -->
+<section class="page">
+  <div>
+    <div class="topbar">
+      <span class="eyebrow">03 · SISTEMA CROMÁTICO</span>
+      <span class="page-tag">MAGMA &amp; FUEGO · COLOR PLANO</span>
+    </div>
+
+    <h2>Paleta Oficial: <span class="accent">Magma</span> &amp; <span class="amber">Fuego</span></h2>
+    <p class="subtitle">
+      Colores sólidos de alto contraste pensados para pantallas OLED sin deslumbramiento. Jerarquía estricta 60-30-10 basada en superficies planas y micro-bordes.
+    </p>
+
+    <h3 style="margin-bottom:8px;">Colores Principales de Marca (10% Señal Cinética)</h3>
+    <div class="grid-3" style="margin-bottom:12px;">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FF5A1F; color:#0E0E10;"><span>PRIMARY CTA</span><span>#FF5A1F</span></div>
+        <div class="swatch-info"><strong>Kallpa Flame</strong><span>RGB(255, 90, 31) · CTAs, serie completada, acento isotipo.</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FF4500; color:#0E0E10;"><span>PRESSED / EMBER</span><span>#FF4500</span></div>
+        <div class="swatch-info"><strong>Electric Ember</strong><span>RGB(255, 69, 0) · Estados activos y pulsación.</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FFB800; color:#0E0E10;"><span>SECONDARY</span><span>#FFB800</span></div>
+        <div class="swatch-info"><strong>Solar Amber</strong><span>RGB(255, 184, 0) · Rachas, PRs, zonas aeróbicas y logros.</span></div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:8px;">Superficies Dark OLED &amp; Jerarquía de Texto (60% + 30%)</h3>
+    <div class="grid-4" style="margin-bottom:12px;">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#0E0E10; color:#A1A1AA; border-bottom:1px solid #242428;"><span>CANVAS</span><span>#0E0E10</span></div>
+        <div class="swatch-info"><strong>Deep Canvas</strong><span>Fondo base OLED absoluto.</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#131315; color:#A1A1AA; border-bottom:1px solid #242428;"><span>SURFACE</span><span>#131315</span></div>
+        <div class="swatch-info"><strong>Default Surface</strong><span>Fondo principal de pantallas.</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#1B1B1D; color:#FFFFFF; border-bottom:1px solid #39393B;"><span>LAYER 1</span><span>#1B1B1D</span></div>
+        <div class="swatch-info"><strong>Card Low</strong><span>Tarjetas de rutina y ejercicio.</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#242428; color:#FFFFFF; border-bottom:1px solid #39393B;"><span>LAYER 2</span><span>#242428</span></div>
+        <div class="swatch-info"><strong>Card High</strong><span>Modales, chips y steppers.</span></div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:8px;">Semánticos de Rendimiento y Readaptación</h3>
+    <div class="grid-4" style="margin-bottom:12px;">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#22C55E; color:#0E0E10;"><span>SUCCESS</span><span>#22C55E</span></div>
+        <div class="swatch-info"><strong>Meta / Progreso</strong><span>Carga superada, 0 dolor.</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F59E0B; color:#0E0E10;"><span>WARNING</span><span>#F59E0B</span></div>
+        <div class="swatch-info"><strong>RPE 8–9 / Precaución</strong><span>Descanso o ajuste de carga.</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#EF4444; color:#0E0E10;"><span>DANGER</span><span>#EF4444</span></div>
+        <div class="swatch-info"><strong>Dolor ≥3 / Detener</strong><span>Alerta articular o fallo.</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#38BDF8; color:#0E0E10;"><span>INFO / CARDIO</span><span>#38BDF8</span></div>
+        <div class="swatch-info"><strong>Running / Técnica</strong><span>Zonas Z1–Z2, FC y guías.</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Regla 60 · 30 · 10 (Proporción Visual)</h3>
+      <p style="margin:0; color:var(--text-sec); font-size:12px;">
+        El naranja <span class="mono">#FF5A1F</span> se reserva al 10% para guiar la vista hacia la acción principal o el dato activo. Texto primario en <span class="mono">#FFFFFF</span>, secundario en <span class="mono">#D4D4D8</span> y metadatos en <span class="mono">#A1A1AA</span>. Sin degradados de fondo.
+      </p>
+      <div class="ratio-bar">
+        <div class="ratio-60">60% · #0E0E10 / #131315</div>
+        <div class="ratio-30">30% · #1B1B1D / Texto</div>
+        <div class="ratio-10">10%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>KALLPATRAIN · BRAND GUIDELINES</span>
+    <span>04 / 07</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 5: TIPOGRAFÍA ==================== -->
+<section class="page">
+  <div>
+    <div class="topbar">
+      <span class="eyebrow">04 · SISTEMA TIPOGRÁFICO</span>
+      <span class="page-tag">OUTFIT · PLUS JAKARTA SANS · JETBRAINS MONO</span>
+    </div>
+
+    <h2>Jerarquía Tipográfica &amp; <span class="accent">Telemetría</span></h2>
+    <p class="subtitle">
+      Tres familias complementarias de Google Fonts: potencia geométrica para titulares, máxima legibilidad en movimiento para cuerpo e instrucciones, y precisión tabular para cronómetros y cargas.
+    </p>
+
+    <div class="grid-3" style="margin-bottom:12px;">
+      <div class="card">
+        <span class="pill" style="margin-bottom:8px;">Display &amp; Headings</span>
+        <div class="outfit" style="font-size:28px; font-weight:800; line-height:1.1; margin-bottom:6px;">Outfit 800</div>
+        <div class="outfit" style="font-size:14px; color:var(--text-sec); letter-spacing:-0.02em;">Aa Bb Cc 0123456789</div>
+        <p style="margin:8px 0 0 0; font-size:12px; color:var(--text-sec);">
+          Tracking ajustado (<span class="mono">-0.01em</span> a <span class="mono">-0.03em</span>), pesos <span class="mono">600–900</span>. Proyecta impulso atlético.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="pill pill-amber" style="margin-bottom:8px;">Body &amp; UI</span>
+        <div class="jakarta" style="font-size:24px; font-weight:600; line-height:1.15; margin-bottom:6px;">Plus Jakarta Sans</div>
+        <div class="jakarta" style="font-size:14px; color:var(--text-sec);">Aa Bb Cc 0123456789</div>
+        <p style="margin:8px 0 0 0; font-size:12px; color:var(--text-sec);">
+          Lectura rápida de claves técnicas, síntomas y descripciones entre series. Pesos <span class="mono">400–700</span>.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="pill" style="margin-bottom:8px;">Telemetry &amp; Data</span>
+        <div class="mono" style="font-size:22px; font-weight:700; line-height:1.2; margin-bottom:6px;">JetBrains Mono</div>
+        <div class="mono" style="font-size:13px; color:var(--amber); font-variant-numeric:tabular-nums;">04:45/km · 162 bpm</div>
+        <p style="margin:8px 0 0 0; font-size:12px; color:var(--text-sec);">
+          Obligatorio usar <span class="mono">tabular-nums</span> para evitar vibración horizontal en timers y contadores en vivo.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Escala Tipográfica Oficial (Mobile First)</h3>
+      <table>
+        <thead>
+          <tr><th>Token</th><th>Familia</th><th>Peso</th><th>Tamaño / Interlineado</th><th>Tracking</th><th>Muestra en vivo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">metric-huge</td>
+            <td>Outfit</td>
+            <td class="mono">800</td>
+            <td class="mono">48px / 48px</td>
+            <td class="mono">-0.03em</td>
+            <td class="outfit" style="font-size:24px; font-weight:800; color:var(--flame);">21.1 KM</td>
+          </tr>
+          <tr>
+            <td class="mono">display-hero-mobile</td>
+            <td>Outfit</td>
+            <td class="mono">800</td>
+            <td class="mono">40px / 44px</td>
+            <td class="mono">-0.02em</td>
+            <td class="outfit" style="font-size:21px; font-weight:800;">Semana 04 · Base</td>
+          </tr>
+          <tr>
+            <td class="mono">headline-lg-mobile</td>
+            <td>Outfit</td>
+            <td class="mono">700</td>
+            <td class="mono">28px / 34px</td>
+            <td class="mono">-0.01em</td>
+            <td class="outfit" style="font-size:18px; font-weight:700;">Fuerza B + Rodilla 1</td>
+          </tr>
+          <tr>
+            <td class="mono">headline-md</td>
+            <td>Outfit</td>
+            <td class="mono">700</td>
+            <td class="mono">24px / 30px</td>
+            <td class="mono">-0.01em</td>
+            <td class="outfit" style="font-size:16px; font-weight:700;">Sentadilla Búlgara</td>
+          </tr>
+          <tr>
+            <td class="mono">headline-sm</td>
+            <td>Outfit</td>
+            <td class="mono">600</td>
+            <td class="mono">20px / 26px</td>
+            <td class="mono">0</td>
+            <td class="outfit" style="font-size:14px; font-weight:600;">Bloque RAMP · Activate</td>
+          </tr>
+          <tr>
+            <td class="mono">body-lg</td>
+            <td>Plus Jakarta Sans</td>
+            <td class="mono">500</td>
+            <td class="mono">18px / 26px</td>
+            <td class="mono">0</td>
+            <td class="jakarta" style="font-size:13.5px; font-weight:500;">Mantén el talón apoyado al descender.</td>
+          </tr>
+          <tr>
+            <td class="mono">body-md</td>
+            <td>Plus Jakarta Sans</td>
+            <td class="mono">400</td>
+            <td class="mono">15px / 22px</td>
+            <td class="mono">0</td>
+            <td class="jakarta" style="font-size:12.5px;">Molestia 0–2/10 aceptable si no aumenta.</td>
+          </tr>
+          <tr>
+            <td class="mono">body-sm</td>
+            <td>Plus Jakarta Sans</td>
+            <td class="mono">400</td>
+            <td class="mono">13px / 18px</td>
+            <td class="mono">0</td>
+            <td class="jakarta" style="font-size:12px; color:var(--text-sec);">Descanso 90 s entre series · RPE 7</td>
+          </tr>
+          <tr>
+            <td class="mono">label-data</td>
+            <td>JetBrains Mono</td>
+            <td class="mono">600</td>
+            <td class="mono">13px / 16px</td>
+            <td class="mono">+0.04em</td>
+            <td class="mono" style="font-size:12px; color:var(--amber);">3×10 · 42.5 KG · 01:30</td>
+          </tr>
+          <tr>
+            <td class="mono">label-badge</td>
+            <td>Plus Jakarta Sans</td>
+            <td class="mono">700</td>
+            <td class="mono">11px / 14px</td>
+            <td class="mono">+0.06em</td>
+            <td style="font-size:11px; font-weight:700; letter-spacing:0.06em; color:var(--flame-text);">HYBRID · Z2 AEROBIC</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>KALLPATRAIN · BRAND GUIDELINES</span>
+    <span>05 / 07</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 6: SISTEMA UI & COMPONENTES ==================== -->
+<section class="page">
+  <div>
+    <div class="topbar">
+      <span class="eyebrow">05 · COMPONENTES Y ERGONOMÍA MÓVIL</span>
+      <span class="page-tag">GRID 8PT · SUPERFICIES PLANAS · COMPONENTES</span>
+    </div>
+
+    <h2>Sistema UI: <span class="accent">Industrialismo</span> Ergonómico</h2>
+    <p class="subtitle">
+      Grid estricto de 8pt (micro-escala de 4pt), margen lateral de 20px en móvil, zonas táctiles mínimas de 48×48px y jerarquía por contraste tonal plano sin degradados ni brillos artificiales.
+    </p>
+
+    <div class="grid-3" style="margin-bottom:12px;">
+      <div class="card">
+        <h3>Capas y Elevación</h3>
+        <ul class="clean">
+          <li><strong>Layer 0:</strong> <span class="mono">#0E0E10</span> / <span class="mono">#131315</span> plano.</li>
+          <li><strong>Layer 1:</strong> <span class="mono">#1B1B1D</span> + borde plano <span class="mono">1px #2C2C31</span>.</li>
+          <li><strong>Layer 2:</strong> <span class="mono">#242428</span> + borde <span class="mono">#FF5A1F</span> al enfocar.</li>
+          <li><strong>Sin degradados:</strong> separación limpia por tono sólido.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Escala de Radios</h3>
+        <ul class="clean">
+          <li><strong>Controles / Inputs:</strong> <span class="mono">8px</span> (<span class="mono">0.5rem</span>).</li>
+          <li><strong>Cards / Bloques:</strong> <span class="mono">16px</span> (<span class="mono">1rem</span>).</li>
+          <li><strong>CTAs y Badges:</strong> <span class="mono">9999px</span> (Full Pill).</li>
+          <li><strong>App Icon:</strong> Squircle proporcional (~22% radio).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Media de Ejercicios (GIF/MP4)</h3>
+        <ul class="clean">
+          <li>Fondo plano oscuro (<span class="mono">#131315</span> / <span class="mono">#1B1B1D</span>) para integrarse sin marcos blancos.</li>
+          <li>Preferir <strong>MP4 loop o WebP</strong> (&lt; 400 KB) vía CDN.</li>
+          <li>Resaltar articulación clave en <span class="mono">#FF5A1F</span> o <span class="mono">#FFB800</span>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <h3 style="margin-bottom:10px;">Muestra Visual de Componentes Oficiales</h3>
+      <div class="grid-2" style="gap:14px;">
+        <div class="card-high">
+          <div class="eyebrow" style="margin-bottom:8px;">Botones &amp; Chips</div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+            <span class="ui-btn-primary">Iniciar Entrenamiento</span>
+            <span class="ui-btn-ghost">Cambiar Ejercicio</span>
+          </div>
+          <div>
+            <span class="ui-chip active">Bandas</span>
+            <span class="ui-chip active">Mancuernas</span>
+            <span class="ui-chip">Cinta</span>
+            <span class="ui-chip">Solo peso corporal</span>
+          </div>
+        </div>
+
+        <div class="card-high">
+          <div class="eyebrow" style="margin-bottom:8px;">Stepper Táctil &amp; Telemetría</div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <div>
+              <div style="font-size:12px; color:var(--text-sec); margin-bottom:4px;">Carga objetivo (kg)</div>
+              <div class="stepper">
+                <div class="stepper-btn">−</div>
+                <div class="mono" style="font-size:18px; font-weight:700; padding:0 8px;">42.5</div>
+                <div class="stepper-btn" style="color:var(--flame-text);">+</div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div class="pill pill-amber" style="white-space:nowrap;">DOLOR: 1/10 · OK</div>
+              <div class="mono" style="font-size:12px; color:var(--success); margin-top:8px; white-space:nowrap;">✓ 3×10 COMPLETADO</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-color: var(--flame);">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <span class="pill">BLOQUE REHAB · RODILLA 1</span>
+          <h3 style="font-size:17px; margin-top:8px; margin-bottom:2px;">Lateral Step-Down Controlado</h3>
+          <p style="margin:0; color:var(--text-sec); font-size:12px;">Bajada lenta 3 s · Pelvis nivelada · Regla de carga &lt; 3/10</p>
+        </div>
+        <div style="display:flex; gap:18px; align-items:center;">
+          <div style="text-align:center;">
+            <div class="outfit" style="font-size:24px; font-weight:800;">3×8</div>
+            <div style="font-size:12px; color:var(--text-sec);">POR LADO</div>
+          </div>
+          <div style="text-align:center;">
+            <div class="mono" style="font-size:20px; font-weight:700; color:var(--amber);">01:15</div>
+            <div style="font-size:12px; color:var(--text-sec);">DESCANSO</div>
+          </div>
+          <div style="width:44px; height:44px; border-radius:999px; background:var(--flame); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:18px; color:#0E0E10;">✓</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>KALLPATRAIN · BRAND GUIDELINES</span>
+    <span>06 / 07</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 7: TOKENS PARA FLUTTER ==================== -->
+<section class="page">
+  <div>
+    <div class="topbar">
+      <span class="eyebrow">06 · IMPLEMENTACIÓN EN FRONTEND (FLUTTER)</span>
+      <span class="page-tag">DESIGN TOKENS · THEME DATA</span>
+    </div>
+
+    <h2>Tokens Listos para <span class="accent">Flutter</span></h2>
+    <p class="subtitle">
+      Mapa directo de tokens de marca hacia <span class="mono">app/lib/core/theme/</span> para construir las pantallas de Registro, Login y Onboarding con fidelidad visual exacta.
+    </p>
+
+    <div class="grid-2" style="margin-bottom:12px;">
+      <div class="code-block"><span style="color:#FFB800">// app/lib/core/theme/app_colors.dart</span>
+abstract final class AppColors {
+  // Brand Core (Magma &amp; Fuego)
+  static const primary = Color(0xFFFF5A1F);
+  static const primaryPressed = Color(0xFFFF4500);
+  static const secondary = Color(0xFFFFB800);
+
+  // Dark OLED Surfaces
+  static const canvas = Color(0xFF0E0E10);
+  static const surface = Color(0xFF131315);
+  static const cardLow = Color(0xFF1B1B1D);
+  static const cardHigh = Color(0xFF242428);
+  static const border = Color(0xFF2C2C31);
+
+  // Typography
+  static const textPrimary = Color(0xFFFFFFFF);
+  static const textSecondary = Color(0xFFD4D4D8);
+  static const textMuted = Color(0xFFA1A1AA);
+
+  // Semantic &amp; Rehab Rules
+  static const success = Color(0xFF22C55E);
+  static const warning = Color(0xFFF59E0B);
+  static const danger = Color(0xFFEF4444);
+  static const info = Color(0xFF38BDF8);
+}</div>
+
+      <div class="code-block"><span style="color:#FFB800">// app/lib/core/theme/app_tokens.dart</span>
+abstract final class AppSpacing {
+  static const double xs = 4;
+  static const double sm = 8;
+  static const double md = 16;
+  static const double pageMargin = 20;
+  static const double lg = 24;
+  static const double xl = 36;
+  static const double minTouchTarget = 48;
+}
+
+abstract final class AppRadius {
+  static const double control = 8;
+  static const double card = 16;
+  static const double pill = 9999;
+}
+
+<span style="color:#A1A1AA">// Fuentes oficiales:
+// Display   : Outfit (600, 700, 800, 900)
+// Body / UI : Plus Jakarta Sans (400..700)
+// Telemetry : JetBrains Mono (600, tnum)</span></div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <h3>Checklist Previo al Desarrollo del Onboarding en Flutter</h3>
+      <table>
+        <thead>
+          <tr><th>Elemento</th><th>Definición Visual</th><th>Conexión Backend Lista</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Auth (Login / Registro)</strong></td>
+            <td>Logo Horizontal sobre <span class="mono">#0E0E10</span>, inputs <span class="mono">8px</span> en <span class="mono">#1B1B1D</span>, CTA pill <span class="mono">#FF5A1F</span>.</td>
+            <td class="mono">POST /auth/login · POST /auth/register</td>
+          </tr>
+          <tr>
+            <td><strong>Paso 1 · Cuerpo &amp; Altitud</strong></td>
+            <td>Steppers/inputs numéricos en <span class="mono">JetBrains Mono</span> + selector de sexo y unidades.</td>
+            <td class="mono">PATCH /users/me/profile (step: 1)</td>
+          </tr>
+          <tr>
+            <td><strong>Paso 2 · Meta Híbrida</strong></td>
+            <td>Cards seleccionables con borde <span class="mono">#FF5A1F</span> (Fuerza vs Running separado).</td>
+            <td class="mono">PATCH /users/me/profile (step: 2)</td>
+          </tr>
+          <tr>
+            <td><strong>Paso 3 · Equipo &amp; Marcas</strong></td>
+            <td>Chips cápsula multi-selección (<span class="mono">Equipment</span>) + métricas opcionales.</td>
+            <td class="mono">GET /catalogs/equipment · PUT /users/me/equipment</td>
+          </tr>
+          <tr>
+            <td><strong>Paso 4 · Lesiones &amp; IA</strong></td>
+            <td>Slider de dolor <span class="mono">0–10</span> con semáforo verde/ámbar/rojo + notas libres para IA.</td>
+            <td class="mono">GET /catalogs/injuries · POST /users/me/limitations</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="border-color: var(--amber);">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:14px;">
+        <div>
+          <strong style="font-family:'Outfit',sans-serif; font-size:14px; color:var(--amber);">Repositorio de Activos</strong>
+          <div style="font-size:12px; color:var(--text-sec); margin-top:2px;">
+            Todos los SVG unificados (sin eslóganes) y este manual residen en <span class="mono">docs/brand/</span> dentro de <span class="mono">kallpatrain-workspace</span>.
+          </div>
+        </div>
+        <span class="pill pill-amber">READY FOR FLUTTER</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>KALLPATRAIN™ · MAGMA &amp; FUEGO DESIGN SYSTEM v1.0</span>
+    <span>07 / 07</span>
+  </div>
+</section>
+
+</body>
+</html>
