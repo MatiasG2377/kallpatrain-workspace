@@ -1,6 +1,7 @@
 # Repositorios independientes anidados
 backend/
 app/
+backoffice/
 
 # Variables de entorno y secretos
 .env

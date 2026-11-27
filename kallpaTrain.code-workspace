@@ -11,6 +11,10 @@
     {
       "name": "app (Flutter)",
       "path": "app"
+    },
+    {
+      "name": "backoffice (React)",
+      "path": "backoffice"
     }
   ],
   "settings": {
