@@ -1,0 +1,254 @@
+[
+  {
+    "name": "chest-barbell-bench-press",
+    "variant": "bb_flat",
+    "title": "Barbell Bench Press",
+    "variantLabel": "BARRA · BANCO PLANO",
+    "targetMuscle": "PECTORAL MAYOR · TRÍCEPS",
+    "cue": "Escápulas fijas, arco torácico suave y pies firmes",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-barbell-floor-press",
+    "variant": "bb_floor",
+    "title": "Barbell Floor Press",
+    "variantLabel": "BARRA EN SUELO",
+    "targetMuscle": "PECTORAL · TRÍCEPS · HOMBRO SEGURO",
+    "cue": "En suelo protegiendo hombro; pausa codos abajo y empuja",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-board-press",
+    "variant": "bb_board",
+    "title": "Board Press",
+    "variantLabel": "BLOQUE EN PECHO · RANGO PARCIAL",
+    "targetMuscle": "TRÍCEPS · PECTORAL BLOQUEO",
+    "cue": "Toca bloque sobre pecho acortando recorrido de bloqueo",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-close-grip-bench-press",
+    "variant": "bb_close",
+    "title": "Close Grip Bench Press",
+    "variantLabel": "AGARRE ESTRECHO",
+    "targetMuscle": "TRÍCEPS · PECTORAL MEDIO",
+    "cue": "Agarre al ancho de hombros pegando codos al torso",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-decline-barbell-bench-press",
+    "variant": "bb_decline",
+    "title": "Decline Barbell Bench Press",
+    "variantLabel": "BARRA · DECLINADO",
+    "targetMuscle": "PECTORAL INFERIOR · TRÍCEPS",
+    "cue": "Banco declinado; trayectoria limpia hacia pecho inferior",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-deficit-parallette-pushup",
+    "variant": "para_deficit",
+    "title": "Deficit Parallette Push-up",
+    "variantLabel": "PARALELAS · DÉFICIT PROFUNDO",
+    "targetMuscle": "PECTORAL · MÁXIMO ESTIRAMIENTO",
+    "cue": "Desciende pecho por debajo de paralelas ampliando ROM",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-guillotine-press",
+    "variant": "bb_guillotine",
+    "title": "Guillotine Press",
+    "variantLabel": "TRAYECTORIA ALTA",
+    "targetMuscle": "PECTORAL CLAVICULAR PURO",
+    "cue": "Trayectoria alta controlada con carga ligera y foco pectoral",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-incline-barbell-bench-press",
+    "variant": "bb_incline",
+    "title": "Incline Barbell Bench Press",
+    "variantLabel": "BARRA · BANCO 30°",
+    "targetMuscle": "PECTORAL CLAVICULAR · TRÍCEPS",
+    "cue": "Banco a 30°; baja barra a zona clavicular con control",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-incline-close-grip-bench-press",
+    "variant": "bb_incline_close",
+    "title": "Incline Close Grip Bench Press",
+    "variantLabel": "INCLINADO ESTRECHO",
+    "targetMuscle": "PECTORAL SUPERIOR · TRÍCEPS",
+    "cue": "Inclinado y agarre cerrado para pecho superior y tríceps",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-landmine-chest-press",
+    "variant": "landmine",
+    "title": "Landmine Chest Press",
+    "variantLabel": "LANDMINE DIAGONAL ARRIBA",
+    "targetMuscle": "PECTORAL CLAVICULAR · SERRATO",
+    "cue": "Barra en ángulo diagonal empujando arriba con core firme",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-larsen-press",
+    "variant": "bb_larsen",
+    "title": "Larsen Press",
+    "variantLabel": "PIERNAS ELEVADAS · SIN LEG DRIVE",
+    "targetMuscle": "PECTORAL · CORE ANTIEXTENSIÓN",
+    "cue": "Piernas extendidas al aire anulando el empuje con pies",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-medicine-ball-chest-press",
+    "variant": "med_press",
+    "title": "Medicine Ball Chest Press",
+    "variantLabel": "BALÓN · EMPUJE FRONTAL",
+    "targetMuscle": "PECTORAL · EXPLOSIVIDAD",
+    "cue": "Aprieta balón medicinal y empuja recto desde esternón",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "chest-medicine-ball-pushup",
+    "variant": "med_pushup",
+    "title": "Medicine Ball Push-up",
+    "variantLabel": "FLEXIÓN SOBRE BALÓN",
+    "targetMuscle": "PECTORAL ESTERNAL · ESTABILIDAD",
+    "cue": "Manos sobre balón medicinal estabilizando muñecas",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-medicine-ball-squeeze-press",
+    "variant": "med_squeeze",
+    "title": "Medicine Ball Squeeze Press",
+    "variantLabel": "COMPRESIÓN DE BALÓN",
+    "targetMuscle": "PECTORAL MEDIO · ISOTENSIÓN",
+    "cue": "Compresión continua sobre balón durante toda la serie",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-parallette-pushup",
+    "variant": "para_push",
+    "title": "Parallette Push-up",
+    "variantLabel": "PARALELAS · MUÑECA NEUTRA",
+    "targetMuscle": "PECTORAL · TRÍCEPS",
+    "cue": "Muñecas neutras sobre paralelas bajando con control",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-paused-bench-press",
+    "variant": "bb_paused",
+    "title": "Paused Bench Press",
+    "variantLabel": "PAUSA REAL 2s EN PECHO",
+    "targetMuscle": "PECTORAL · FUERZA DESDE CERO",
+    "cue": "Pausa real de 1-2 s con barra apoyada sin rebotar",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-pin-press",
+    "variant": "bb_pin",
+    "title": "Pin Press",
+    "variantLabel": "DESDE TOPES MUERTOS",
+    "targetMuscle": "PECTORAL · EXPLOSIVIDAD INICIAL",
+    "cue": "Empuja desde topes muertos maximizando fuerza concéntrica",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-plate-front-press",
+    "variant": "plate_press",
+    "title": "Plate Front Press",
+    "variantLabel": "DISCO FRONTAL AL PECHO",
+    "targetMuscle": "PECTORAL ESTERNAL · DELTOIDES",
+    "cue": "Presiona disco entre palmas y extiende al frente recto",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "chest-plate-squeeze-press",
+    "variant": "plate_squeeze",
+    "title": "Plate Squeeze Press",
+    "variantLabel": "DISCO PRESIONADO",
+    "targetMuscle": "PECTORAL MEDIO · ADUCCIÓN",
+    "cue": "Aprieta disco por caras laterales manteniendo pecho activo",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-reverse-grip-bench-press",
+    "variant": "bb_reverse",
+    "title": "Reverse Grip Bench Press",
+    "variantLabel": "AGARRE SUPINO",
+    "targetMuscle": "PECTORAL CLAVICULAR · BÍCEPS ESTAB.",
+    "cue": "Agarre supino controlado reclutando porción clavicular",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-ring-archer-pushup",
+    "variant": "rings_archer",
+    "title": "Ring Archer Push-up",
+    "variantLabel": "ANILLAS · ARQUERO UNILATERAL",
+    "targetMuscle": "PECTORAL · CONTROL ESCAPULAR",
+    "cue": "Un brazo flexiona en anilla y el otro extiende asistido",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-ring-chest-fly",
+    "variant": "rings_fly",
+    "title": "Ring Chest Fly",
+    "variantLabel": "ANILLAS · APERTURA",
+    "targetMuscle": "PECTORAL MAYOR · ADUCCIÓN",
+    "cue": "Abre anillas en arco con codos semiflexionados y junta",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-ring-pushup",
+    "variant": "rings_push",
+    "title": "Ring Push-up",
+    "variantLabel": "ANILLAS · INESTABILIDAD",
+    "targetMuscle": "PECTORAL MAYOR · SERRATO · CORE",
+    "cue": "Anillas estables a ~45° evitando que se abran afuera",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-spoto-press",
+    "variant": "bb_spoto",
+    "title": "Spoto Press",
+    "variantLabel": "SPOTO · FRENO A 2 CM",
+    "targetMuscle": "PECTORAL · CONTROL ESCAPULAR",
+    "cue": "Frena la barra 2 cm sobre el pecho sin llegar a tocar",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-suspension-trainer-chest-fly",
+    "variant": "trx_fly",
+    "title": "Suspension Trainer Chest Fly",
+    "variantLabel": "SUSPENSIÓN · APERTURA",
+    "targetMuscle": "PECTORAL MAYOR · ESTIRAMIENTO",
+    "cue": "Apertura suspendida manteniendo abdomen bloqueado",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-suspension-trainer-chest-press",
+    "variant": "trx_press",
+    "title": "Suspension Trainer Chest Press",
+    "variantLabel": "SUSPENSIÓN · PRESS",
+    "targetMuscle": "PECTORAL · CORE ANTIEXTENSIÓN",
+    "cue": "Cuerpo en tabla inclinado; baja controlado entre cintas",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "chest-suspension-trainer-pushup",
+    "variant": "trx_pushup",
+    "title": "Suspension Trainer Push-up",
+    "variantLabel": "PIES EN SUSPENSIÓN",
+    "targetMuscle": "PECTORAL · CORE PROFUNDO",
+    "cue": "Pies o manos suspendidas exigiendo máxima estabilidad core",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-wide-grip-bench-press",
+    "variant": "bb_wide",
+    "title": "Wide Grip Bench Press",
+    "variantLabel": "AGARRE AMPLIO",
+    "targetMuscle": "PECTORAL MAYOR · ESTIRAMIENTO",
+    "cue": "Agarre amplio maximizando estiramiento del pectoral",
+    "painLimit": "NIVEL · INTERMEDIO"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "clamshell-base",
+    "variant": "base",
+    "title": "Clamshell Acostado",
+    "variantLabel": "NIVEL 1 · BASE",
+    "targetMuscle": "Glúteo medio · Readaptación",
+    "cue": "Pelvis neutra · Abre sin rotar la cadera",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "clamshell-con-banda",
+    "variant": "band",
+    "title": "Clamshell con Banda",
+    "variantLabel": "NIVEL 2 · BANDA",
+    "targetMuscle": "Glúteo medio · Activación",
+    "cue": "Banda sobre rodillas · Pausa 1 s arriba",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "clamshell-elevado",
+    "variant": "elevated",
+    "title": "Clamshell Elevado",
+    "variantLabel": "NIVEL 3 · PLANCHA",
+    "targetMuscle": "Glúteo medio + Core lateral",
+    "cue": "Cadera elevada · Estabilidad de hombro",
+    "painLimit": "DOLOR <= 1/10"
+  },
+  {
+    "name": "clamshell-elevado-con-banda",
+    "variant": "elevated_band",
+    "title": "Clamshell Elevado + Banda",
+    "variantLabel": "NIVEL 4 · AVANZADO",
+    "targetMuscle": "Glúteo medio + Core lateral",
+    "cue": "Plancha lateral + banda sobre rodillas",
+    "painLimit": "DOLOR = 0/10"
+  }
+]

@@ -1,0 +1,9 @@
+[
+  {"name":"band-pull-apart","variant":"pull_apart","title":"Band Pull Apart","variantLabel":"POSTURA · ESPALDA","targetMuscle":"Deltoides post. · Romboides","cue":"Abre banda llevando escápulas atrás sin arquear lumbar","painLimit":"DOLOR <= 3/10"},
+  {"name":"prone-y-t-w-raise","variant":"ytw","title":"Prone Y / T / W Raise","variantLabel":"REHAB ESCAPULAR","targetMuscle":"Trapecio medio/inf. · Manguito","cue":"Boca abajo, eleva brazos en Y/T/W con pulgares arriba","painLimit":"DOLOR <= 3/10"},
+  {"name":"pendulum-shoulder","variant":"pendulum","title":"Péndulo de Codman","variantLabel":"REHAB FASE 1 · SUAVE","targetMuscle":"Cápsula glenohumeral","cue":"Apoya mano en mesa y balancea brazo relajado en círculos","painLimit":"DOLOR <= 4/10"},
+  {"name":"cat-cow-thoracic-openbook","variant":"cat_cow","title":"Cat-Cow + Open Book","variantLabel":"MOVILIDAD TORÁCICA","targetMuscle":"Columna torácica · Lumbar","cue":"Coordina respiración al arquear, flexionar y rotar","painLimit":"DOLOR <= 4/10"},
+  {"name":"worlds-greatest-stretch","variant":"wgs","title":"World's Greatest Stretch","variantLabel":"RAMP · INTEGRAL","targetMuscle":"Cadera · Torácica · Isquios","cue":"Zancada profunda, codo al empeine y abre brazo arriba","painLimit":"DOLOR <= 3/10"},
+  {"name":"hip-flexor-couch-stretch","variant":"couch","title":"Couch Stretch Flexores","variantLabel":"MOVILIDAD CADERA","targetMuscle":"Psoas · Cuádriceps","cue":"Aprieta glúteo trasero manteniendo pelvis neutra","painLimit":"DOLOR <= 3/10"},
+  {"name":"standing-calf-soleus-stretch","variant":"calf_stretch","title":"Estiramiento Gemelo/Sóleo","variantLabel":"VUELTA A LA CALMA","targetMuscle":"Gastrocnemio · Sóleo","cue":"Talón trasero pegado al piso 30 s recto y 30 s doblado","painLimit":"DOLOR <= 3/10"}
+]

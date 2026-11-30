@@ -1,0 +1,38 @@
+[
+  {
+    "name": "seated-calf-raise",
+    "variant": "seated",
+    "title": "Talones Sentado",
+    "variantLabel": "NIVEL 1 · SÓLEO",
+    "targetMuscle": "Sóleo · Tendón de Aquiles",
+    "cue": "Rodillas a 90°, sube controlado y baja en 3 s",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "bent-knee-calf-raise",
+    "variant": "bent",
+    "title": "Pantorrilla Flexionada",
+    "variantLabel": "NIVEL 2 · SÓLEO PIE",
+    "targetMuscle": "Sóleo · Estabilidad tobillo",
+    "cue": "Mantén leve flexión constante de rodilla al elevar",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "elevacion-pantorrillas",
+    "variant": "standing",
+    "title": "Elevación de Pantorrillas",
+    "variantLabel": "NIVEL 3 · COMPLETO",
+    "targetMuscle": "Gastrocnemio + Sóleo",
+    "cue": "Sube firme arriba y desciende lento en 3 s",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "single-leg-calf-raise",
+    "variant": "single_leg",
+    "title": "Pantorrilla Unilateral",
+    "variantLabel": "NIVEL 4 · UNILATERAL",
+    "targetMuscle": "Gastrocnemio · Fuerza carga",
+    "cue": "Impulsa sobre metatarso del dedo gordo y baja 3 s",
+    "painLimit": "DOLOR <= 2/10"
+  }
+]

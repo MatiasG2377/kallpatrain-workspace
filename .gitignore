@@ -14,3 +14,7 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Caches y renders generados de HyperFrames (se conservan fuentes HTML/JSON)
+videos/*/.hyperframes/
+videos/*/renders/

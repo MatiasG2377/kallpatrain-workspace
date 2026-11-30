@@ -1,0 +1,56 @@
+[
+  {
+    "name": "dead-bug",
+    "variant": "dead_bug",
+    "title": "Dead Bug",
+    "variantLabel": "NIVEL 1 · ANTI-EXTENSIÓN",
+    "targetMuscle": "Transverso abdominal · Core",
+    "cue": "Lumbar pegada al suelo al extender pierna y brazo",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "bird-dog",
+    "variant": "bird_dog",
+    "title": "Bird Dog",
+    "variantLabel": "NIVEL 2 · CRUZADO",
+    "targetMuscle": "Erectores · Multífidos · Core",
+    "cue": "Alarga talón atrás y brazo delante sin arquear lumbar",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "mcgill-curl-up",
+    "variant": "mcgill",
+    "title": "McGill Curl-Up",
+    "variantLabel": "NIVEL 3 · ESPINAL",
+    "targetMuscle": "Recto abdominal · Profundo",
+    "cue": "Manos bajo curva lumbar; despega hombros 2 cm",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "plancha-frontal",
+    "variant": "plank",
+    "title": "Plancha Frontal",
+    "variantLabel": "ISOMÉTRICO · BASE",
+    "targetMuscle": "Transverso · Core global",
+    "cue": "Costillas abajo, glúteos activos y línea neutra",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "side-plank",
+    "variant": "side_plank",
+    "title": "Plancha Lateral",
+    "variantLabel": "CORE LATERAL",
+    "targetMuscle": "Oblicuos · Cuadrado lumbar",
+    "cue": "Alinea hombro, cadera y tobillo sin hundir cintura",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "pallof-press-band",
+    "variant": "pallof",
+    "title": "Pallof Press con Banda",
+    "variantLabel": "ANTI-ROTACIÓN",
+    "targetMuscle": "Oblicuos · Transverso",
+    "cue": "Empuja la banda al frente evitando que el torso gire",
+    "painLimit": "DOLOR <= 2/10"
+  }
+]

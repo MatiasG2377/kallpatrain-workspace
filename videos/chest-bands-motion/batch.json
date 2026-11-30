@@ -1,0 +1,155 @@
+[
+  {
+    "name": "chest-alternating-band-chest-press",
+    "variant": "alt_press",
+    "title": "Alternating Band Chest Press",
+    "variantLabel": "ALTERNADO · ANTIROTACIÓN",
+    "targetMuscle": "PECTORAL · OBLICUOS",
+    "cue": "Alterna brazos manteniendo tensión constante en banda",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-band-around-the-world",
+    "variant": "fly_around",
+    "title": "Band Around the World",
+    "variantLabel": "ARCO AMPLIO 180°",
+    "targetMuscle": "PECTORAL · CINTURA ESCAPULAR",
+    "cue": "Banda anclada; barrido circular amplio sobre cabeza y frente",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-band-chest-press-with-pause",
+    "variant": "pause_press",
+    "title": "Band Chest Press with Pause",
+    "variantLabel": "PAUSA 1s AL FRENTE",
+    "targetMuscle": "PECTORAL ESTERNAL · CONTROL",
+    "cue": "Pausa isométrica 1 s al frente antes de controlar vuelta",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-band-chest-pullover",
+    "variant": "band_pullover",
+    "title": "Band Chest Pullover",
+    "variantLabel": "PULLOVER CON BANDA",
+    "targetMuscle": "PECTORAL · DORSAL · SERRATO",
+    "cue": "Acostado; tracciona banda desde atrás sobre la cabeza",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-band-crossover",
+    "variant": "fly_cross",
+    "title": "Band Crossover",
+    "variantLabel": "CRUCE CENTRAL · PICO",
+    "targetMuscle": "PECTORAL ESTERNAL",
+    "cue": "Cruza manos al centro para pico de contracción esternal",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-band-squeeze-press",
+    "variant": "squeeze_press",
+    "title": "Band Squeeze Press",
+    "variantLabel": "SQUEEZE AL CENTRO",
+    "targetMuscle": "PECTORAL ESTERNAL",
+    "cue": "Junta palmas al frente exprimiendo centro del pectoral",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-explosive-band-chest-press",
+    "variant": "exp_press",
+    "title": "Explosive Band Chest Press",
+    "variantLabel": "POTENCIA EXPLOSIVA",
+    "targetMuscle": "PECTORAL · FIBRAS RÁPIDAS",
+    "cue": "Acelera explosivo al frente y frena suave el regreso",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-hightolow-band-fly",
+    "variant": "fly_high_low",
+    "title": "High-to-Low Band Fly",
+    "variantLabel": "ANCLAJE ALTO -> ABAJO",
+    "targetMuscle": "PECTORAL INFERIOR",
+    "cue": "Anclaje alto: traza arco diagonal abajo para pecho inferior",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-isometric-band-chest-press",
+    "variant": "iso_press",
+    "title": "Isometric Band Chest Press",
+    "variantLabel": "ISOMETRÍA · TENSIÓN FIJA",
+    "targetMuscle": "PECTORAL · RESISTENCIA",
+    "cue": "Sostén empuje isométrico con banda tensa y core activo",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "chest-lowtohigh-band-fly",
+    "variant": "fly_low_high",
+    "title": "Low-to-High Band Fly",
+    "variantLabel": "ANCLAJE BAJO -> ARRIBA",
+    "targetMuscle": "PECTORAL CLAVICULAR",
+    "cue": "Anclaje bajo: sube en diagonal hacia pectoral clavicular",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-resistance-band-floor-press",
+    "variant": "floor_press",
+    "title": "Resistance Band Floor Press",
+    "variantLabel": "EN SUELO · CODO SEGURO",
+    "targetMuscle": "PECTORAL · TRÍCEPS",
+    "cue": "Banda bajo espalda alta; codos a 45° tocando suelo",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-seated-band-chest-press",
+    "variant": "seated_press",
+    "title": "Seated Band Chest Press",
+    "variantLabel": "SENTADO · ESTABLE",
+    "targetMuscle": "PECTORAL MAYOR · TRÍCEPS",
+    "cue": "Sentado con espalda neutra; extiende al frente sin encoger",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "chest-single-arm-band-chest-press",
+    "variant": "single_press",
+    "title": "Single Arm Band Chest Press",
+    "variantLabel": "UNILATERAL · FIRME",
+    "targetMuscle": "PECTORAL · ESTABILIDAD",
+    "cue": "Empuje unilateral resistiendo rotación del tronco",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-single-arm-band-fly",
+    "variant": "fly_single",
+    "title": "Single Arm Band Fly",
+    "variantLabel": "APERTURA UNILATERAL",
+    "targetMuscle": "PECTORAL · ANTIROTACIÓN",
+    "cue": "Aducción unilateral cruzando línea media con control",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-single-arm-standing-press-with-rotation",
+    "variant": "rot_press",
+    "title": "Single Arm Standing Press with Rotation",
+    "variantLabel": "UNILATERAL + ROTACIÓN",
+    "targetMuscle": "PECTORAL · CORE ROTACIONAL",
+    "cue": "Empuja a una mano con ligera rotación torácica controlada",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-standing-band-chest-fly",
+    "variant": "fly_mid",
+    "title": "Standing Band Chest Fly",
+    "variantLabel": "APERTURAS BANDA MEDIO",
+    "targetMuscle": "PECTORAL MAYOR · ADUCCIÓN",
+    "cue": "Brazos casi extendidos cerrando arco al esternón",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "chest-standing-band-chest-press",
+    "variant": "stand_press",
+    "title": "Standing Band Chest Press",
+    "variantLabel": "DE PIE · ANCLAJE DORSAL",
+    "targetMuscle": "PECTORAL MAYOR · CORE",
+    "cue": "Banda anclada atrás; paso estable y empuje frontal",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {"name":"peso-muerto-rumano","variant":"rdl","title":"Peso Muerto Rumano","variantLabel":"NIVEL 1 · BISAGRA","targetMuscle":"Isquios · Glúteo mayor","cue":"Cadera atrás con espalda neutra y carga pegada","painLimit":"DOLOR <= 2/10"},
+  {"name":"single-leg-rdl","variant":"single_rdl","title":"Single Leg RDL","variantLabel":"NIVEL 2 · UNILATERAL","targetMuscle":"Glúteo mayor · Isquios","cue":"Bisagra larga manteniendo pelvis cuadrada al suelo","painLimit":"DOLOR <= 2/10"},
+  {"name":"hamstring-curl-band","variant":"ham_band","title":"Curl Femoral con Banda","variantLabel":"NIVEL 1 · ISQUIOS","targetMuscle":"Isquiotibiales","cue":"Boca abajo, lleva talones hacia glúteos controlado","painLimit":"DOLOR <= 3/10"},
+  {"name":"nordic-hamstring-curl","variant":"nordic","title":"Nordic Hamstring Curl","variantLabel":"NIVEL 2 · EXCÉNTRICO","targetMuscle":"Isquiotibiales","cue":"Baja recto aguantando 3–4 s hasta apoyar manos","painLimit":"DOLOR <= 1/10"},
+  {"name":"remo-mancuerna-banda","variant":"row","title":"Remo Unilateral","variantLabel":"ESPALDA · REMO","targetMuscle":"Dorsal ancho · Romboides","cue":"Codo hacia la cadera y hombros lejos de orejas","painLimit":"DOLOR <= 2/10"},
+  {"name":"renegade-row-db","variant":"renegade","title":"Renegade Row","variantLabel":"ESPALDA + CORE","targetMuscle":"Dorsal · Core","cue":"Base firme en plancha y rema sin rotar el tronco","painLimit":"DOLOR <= 2/10"},
+  {"name":"pull-up-bar-home","variant":"pullup","title":"Dominadas / Remo Barra","variantLabel":"TRACCIÓN VERTICAL","targetMuscle":"Dorsal ancho · Bíceps","cue":"Inicia bajando escápulas y lleva pecho a la barra","painLimit":"DOLOR <= 2/10"},
+  {"name":"banded-biceps-triceps","variant":"arms_band","title":"Brazos con Banda","variantLabel":"NIVEL 1 · TENDÓN","targetMuscle":"Bíceps · Tríceps","cue":"Tensión elástica suave y codos estables sin balanceo","painLimit":"DOLOR <= 3/10"},
+  {"name":"brazos-biceps-triceps","variant":"arms_db","title":"Brazos Mancuernas","variantLabel":"NIVEL 2 · FUERZA","targetMuscle":"Bíceps · Tríceps","cue":"Codos pegados al torso controlando la bajada 2 s","painLimit":"DOLOR <= 2/10"},
+  {"name":"dumbbell-lateral-raises","variant":"lat_raise","title":"Elevaciones Laterales","variantLabel":"HOMBROS · ESCAPULAR","targetMuscle":"Deltoides lateral","cue":"Eleva a altura de hombros en plano ~30° adelante","painLimit":"DOLOR <= 2/10"},
+  {"name":"dumbbell-thrusters","variant":"thruster","title":"Dumbbell Thrusters","variantLabel":"FULL BODY · EMPUJE","targetMuscle":"Cuádriceps · Hombros","cue":"Sube de sentadilla transfiriendo impulso sobre cabeza","painLimit":"DOLOR <= 2/10"}
+]

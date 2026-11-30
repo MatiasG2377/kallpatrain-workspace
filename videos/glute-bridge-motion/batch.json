@@ -1,0 +1,29 @@
+[
+  {
+    "name": "puente-gluteos",
+    "variant": "base",
+    "title": "Puente de Glúteos",
+    "variantLabel": "NIVEL 1 · BASE",
+    "targetMuscle": "Glúteo mayor · Isquios",
+    "cue": "Pausa 2 s arriba sin hiperextender lumbar",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "glute-bridge-band",
+    "variant": "band",
+    "title": "Puente con Banda",
+    "variantLabel": "NIVEL 2 · BANDA",
+    "targetMuscle": "Glúteo mayor + Glúteo medio",
+    "cue": "Separa suave rodillas contra la banda al subir",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "single-leg-glute-bridge",
+    "variant": "single_leg",
+    "title": "Puente Unilateral",
+    "variantLabel": "NIVEL 3 · UNILATERAL",
+    "targetMuscle": "Glúteo mayor · Estabilidad pélvica",
+    "cue": "Pelvis nivelada sin rotar al subir con una pierna",
+    "painLimit": "DOLOR <= 2/10"
+  }
+]

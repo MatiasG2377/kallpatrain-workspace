@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="es" data-composition-variables='[{"id": "variant", "type": "string", "label": "Variante", "default": "stand_press"}, {"id": "title", "type": "string", "label": "Título", "default": "Standing Band Chest Press"}, {"id": "variantLabel", "type": "string", "label": "Subtipo", "default": "DE PIE · ANCLAJE DORSAL"}, {"id": "targetMuscle", "type": "string", "label": "Músculo", "default": "PECTORAL MAYOR · CORE"}, {"id": "cue", "type": "string", "label": "Cue", "default": "Banda anclada atrás; paso estable y empuje frontal"}, {"id": "painLimit", "type": "string", "label": "Nivel", "default": "NIVEL · PRINCIPIANTE"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=720" />
+    <title>KallpaTrain — Pecho Bandas Elásticas</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg-canvas: #0a0a0c; --bg-panel: #121216; --ink: #f8fafc; --ink-muted: #9494a0;
+        --magma: #ff5a1f; --magma-soft: #ff8a60; --amber: #ffb800; --border: rgba(255, 255, 255, 0.09);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 720px; height: 720px; overflow: hidden; background: var(--bg-canvas); color: var(--ink); font-family: "Roboto", sans-serif; }
+      #root {
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        background:
+          linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          var(--bg-canvas);
+        background-size: 36px 36px;
+      }
+      .hud-top { position: absolute; top: 28px; left: 32px; right: 32px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+      .brand-row { display: flex; align-items: center; gap: 10px; }
+      .brand-dot { width: 11px; height: 11px; border-radius: 3px; background: var(--magma); }
+      .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--magma-soft); text-transform: uppercase; }
+      .exercise-title { margin-top: 6px; font-size: 28px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; color: var(--ink); max-width: 420px; }
+      .pill-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+      .badge { border-radius: 9999px; border: 1px solid rgba(255, 90, 31, 0.45); background: rgba(255, 90, 31, 0.14); padding: 6px 14px; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; color: var(--magma-soft); text-transform: uppercase; }
+      .badge-amber { border-color: rgba(255, 184, 0, 0.4); background: rgba(255, 184, 0, 0.12); color: var(--amber); }
+      .stage { position: absolute; top: 120px; left: 16px; right: 16px; bottom: 110px; display: flex; align-items: center; justify-content: center; }
+      .stage svg { width: 100%; height: 100%; }
+      .hud-bottom { position: absolute; left: 32px; right: 32px; bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+      .cue-box { display: flex; flex-direction: column; gap: 4px; max-width: 470px; }
+      .cue-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--ink-muted); text-transform: uppercase; }
+      .cue-text { font-size: 19px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+      .telemetry-box { display: flex; align-items: baseline; gap: 10px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-panel); padding: 10px 14px; flex-shrink: 0; }
+      .telemetry-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--ink-muted); text-transform: uppercase; }
+      .telemetry-val { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 700; color: var(--magma); min-width: 58px; text-align: right; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.2" data-width="720" data-height="720">
+      <div id="hud-header" class="clip hud-top" data-start="0" data-duration="3.2" data-track-index="0">
+        <div>
+          <div class="brand-row"><span class="brand-dot"></span><span class="eyebrow" data-var-text="targetMuscle" data-layout-ignore>PECTORAL MAYOR · CORE</span></div>
+          <h1 class="exercise-title" data-var-text="title">Standing Band Chest Press</h1>
+        </div>
+        <div class="pill-stack">
+          <span class="badge" data-var-text="variantLabel" data-layout-ignore>DE PIE · ANCLAJE DORSAL</span>
+          <span class="badge badge-amber" data-var-text="painLimit" data-layout-ignore>NIVEL · PRINCIPIANTE</span>
+        </div>
+      </div>
+
+      <div id="biomechanical-stage" class="clip stage" data-start="0" data-duration="3.2" data-track-index="1">
+        <svg viewBox="0 0 688 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="378" width="600" height="8" rx="4" fill="#1C1C22" />
+          <line x1="44" y1="378" x2="644" y2="378" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+
+          <!-- Escena lateral de pie / sentado / suelo / pullover -->
+          <g id="side-band-scene">
+            <rect id="anchor-post" x="98" y="96" width="16" height="282" rx="6" fill="#18181F" stroke="#646472" stroke-width="2" />
+            <circle id="anchor-ring" cx="114" cy="196" r="7" fill="#FFB800" />
+            <rect id="seat-box" x="196" y="284" width="84" height="94" rx="8" fill="#18181F" stroke="#646472" stroke-width="2" style="display:none" />
+            <path id="band-line-bg" d="" stroke="#FFB800" stroke-width="6" stroke-linecap="round" opacity="0.45" />
+            <path id="leg-b-thigh" d="" fill="#2E2E39" stroke="#9494A0" stroke-width="2" />
+            <path id="leg-b-shin" d="" fill="#262630" stroke="#9494A0" stroke-width="2" />
+            <path id="leg-f-thigh" d="" fill="#3A3A47" stroke="#F8FAFC" stroke-width="2.3" />
+            <path id="leg-f-shin" d="" fill="#33333F" stroke="#F8FAFC" stroke-width="2.3" />
+            <path id="torso-path" d="" fill="#1F2430" stroke="#E4E4EA" stroke-width="2.4" stroke-linejoin="round" />
+            <circle id="head-dot" cx="270" cy="152" r="21" fill="#2E2E38" stroke="#E4E4EA" stroke-width="2.2" />
+            <ellipse id="chest-hot" cx="282" cy="196" rx="22" ry="16" fill="#FF5A1F" opacity="0.35" />
+            <path id="ua-bg" d="" fill="#2B2B36" stroke="#9494A0" stroke-width="2" opacity="0.6" />
+            <path id="fa-bg" d="" fill="#24242E" stroke="#9494A0" stroke-width="2" opacity="0.6" />
+            <path id="ua-fg" d="" fill="#33333E" stroke="#F8FAFC" stroke-width="2.3" />
+            <path id="fa-fg" d="" fill="#2B2B34" stroke="#F8FAFC" stroke-width="2.3" />
+            <path id="band-line-fg" d="" stroke="#FFB800" stroke-width="7.5" stroke-linecap="round" />
+            <circle id="hand-fg" cx="350" cy="196" r="8" fill="#1F2430" stroke="#FF5A1F" stroke-width="2.4" />
+            <circle id="sh-dot" cx="272" cy="194" r="5" fill="#FF5A1F" />
+            <circle id="el-dot" cx="250" cy="222" r="5" fill="#FF5A1F" />
+          </g>
+
+          <!-- Escena frontal aperturas / cruces con banda -->
+          <g id="front-band-scene" style="display:none">
+            <rect x="64" y="96" width="14" height="282" rx="5" fill="#18181F" stroke="#646472" stroke-width="2" />
+            <rect x="610" y="96" width="14" height="282" rx="5" fill="#18181F" stroke="#646472" stroke-width="2" />
+            <circle id="f-anch-l" cx="78" cy="186" r="7" fill="#FFB800" />
+            <circle id="f-anch-r" cx="610" cy="186" r="7" fill="#FFB800" />
+            <path id="f-leg-l" d="" fill="#33333F" stroke="#F8FAFC" stroke-width="2.2" />
+            <path id="f-leg-r" d="" fill="#33333F" stroke="#F8FAFC" stroke-width="2.2" />
+            <rect x="304" y="164" width="80" height="106" rx="18" fill="#1F2430" stroke="#E4E4EA" stroke-width="2.4" />
+            <circle cx="344" cy="134" r="21" fill="#2E2E38" stroke="#E4E4EA" stroke-width="2.2" />
+            <ellipse id="f-hot-l" cx="326" cy="192" rx="18" ry="14" fill="#FF5A1F" opacity="0.3" />
+            <ellipse id="f-hot-r" cx="362" cy="192" rx="18" ry="14" fill="#FF5A1F" opacity="0.3" />
+            <path id="f-band-l" d="" stroke="#FFB800" stroke-width="6.5" stroke-linecap="round" />
+            <path id="f-band-r" d="" stroke="#FFB800" stroke-width="6.5" stroke-linecap="round" />
+            <path id="f-ua-l" d="" fill="#33333E" stroke="#F8FAFC" stroke-width="2.2" />
+            <path id="f-fa-l" d="" fill="#2B2B34" stroke="#F8FAFC" stroke-width="2.2" />
+            <path id="f-ua-r" d="" fill="#33333E" stroke="#F8FAFC" stroke-width="2.2" />
+            <path id="f-fa-r" d="" fill="#2B2B34" stroke="#F8FAFC" stroke-width="2.2" />
+            <circle id="f-hand-l" cx="220" cy="196" r="8" fill="#1F2430" stroke="#FF5A1F" stroke-width="2.4" />
+            <circle id="f-hand-r" cx="468" cy="196" r="8" fill="#1F2430" stroke="#FF5A1F" stroke-width="2.4" />
+          </g>
+        </svg>
+      </div>
+
+      <div id="hud-footer" class="clip hud-bottom" data-start="0" data-duration="3.2" data-track-index="2">
+        <div class="cue-box">
+          <span class="cue-label" data-layout-ignore>Clave de ejecución</span>
+          <span class="cue-text" data-var-text="cue">Banda anclada atrás; paso estable y empuje frontal</span>
+        </div>
+        <div class="telemetry-box">
+          <span class="telemetry-label" data-layout-ignore>Tensión</span>
+          <span id="tension-readout" class="telemetry-val">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const vars = window.__hyperframes.getVariables();
+      const variant = vars.variant || "stand_press";
+      const frontModes = ["fly_mid","fly_cross","fly_single","fly_high_low","fly_low_high","fly_around"];
+      const isFront = frontModes.includes(variant);
+      const isFloor = variant === "floor_press" || variant === "band_pullover";
+      const isSeated = variant === "seated_press";
+      const isPullover = variant === "band_pullover";
+      const isAlt = variant === "alt_press";
+
+      document.getElementById("side-band-scene").style.display = isFront ? "none" : "block";
+      document.getElementById("front-band-scene").style.display = isFront ? "block" : "none";
+      document.getElementById("seat-box").style.display = isSeated ? "block" : "none";
+      document.getElementById("anchor-post").style.display = variant === "floor_press" ? "none" : "block";
+      document.getElementById("anchor-ring").style.display = variant === "floor_press" ? "none" : "block";
+      if (variant === "single_press" || isPullover) {
+        document.getElementById("ua-bg").style.display = "none";
+        document.getElementById("fa-bg").style.display = "none";
+      }
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function limbD(ax, ay, bx, by, wA, wB) {
+        const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1;
+        const nx = dy / len, ny = -dx / len;
+        return `M ${(ax + nx * wA).toFixed(1)} ${(ay + ny * wA).toFixed(1)} ` +
+          `L ${(bx + nx * wB).toFixed(1)} ${(by + ny * wB).toFixed(1)} ` +
+          `L ${(bx - nx * wB).toFixed(1)} ${(by - ny * wB).toFixed(1)} ` +
+          `L ${(ax - nx * wA).toFixed(1)} ${(ay - ny * wA).toFixed(1)} Z`;
+      }
+
+      const readoutEl = document.getElementById("tension-readout");
+
+      function applyPose(t) {
+        const effT = variant === "iso_press" ? (0.85 + Math.sin(t * Math.PI) * 0.15) : t;
+        if (isFront) {
+          const anchY = variant === "fly_high_low" ? 112 : variant === "fly_low_high" ? 326 : 190;
+          document.getElementById("f-anch-l").setAttribute("cy", anchY);
+          document.getElementById("f-anch-r").setAttribute("cy", anchY);
+          document.getElementById("f-leg-l").setAttribute("d", limbD(324, 266, 304, 372, 16, 10));
+          document.getElementById("f-leg-r").setAttribute("d", limbD(364, 266, 384, 372, 16, 10));
+
+          const shLx = 304, shRx = 384, shY = 186;
+          let hLx, hLy, hRx, hRy;
+          if (variant === "fly_around") {
+            const ang = lerp(-1.25, 1.35, effT);
+            hLx = 344 - Math.cos(ang) * 112;
+            hLy = 190 - Math.sin(ang) * 95;
+            hRx = 344 + Math.cos(ang) * 112;
+            hRy = hLy;
+          } else {
+            const targetSpread = variant === "fly_cross" ? -16 : 6;
+            const yTarget = variant === "fly_high_low" ? 236 : variant === "fly_low_high" ? 156 : 194;
+            const yStart = variant === "fly_high_low" ? 160 : variant === "fly_low_high" ? 228 : 194;
+            hLx = lerp(196, 344 - targetSpread, effT);
+            hRx = variant === "fly_single" ? 396 : lerp(492, 344 + targetSpread, effT);
+            hLy = lerp(yStart, yTarget, effT);
+            hRy = variant === "fly_single" ? 234 : hLy;
+          }
+          const elLx = lerp(shLx, hLx, 0.5), elLy = lerp(shY, hLy, 0.5) + 12;
+          const elRx = lerp(shRx, hRx, 0.5), elRy = lerp(shY, hRy, 0.5) + 12;
+          document.getElementById("f-ua-l").setAttribute("d", limbD(shLx, shY, elLx, elLy, 10, 8));
+          document.getElementById("f-fa-l").setAttribute("d", limbD(elLx, elLy, hLx, hLy, 8, 6));
+          document.getElementById("f-ua-r").setAttribute("d", limbD(shRx, shY, elRx, elRy, 10, 8));
+          document.getElementById("f-fa-r").setAttribute("d", limbD(elRx, elRy, hRx, hRy, 8, 6));
+          document.getElementById("f-hand-l").setAttribute("cx", hLx.toFixed(1));
+          document.getElementById("f-hand-l").setAttribute("cy", hLy.toFixed(1));
+          document.getElementById("f-hand-r").setAttribute("cx", hRx.toFixed(1));
+          document.getElementById("f-hand-r").setAttribute("cy", hRy.toFixed(1));
+          document.getElementById("f-band-l").setAttribute("d", `M 78 ${anchY} L ${hLx.toFixed(1)} ${hLy.toFixed(1)}`);
+          document.getElementById("f-band-r").setAttribute("d", `M 610 ${anchY} L ${hRx.toFixed(1)} ${hRy.toFixed(1)}`);
+          document.getElementById("f-hot-l").setAttribute("opacity", (0.25 + effT * 0.65).toFixed(2));
+          document.getElementById("f-hot-r").setAttribute("opacity", (0.25 + effT * 0.65).toFixed(2));
+          readoutEl.textContent = `${Math.round(effT * 100)}%`;
+          return;
+        }
+
+        if (isFloor) {
+          const hipX = 336, hipY = 344, shX = 212, shY = 340;
+          document.getElementById("torso-path").setAttribute("d", limbD(hipX, hipY, shX, shY, 20, 22));
+          document.getElementById("head-dot").setAttribute("cx", "170");
+          document.getElementById("head-dot").setAttribute("cy", "336");
+          document.getElementById("leg-f-thigh").setAttribute("d", limbD(hipX, hipY, 412, 286, 18, 14));
+          document.getElementById("leg-f-shin").setAttribute("d", limbD(412, 286, 464, 372, 13, 9));
+          document.getElementById("leg-b-thigh").setAttribute("d", "");
+          document.getElementById("leg-b-shin").setAttribute("d", "");
+
+          if (isPullover) {
+            document.getElementById("anchor-ring").setAttribute("cy", "338");
+            const ang = lerp(-2.7, -1.25, effT);
+            const hX = shX + Math.cos(ang) * 124, hY = shY + Math.sin(ang) * 124;
+            const eX = lerp(shX, hX, 0.52), eY = lerp(shY, hY, 0.52) - 6;
+            document.getElementById("ua-fg").setAttribute("d", limbD(shX, shY, eX, eY, 10, 8));
+            document.getElementById("fa-fg").setAttribute("d", limbD(eX, eY, hX, hY, 8, 6));
+            document.getElementById("hand-fg").setAttribute("cx", hX.toFixed(1));
+            document.getElementById("hand-fg").setAttribute("cy", hY.toFixed(1));
+            document.getElementById("band-line-fg").setAttribute("d", `M 114 338 L ${hX.toFixed(1)} ${hY.toFixed(1)}`);
+            document.getElementById("sh-dot").setAttribute("cx", shX);
+            document.getElementById("sh-dot").setAttribute("cy", shY);
+            document.getElementById("el-dot").setAttribute("cx", eX.toFixed(1));
+            document.getElementById("el-dot").setAttribute("cy", eY.toFixed(1));
+            document.getElementById("chest-hot").setAttribute("cx", shX + 20);
+            document.getElementById("chest-hot").setAttribute("cy", shY - 8);
+            document.getElementById("chest-hot").setAttribute("opacity", (0.25 + effT * 0.65).toFixed(2));
+            readoutEl.textContent = `${Math.round(effT * 100)}%`;
+            return;
+          }
+
+          const hY = lerp(338, 224, effT), hX = lerp(shX + 4, shX + 8, effT);
+          const eX = lerp(shX - 8, shX + 4, effT), eY = lerp(346, (shY + hY) * 0.5, effT);
+          document.getElementById("ua-fg").setAttribute("d", limbD(shX, shY, eX, eY, 10, 8));
+          document.getElementById("fa-fg").setAttribute("d", limbD(eX, eY, hX, hY, 8, 6));
+          document.getElementById("hand-fg").setAttribute("cx", hX.toFixed(1));
+          document.getElementById("hand-fg").setAttribute("cy", hY.toFixed(1));
+          document.getElementById("band-line-fg").setAttribute("d", `M ${shX} 352 Q ${shX - 24} ${(352 + hY) * 0.5} ${hX.toFixed(1)} ${hY.toFixed(1)}`);
+          document.getElementById("sh-dot").setAttribute("cx", shX);
+          document.getElementById("sh-dot").setAttribute("cy", shY);
+          document.getElementById("el-dot").setAttribute("cx", eX.toFixed(1));
+          document.getElementById("el-dot").setAttribute("cy", eY.toFixed(1));
+          document.getElementById("chest-hot").setAttribute("cx", shX + 22);
+          document.getElementById("chest-hot").setAttribute("cy", shY - 12);
+          document.getElementById("chest-hot").setAttribute("opacity", (0.25 + effT * 0.65).toFixed(2));
+          readoutEl.textContent = `${Math.round(effT * 100)}%`;
+          return;
+        }
+
+        // Standing or Seated press
+        const hipX = 248, hipY = isSeated ? 276 : 262;
+        const shX = isSeated ? 248 : 272, shY = isSeated ? 182 : 172;
+        document.getElementById("anchor-ring").setAttribute("cy", shY);
+        document.getElementById("torso-path").setAttribute("d", limbD(hipX, hipY, shX, shY, 20, 22));
+        document.getElementById("head-dot").setAttribute("cx", shX + 4);
+        document.getElementById("head-dot").setAttribute("cy", shY - 36);
+
+        if (isSeated) {
+          document.getElementById("leg-f-thigh").setAttribute("d", limbD(hipX, hipY, 336, 280, 18, 14));
+          document.getElementById("leg-f-shin").setAttribute("d", limbD(336, 280, 342, 372, 13, 9));
+          document.getElementById("leg-b-thigh").setAttribute("d", "");
+          document.getElementById("leg-b-shin").setAttribute("d", "");
+        } else {
+          document.getElementById("leg-b-thigh").setAttribute("d", limbD(hipX, hipY, 226, 318, 16, 13));
+          document.getElementById("leg-b-shin").setAttribute("d", limbD(226, 318, 204, 374, 12, 8));
+          document.getElementById("leg-f-thigh").setAttribute("d", limbD(hipX, hipY, 304, 316, 18, 14));
+          document.getElementById("leg-f-shin").setAttribute("d", limbD(304, 316, 312, 374, 13, 9));
+        }
+
+        const pFg = isAlt ? Math.max(0, Math.min(1, effT * 1.4)) : effT;
+        const pBg = isAlt ? Math.max(0, Math.min(1, (1 - effT) * 1.4)) : effT;
+        const rotBonus = variant === "rot_press" ? pFg * 22 : 0;
+
+        const hX = lerp(shX + 18, shX + 132 + rotBonus, pFg);
+        const hY = lerp(shY + 18, shY + 6, pFg);
+        const eX = lerp(shX - 28, lerp(shX, hX, 0.5), pFg);
+        const eY = lerp(shY + 34, shY + 12, pFg);
+        document.getElementById("ua-fg").setAttribute("d", limbD(shX, shY, eX, eY, 10, 8));
+        document.getElementById("fa-fg").setAttribute("d", limbD(eX, eY, hX, hY, 8, 6));
+        document.getElementById("hand-fg").setAttribute("cx", hX.toFixed(1));
+        document.getElementById("hand-fg").setAttribute("cy", hY.toFixed(1));
+        document.getElementById("band-line-fg").setAttribute("d", `M 114 ${shY} L ${(shX - 8)} ${shY + 4} L ${hX.toFixed(1)} ${hY.toFixed(1)}`);
+
+        const bgHX = lerp(shX + 12, shX + 118, pBg), bgHY = lerp(shY + 8, shY - 2, pBg);
+        const bgEX = lerp(shX - 24, lerp(shX, bgHX, 0.5), pBg), bgEY = lerp(shY + 24, shY + 2, pBg);
+        document.getElementById("ua-bg").setAttribute("d", limbD(shX + 4, shY - 4, bgEX, bgEY, 9, 7));
+        document.getElementById("fa-bg").setAttribute("d", limbD(bgEX, bgEY, bgHX, bgHY, 7, 5));
+        document.getElementById("band-line-bg").setAttribute("d", `M 114 ${shY} L ${bgHX.toFixed(1)} ${bgHY.toFixed(1)}`);
+
+        document.getElementById("sh-dot").setAttribute("cx", shX);
+        document.getElementById("sh-dot").setAttribute("cy", shY);
+        document.getElementById("el-dot").setAttribute("cx", eX.toFixed(1));
+        document.getElementById("el-dot").setAttribute("cy", eY.toFixed(1));
+        document.getElementById("chest-hot").setAttribute("cx", shX + 16);
+        document.getElementById("chest-hot").setAttribute("cy", shY + 10);
+        document.getElementById("chest-hot").setAttribute("opacity", (0.22 + pFg * 0.68).toFixed(2));
+        readoutEl.textContent = `${Math.round(pFg * 100)}%`;
+      }
+
+      const state = { progress: 0 };
+      applyPose(0);
+      const isExp = variant === "exp_press";
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(state, { progress: 0 }, { progress: 1, duration: isExp ? 0.55 : 1.25, ease: isExp ? "power3.out" : "power2.out", onUpdate: () => applyPose(state.progress) }, 0.2)
+        .to(state, { progress: 0, duration: isExp ? 1.8 : 1.35, ease: "power2.inOut", onUpdate: () => applyPose(state.progress) }, isExp ? 1.0 : 1.75);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

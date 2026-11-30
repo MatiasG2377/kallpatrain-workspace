@@ -1,0 +1,10 @@
+[
+  {"name":"doorway-chest-stretch","variant":"doorway","title":"Estiramiento Pectoral Pared","variantLabel":"MOVILIDAD PECHO","targetMuscle":"Pectoral mayor/menor","cue":"Antebrazos en marco o pared; avanza suave sin arquear","painLimit":"DOLOR <= 3/10"},
+  {"name":"figure-four-piriformis-stretch","variant":"figure_four","title":"Estiramiento Figure Four","variantLabel":"MOVILIDAD GLÚTEO","targetMuscle":"Piriforme · Glúteo medio","cue":"Cruza tobillo sobre rodilla y acerca suave el muslo","painLimit":"DOLOR <= 4/10"},
+  {"name":"hip-90-90-switches","variant":"hip_90_90","title":"90/90 Hip Switches","variantLabel":"MOVILIDAD CADERA","targetMuscle":"Rotadores cadera · Glúteo","cue":"Gira rodillas lado a lado sentado con talones firmes","painLimit":"DOLOR <= 3/10"},
+  {"name":"leg-swings-dynamic","variant":"leg_swings","title":"Leg Swings Dinámicos","variantLabel":"RAMP · MOVILIDAD","targetMuscle":"Isquios · Flexores cadera","cue":"Apoyo en pared y balancea pierna aumentando amplitud","painLimit":"DOLOR <= 3/10"},
+  {"name":"short-foot-toe-yoga","variant":"short_foot","title":"Short Foot & Toe Yoga","variantLabel":"REHAB ARCO PIE","targetMuscle":"Intrínsecos del pie","cue":"Eleva el arco atrayendo metatarso al talón sin doblar dedos","painLimit":"DOLOR <= 3/10"},
+  {"name":"lateral-shuffle-defensive-slides","variant":"shuffle","title":"Lateral Shuffle Agilidad","variantLabel":"CAMBIO DIRECCIÓN","targetMuscle":"Glúteo medio · Aductores","cue":"Cadera baja, desliza lateral sin cruzar pies ni rodillas","painLimit":"DOLOR <= 1/10"},
+  {"name":"medball-rotational-throw","variant":"rot_throw","title":"Giro Rotacional Explosivo","variantLabel":"POTENCIA CORE","targetMuscle":"Oblicuos · Cadera","cue":"Genera rotación desde cadera trasera y frena estable","painLimit":"DOLOR <= 2/10"},
+  {"name":"wrist-forearm-rehab-pack","variant":"wrist","title":"Muñeca y Antebrazo 4 Vías","variantLabel":"REHAB MUÑECA/CODO","targetMuscle":"Flexores · Extensores","cue":"Antebrazo apoyado en muslo; mueve solo la muñeca lento","painLimit":"DOLOR <= 3/10"}
+]

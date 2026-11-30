@@ -1,0 +1,182 @@
+[
+  {
+    "name": "chest-alternating-dumbbell-floor-press",
+    "variant": "alt_floor_press",
+    "title": "Alternating Dumbbell Floor Press",
+    "variantLabel": "SUELO · ALTERNADO",
+    "targetMuscle": "PECTORAL · CORE ANTIROTACIÓN",
+    "cue": "Alterna brazos sin rotar torso; codos tocan piso 1 s",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-decline-dumbbell-fly",
+    "variant": "fly_decline",
+    "title": "Decline Dumbbell Fly",
+    "variantLabel": "APERTURAS · DECLINADO",
+    "targetMuscle": "PECTORAL INFERIOR",
+    "cue": "Apertura declinada con control en fase excéntrica",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-decline-dumbbell-press",
+    "variant": "bench_decline",
+    "title": "Decline Dumbbell Press",
+    "variantLabel": "BANCO DECLINADO",
+    "targetMuscle": "PECTORAL INFERIOR · TRÍCEPS",
+    "cue": "Banco declinado; baja controlado sin encoger hombros",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-dumbbell-around-the-world",
+    "variant": "around_world",
+    "title": "Dumbbell Around the World",
+    "variantLabel": "ARCO CIRCULAR 180°",
+    "targetMuscle": "PECTORAL · MOVILIDAD HOMBRO",
+    "cue": "Traza semicírculo amplio sin bloquear ni doblar codos",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-dumbbell-bench-press",
+    "variant": "bench_flat",
+    "title": "Dumbbell Bench Press",
+    "variantLabel": "BANCO PLANO · BASE",
+    "targetMuscle": "PECTORAL MAYOR · DELTOIDES ANT.",
+    "cue": "Escápulas retraídas en banco; baja a línea media y empuja",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "chest-dumbbell-crush-press",
+    "variant": "squeeze_flat",
+    "title": "Dumbbell Crush Press",
+    "variantLabel": "CRUSH PRESS · ISOTENSIÓN",
+    "targetMuscle": "PECTORAL ESTERNAL · CORE",
+    "cue": "Aprieta mancuernas al centro sin perder tensión escapular",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-dumbbell-floor-fly",
+    "variant": "fly_floor",
+    "title": "Dumbbell Floor Fly",
+    "variantLabel": "APERTURAS EN SUELO",
+    "targetMuscle": "PECTORAL · PROTECCIÓN HOMBRO",
+    "cue": "El suelo limita profundidad protegiendo el hombro anterior",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-dumbbell-floor-press",
+    "variant": "floor_press",
+    "title": "Dumbbell Floor Press",
+    "variantLabel": "SUELO · EMPOJE SEGURO",
+    "targetMuscle": "PECTORAL MAYOR · TRÍCEPS",
+    "cue": "Toca codos suave en el suelo 1 s y empuja arriba",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "chest-dumbbell-fly-to-press",
+    "variant": "fly_to_press",
+    "title": "Dumbbell Fly to Press",
+    "variantLabel": "HÍBRIDO · FLY -> PRESS",
+    "targetMuscle": "PECTORAL COMPLETO · TRÍCEPS",
+    "cue": "Abre en crucifijo abajo y empuja vertical juntando arriba",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-dumbbell-hex-press",
+    "variant": "squeeze_flat",
+    "title": "Dumbbell Hex Press",
+    "variantLabel": "HEX PRESS · BLOQUEO CENTRO",
+    "targetMuscle": "PECTORAL MEDIO · TRÍCEPS",
+    "cue": "Junta caras hexagonales y empuja vertical desde esternón",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-dumbbell-press-with-rotation",
+    "variant": "bench_rotation",
+    "title": "Dumbbell Press with Rotation",
+    "variantLabel": "PRONO -> SUPINO",
+    "targetMuscle": "PECTORAL MAYOR · ADUCCIÓN",
+    "cue": "Rota muñecas hacia adentro al subir para exprimir pecho",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-dumbbell-pullover",
+    "variant": "pullover",
+    "title": "Dumbbell Pullover",
+    "variantLabel": "PULLOVER · EXPANSIÓN TORÁCICA",
+    "targetMuscle": "PECTORAL · DORSAL · SERRATO",
+    "cue": "Lleva mancuerna tras la cabeza estirando pecho y dorsal",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-dumbbell-squeeze-press",
+    "variant": "squeeze_flat",
+    "title": "Dumbbell Squeeze Press",
+    "variantLabel": "SQUEEZE · TENSIÓN CENTRAL",
+    "targetMuscle": "PECTORAL ESTERNAL · TRÍCEPS",
+    "cue": "Presiona mancuernas entre sí durante todo el recorrido",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-flat-dumbbell-chest-fly",
+    "variant": "fly_flat",
+    "title": "Flat Dumbbell Chest Fly",
+    "variantLabel": "APERTURAS · PLANO",
+    "targetMuscle": "PECTORAL MAYOR · ESTIRAMIENTO",
+    "cue": "Semiflexión fija de codo; abre en arco y junta al centro",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-incline-dumbbell-fly",
+    "variant": "fly_incline",
+    "title": "Incline Dumbbell Fly",
+    "variantLabel": "APERTURAS · 30° INCLINADO",
+    "targetMuscle": "PECTORAL CLAVICULAR",
+    "cue": "Apertura inclinada a 30° sin bajar codos de más",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-incline-dumbbell-press",
+    "variant": "bench_incline",
+    "title": "Incline Dumbbell Press",
+    "variantLabel": "BANCO 30° · CLAVICULAR",
+    "targetMuscle": "PECTORAL SUPERIOR · TRÍCEPS",
+    "cue": "Banco inclinado 30° enfocado en pectoral clavicular",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-incline-dumbbell-squeeze-press",
+    "variant": "squeeze_incline",
+    "title": "Incline Dumbbell Squeeze Press",
+    "variantLabel": "BANCO 30° · SQUEEZE",
+    "targetMuscle": "PECTORAL SUPERIOR · CENTRO",
+    "cue": "Banco 30° juntando mancuernas para fibras superiores",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-neutral-grip-dumbbell-press",
+    "variant": "bench_neutral",
+    "title": "Neutral Grip Dumbbell Press",
+    "variantLabel": "AGARRE NEUTRO",
+    "targetMuscle": "PECTORAL · HOMBRO AMIGABLE",
+    "cue": "Palmas enfrentadas en agarre neutro cuidando el hombro",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "chest-single-arm-dumbbell-bench-press",
+    "variant": "single_bench",
+    "title": "Single Arm Dumbbell Bench Press",
+    "variantLabel": "BANCO · UNILATERAL",
+    "targetMuscle": "PECTORAL · ESTABILIDAD CORE",
+    "cue": "Un brazo en banco; bloquea core ante torsión lateral",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-single-arm-dumbbell-floor-press",
+    "variant": "single_floor_press",
+    "title": "Single Arm Dumbbell Floor Press",
+    "variantLabel": "SUELO · UNILATERAL",
+    "targetMuscle": "PECTORAL · OBLICUOS",
+    "cue": "Empuje unilateral con abdomen firme sin girar cadera",
+    "painLimit": "NIVEL · INTERMEDIO"
+  }
+]

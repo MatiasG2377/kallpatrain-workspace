@@ -1,0 +1,666 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"variant","type":"enum","label":"Variante","default":"base","options":[{"value":"base","label":"Base sin carga"},{"value":"band","label":"Con banda"},{"value":"elevated","label":"Elevado en plancha"},{"value":"elevated_band","label":"Elevado + banda"}]},
+    {"id":"title","type":"string","label":"Título ejercicio","default":"Clamshell"},
+    {"id":"variantLabel","type":"string","label":"Etiqueta variante","default":"NIVEL 1 · BASE"},
+    {"id":"targetMuscle","type":"string","label":"Músculo principal","default":"Glúteo medio"},
+    {"id":"cue","type":"string","label":"Cue técnico","default":"Pies juntos · Abre la rodilla sin rotar cadera"},
+    {"id":"painLimit","type":"string","label":"Umbral dolor","default":"DOLOR <= 3/10"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=720" />
+    <title>KallpaTrain — Clamshell Motion</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg-canvas: #0a0a0c;
+        --bg-panel: #121216;
+        --ink: #f8fafc;
+        --ink-muted: #9494a0;
+        --magma: #ff5a1f;
+        --magma-soft: #ff8a60;
+        --amber: #ffb800;
+        --border: rgba(255, 255, 255, 0.09);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 720px;
+        height: 720px;
+        overflow: hidden;
+        background: var(--bg-canvas);
+        color: var(--ink);
+        font-family: "Inter", sans-serif;
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background:
+          linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          var(--bg-canvas);
+        background-size: 36px 36px;
+      }
+
+      .hud-top {
+        position: absolute;
+        top: 28px;
+        left: 32px;
+        right: 32px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+        background: var(--magma);
+      }
+
+      .eyebrow {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        color: var(--magma-soft);
+        text-transform: uppercase;
+      }
+
+      .exercise-title {
+        margin-top: 6px;
+        font-family: "Outfit", sans-serif;
+        font-size: 36px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.05;
+        color: var(--ink);
+      }
+
+      .pill-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+      }
+
+      .badge {
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 90, 31, 0.45);
+        background: rgba(255, 90, 31, 0.14);
+        padding: 6px 14px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: var(--magma-soft);
+        text-transform: uppercase;
+      }
+
+      .badge-amber {
+        border-color: rgba(255, 184, 0, 0.4);
+        background: rgba(255, 184, 0, 0.12);
+        color: var(--amber);
+      }
+
+      .stage {
+        position: absolute;
+        top: 118px;
+        left: 16px;
+        right: 16px;
+        bottom: 108px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .stage svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .hud-bottom {
+        position: absolute;
+        left: 32px;
+        right: 32px;
+        bottom: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-top: 1px solid var(--border);
+        padding-top: 16px;
+      }
+
+      .cue-box {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .cue-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        color: var(--ink-muted);
+        text-transform: uppercase;
+      }
+
+      .cue-text {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .telemetry-box {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--bg-panel);
+        padding: 10px 16px;
+        flex-shrink: 0;
+      }
+
+      .telemetry-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        color: var(--ink-muted);
+        text-transform: uppercase;
+      }
+
+      .telemetry-val {
+        font-family: "JetBrains Mono", monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--magma);
+        min-width: 58px;
+        text-align: right;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="3.2"
+      data-width="720"
+      data-height="720"
+    >
+      <div
+        id="hud-header"
+        class="clip hud-top"
+        data-start="0"
+        data-duration="3.2"
+        data-track-index="0"
+      >
+        <div>
+          <div class="brand-row">
+            <span class="brand-dot"></span>
+            <span class="eyebrow" data-var-text="targetMuscle" data-layout-ignore>Glúteo medio</span>
+          </div>
+          <h1 class="exercise-title" data-var-text="title">Clamshell</h1>
+        </div>
+
+        <div class="pill-stack">
+          <span class="badge" data-var-text="variantLabel" data-layout-ignore>NIVEL 1 · BASE</span>
+          <span class="badge badge-amber" data-var-text="painLimit" data-layout-ignore>DOLOR &lt;= 3/10</span>
+        </div>
+      </div>
+
+      <div
+        id="biomechanical-stage"
+        class="clip stage"
+        data-start="0"
+        data-duration="3.2"
+        data-track-index="1"
+      >
+        <svg viewBox="0 0 688 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Colchoneta / suelo de referencia -->
+          <rect x="44" y="348" width="600" height="8" rx="4" fill="#1C1C22" />
+          <line x1="44" y1="348" x2="644" y2="348" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+
+          <!-- Arco guía de apertura de rodilla (limpio por fuera de la rodilla) -->
+          <path
+            d="M 168 298 A 145 145 0 0 1 208 158"
+            stroke="rgba(255, 90, 31, 0.25)"
+            stroke-width="2.5"
+            stroke-dasharray="5 5"
+            stroke-linecap="round"
+          />
+          <path
+            id="angle-arc-active"
+            d="M 168 298 A 145 145 0 0 1 208 158"
+            stroke="#FF5A1F"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+
+          <g id="athlete-rig">
+            <!-- PIERNA INFERIOR DE APOYO (rodilla doblada hacia abajo/adelante, pie atrás) -->
+            <g id="bottom-leg">
+              <!-- Pantorrilla inferior -->
+              <path
+                d="M 204 322 L 116 322 L 118 338 L 210 340 Z"
+                fill="#26262E"
+                stroke="#8F8F9C"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <!-- Zapatilla inferior -->
+              <path
+                d="M 72 326 C 72 314, 94 308, 122 312 L 126 338 C 100 342, 72 338, 72 326 Z"
+                fill="#1D1D24"
+                stroke="#A1A1AA"
+                stroke-width="2"
+              />
+              <!-- Muslo inferior doblado apoyado en colchoneta -->
+              <path
+                d="M 326 296 C 288 308, 246 318, 204 316 C 192 316, 190 342, 212 342 C 258 342, 304 336, 344 328 Z"
+                fill="#2F2F39"
+                stroke="#A1A1AA"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </g>
+
+            <!-- BRAZO INFERIOR + CABEZA (modo recostado: base / band) -->
+            <g id="head-and-arm-lying">
+              <path
+                d="M 502 252 C 538 262, 578 286, 594 314 C 598 324, 592 332, 578 330 L 520 318 C 512 316, 510 302, 524 302 L 566 308 L 542 260"
+                fill="#2B2B34"
+                stroke="#B4B4C0"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M 526 226 C 514 202, 528 176, 554 176 C 578 176, 590 198, 582 222 C 574 244, 540 250, 526 226 Z"
+                fill="#2E2E38"
+                stroke="#E4E4EA"
+                stroke-width="2.2"
+              />
+              <path
+                d="M 530 192 C 542 174, 572 174, 582 198"
+                stroke="#FF8A60"
+                stroke-width="3"
+                stroke-linecap="round"
+                opacity="0.7"
+              />
+            </g>
+
+            <!-- BRAZO INFERIOR EN PLANCHA + CABEZA ALINEADA (modo elevated) -->
+            <g id="head-and-arm-elevated" style="display: none">
+              <!-- Antebrazo apoyado firme vertical -> horizontal en colchoneta (y=342) -->
+              <path
+                d="M 484 226 L 518 320 C 522 332, 514 342, 498 342 L 434 342 C 422 342, 422 324, 434 324 L 486 324 L 464 244 Z"
+                fill="#2B2B34"
+                stroke="#E4E4EA"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+              <!-- Cabeza alineada con columna diagonal -->
+              <circle
+                cx="536"
+                cy="182"
+                r="26"
+                fill="#2E2E38"
+                stroke="#E4E4EA"
+                stroke-width="2.2"
+              />
+              <path
+                d="M 518 164 C 534 150, 560 156, 562 180"
+                stroke="#FF8A60"
+                stroke-width="3"
+                stroke-linecap="round"
+                opacity="0.7"
+              />
+            </g>
+
+            <!-- TORSO Y CADERA (top deportivo + shorts, vista 3/4 lateral) -->
+            <g id="torso-and-shorts">
+              <!-- Camiseta / top del atleta -->
+              <path
+                d="M 382 246 C 414 226, 464 218, 514 236 C 528 242, 534 264, 520 288 C 502 318, 456 326, 408 320 L 382 246 Z"
+                fill="#1F2430"
+                stroke="#E4E4EA"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+              <!-- Cintura / abdomen -->
+              <path
+                d="M 340 246 C 356 244, 372 244, 384 246 L 408 320 C 384 324, 360 326, 344 326 Z"
+                fill="#2E2E38"
+                stroke="#D4D4D8"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <!-- Resaltado Core Lateral / Oblicuo (activo en plancha elevada) -->
+              <ellipse
+                id="core-hotspot"
+                cx="378"
+                cy="312"
+                rx="32"
+                ry="11"
+                fill="#FFB800"
+                opacity="0"
+              />
+              <!-- Shorts / pelvis -->
+              <path
+                d="M 278 260 C 296 236, 326 234, 348 246 C 358 274, 358 308, 344 334 C 316 336, 290 330, 272 314 Z"
+                fill="#252A36"
+                stroke="#E4E4EA"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+              <!-- Zona anatómica activa: Glúteo medio (pulsa en Magma al abrir) -->
+              <ellipse
+                id="glute-hotspot"
+                cx="312"
+                cy="268"
+                rx="28"
+                ry="20"
+                transform="rotate(-14 312 268)"
+                fill="#FF5A1F"
+                opacity="0.22"
+              />
+            </g>
+
+            <!-- PIERNA SUPERIOR ANIMADA (interpolada entre cerrada y abierta con pies juntos) -->
+            <g id="top-leg">
+              <!-- Pantorrilla superior -->
+              <path
+                id="top-shin"
+                d="M 206 292 L 122 302 L 122 318 L 214 314 Z"
+                fill="#353541"
+                stroke="#F8FAFC"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+              <!-- Zapatilla superior (permanece sobre la zapatilla inferior) -->
+              <path
+                id="top-shoe"
+                d="M 76 306 C 76 294, 98 288, 126 292 L 130 318 C 102 322, 76 318, 76 306 Z"
+                fill="#272730"
+                stroke="#F8FAFC"
+                stroke-width="2.2"
+              />
+              <!-- Banda elástica gruesa tipo mini-band (trasera y frontal sobre muslos) -->
+              <g id="elastic-band-group" style="display: none">
+                <path
+                  id="elastic-band-back"
+                  d="M 226 322 L 226 296"
+                  stroke="#B87D00"
+                  stroke-width="18"
+                  stroke-linecap="round"
+                  opacity="0.7"
+                />
+                <path
+                  id="elastic-band-front"
+                  d="M 226 322 L 226 296"
+                  stroke="#FFB800"
+                  stroke-width="14"
+                  stroke-linecap="round"
+                />
+                <path
+                  id="elastic-band-highlight"
+                  d="M 226 322 L 226 296"
+                  stroke="#FFE28A"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  opacity="0.75"
+                />
+              </g>
+              <!-- Muslo superior esculpido -->
+              <path
+                id="top-thigh"
+                d="M 312 254 C 278 262, 238 278, 206 290 C 194 295, 196 316, 214 316 C 254 314, 294 304, 330 296 Z"
+                fill="#3A3A47"
+                stroke="#F8FAFC"
+                stroke-width="2.4"
+                stroke-linejoin="round"
+              />
+              <!-- Punto de articulación en rodilla -->
+              <circle id="top-knee-dot" cx="206" cy="302" r="5.5" fill="#FF5A1F" />
+            </g>
+
+            <!-- BRAZO SUPERIOR ESTABILIZADOR EN COLCHONETA (base / band) -->
+            <path
+              id="top-arm-lying"
+              d="M 454 226 C 432 232, 412 248, 404 268 L 418 320 C 422 332, 404 338, 396 326 L 378 274 C 374 260, 382 246, 402 230 C 422 214, 444 212, 454 226 Z"
+              fill="#33333E"
+              stroke="#E4E4EA"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+            <!-- BRAZO SUPERIOR EN CADERA (modo elevated plancha) -->
+            <path
+              id="top-arm-elevated"
+              style="display: none"
+              d="M 462 224 C 440 202, 412 198, 392 210 L 348 242 C 338 250, 344 266, 358 260 L 404 230 C 418 220, 434 224, 448 238 Z"
+              fill="#33333E"
+              stroke="#E4E4EA"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+          </g>
+        </svg>
+      </div>
+
+      <div
+        id="hud-footer"
+        class="clip hud-bottom"
+        data-start="0"
+        data-duration="3.2"
+        data-track-index="2"
+      >
+        <div class="cue-box">
+          <span class="cue-label" data-layout-ignore>Clave de ejecución</span>
+          <span class="cue-text" data-var-text="cue">Pies juntos · Abre la rodilla sin rotar cadera</span>
+        </div>
+
+        <div class="telemetry-box">
+          <span class="telemetry-label" data-layout-ignore>Abducción</span>
+          <span id="angle-readout" class="telemetry-val">0°</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const vars = window.__hyperframes.getVariables();
+      const variant = vars.variant || "base";
+      const showBand = variant === "band" || variant === "elevated_band";
+      const isElevated = variant === "elevated" || variant === "elevated_band";
+
+      const bandGroup = document.getElementById("elastic-band-group");
+      const bandBack = document.getElementById("elastic-band-back");
+      const bandFront = document.getElementById("elastic-band-front");
+      const bandHighlight = document.getElementById("elastic-band-highlight");
+      bandGroup.style.display = showBand ? "block" : "none";
+
+      const headArmLying = document.getElementById("head-and-arm-lying");
+      const headArmElevated = document.getElementById("head-and-arm-elevated");
+      const topArmLying = document.getElementById("top-arm-lying");
+      const topArmElevated = document.getElementById("top-arm-elevated");
+      const coreHotspot = document.getElementById("core-hotspot");
+      const torsoAndShorts = document.getElementById("torso-and-shorts");
+
+      const athleteRig = document.getElementById("athlete-rig");
+      if (isElevated) {
+        headArmLying.style.display = "none";
+        topArmLying.style.display = "none";
+        headArmElevated.style.display = "block";
+        topArmElevated.style.display = "block";
+        coreHotspot.setAttribute("opacity", "0.52");
+        // Eleva cadera/torso pivoteando sobre rodilla inferior y apoyando antebrazo en y=348
+        torsoAndShorts.setAttribute("transform", "translate(6, -34) rotate(-6 480 280)");
+        headArmElevated.setAttribute("transform", "translate(6, -6)");
+        topArmElevated.setAttribute("transform", "translate(6, -34) rotate(-6 480 280)");
+        athleteRig.setAttribute("transform", "translate(0, 0)");
+      }
+
+      const activeArc = document.getElementById("angle-arc-active");
+      const arcLength = activeArc.getTotalLength();
+      activeArc.style.strokeDasharray = `${arcLength}`;
+      activeArc.style.strokeDashoffset = `${arcLength}`;
+
+      const topThigh = document.getElementById("top-thigh");
+      const topShin = document.getElementById("top-shin");
+      const topShoe = document.getElementById("top-shoe");
+      const topKneeDot = document.getElementById("top-knee-dot");
+      const gluteHotspot = document.getElementById("glute-hotspot");
+      const readoutEl = document.getElementById("angle-readout");
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      // Cinemática con grosor anatómico constante usando normal perpendicular al fémur
+      function applyPose(t) {
+        const hipCenter = isElevated ? { x: 312, y: 248 } : { x: 306, y: 282 };
+        const kx = lerp(202, 232, t);
+        const ky = lerp(isElevated ? 298 : 310, isElevated ? 164 : 178, t) - Math.sin(t * Math.PI) * 10;
+
+        const dx = kx - hipCenter.x;
+        const dy = ky - hipCenter.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = dy / len;
+        const ny = -dx / len;
+
+        const hipHalfW = 24;
+        const kneeHalfW = 14;
+
+        const hTopX = (hipCenter.x + nx * hipHalfW).toFixed(1);
+        const hTopY = (hipCenter.y + ny * hipHalfW).toFixed(1);
+        const hBotX = (hipCenter.x - nx * hipHalfW).toFixed(1);
+        const hBotY = (hipCenter.y - ny * hipHalfW).toFixed(1);
+
+        const kTopX = (kx + nx * kneeHalfW).toFixed(1);
+        const kTopY = (ky + ny * kneeHalfW).toFixed(1);
+        const kBotX = (kx - nx * kneeHalfW).toFixed(1);
+        const kBotY = (ky - ny * kneeHalfW).toFixed(1);
+        const kTipX = (kx + (dx / len) * 14).toFixed(1);
+        const kTipY = (ky + (dy / len) * 14).toFixed(1);
+
+        topThigh.setAttribute(
+          "d",
+          `M ${hTopX} ${hTopY} L ${kTopX} ${kTopY} Q ${kTipX} ${kTipY} ${kBotX} ${kBotY} L ${hBotX} ${hBotY} Q ${(hipCenter.x + 12).toFixed(1)} ${hipCenter.y.toFixed(1)} ${hTopX} ${hTopY} Z`,
+        );
+
+        const shoeLiftY = lerp(0, -4, t);
+        const shoeTilt = lerp(0, 14, t);
+        topShoe.setAttribute(
+          "transform",
+          `translate(0, ${shoeLiftY.toFixed(1)}) rotate(${shoeTilt.toFixed(1)} 122 308)`,
+        );
+
+        const sdx = 122 - kx;
+        const sdy = 304 - ky;
+        const slen = Math.hypot(sdx, sdy) || 1;
+        const snx = sdy / slen;
+        const sny = -sdx / slen;
+        const sk1x = (kx + snx * 11).toFixed(1);
+        const sk1y = (ky + sny * 11).toFixed(1);
+        const sk2x = (kx - snx * 11).toFixed(1);
+        const sk2y = (ky - sny * 11).toFixed(1);
+        const sa1x = (122 + snx * 8).toFixed(1);
+        const sa1y = (304 + sny * 8).toFixed(1);
+        const sa2x = (122 - snx * 8).toFixed(1);
+        const sa2y = (304 - sny * 8).toFixed(1);
+        topShin.setAttribute(
+          "d",
+          `M ${sk1x} ${sk1y} L ${sa1x} ${sa1y} L ${sa2x} ${sa2y} L ${sk2x} ${sk2y} Z`,
+        );
+
+        topKneeDot.setAttribute("cx", kx.toFixed(1));
+        topKneeDot.setAttribute("cy", ky.toFixed(1));
+
+        // Banda mini-band con curvatura y tensión real sobre ambos muslos
+        if (showBand) {
+          const botX = 228;
+          const botY = 330;
+          const topX = lerp(hipCenter.x, kx, 0.72);
+          const topY = lerp(hipCenter.y, ky, 0.72);
+          const ctrlFrontX = ((botX + topX) / 2 - 10).toFixed(1);
+          const ctrlFrontY = ((botY + topY) / 2).toFixed(1);
+          const ctrlBackX = ((botX + topX) / 2 + 12).toFixed(1);
+          const ctrlBackY = ((botY + topY) / 2).toFixed(1);
+
+          const frontD = `M ${botX} ${botY} Q ${ctrlFrontX} ${ctrlFrontY} ${topX.toFixed(1)} ${topY.toFixed(1)}`;
+          const backD = `M ${botX + 6} ${botY - 2} Q ${ctrlBackX} ${ctrlBackY} ${(topX + 6).toFixed(1)} ${(topY - 2).toFixed(1)}`;
+          bandFront.setAttribute("d", frontD);
+          bandHighlight.setAttribute("d", frontD);
+          bandBack.setAttribute("d", backD);
+        }
+
+        gluteHotspot.setAttribute("opacity", (0.2 + t * 0.62).toFixed(2));
+        readoutEl.textContent = `${Math.round(t * 42)}°`;
+      }
+
+      const state = { progress: 0 };
+      applyPose(0);
+
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(
+        state,
+        { progress: 0 },
+        {
+          progress: 1,
+          duration: 1.25,
+          ease: "power2.out",
+          onUpdate: () => applyPose(state.progress),
+        },
+        0.15,
+      )
+        .fromTo(
+          activeArc,
+          { strokeDashoffset: arcLength },
+          { strokeDashoffset: 0, duration: 1.25, ease: "power2.out" },
+          0.15,
+        )
+        .to(
+          state,
+          {
+            progress: 0,
+            duration: 1.2,
+            ease: "power2.inOut",
+            onUpdate: () => applyPose(state.progress),
+          },
+          1.85,
+        )
+        .to(
+          activeArc,
+          { strokeDashoffset: arcLength, duration: 1.2, ease: "power2.inOut" },
+          1.85,
+        );
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"variant","type":"enum","label":"Variante","default":"bear_crawl","options":[{"value":"bear_crawl","label":"Bear Crawl"},{"value":"inchworm","label":"Inchworm Pushup"},{"value":"tyson","label":"Flexiones Tyson"},{"value":"db_press","label":"Press Mancuernas"},{"value":"suitcase","label":"Suitcase Carry"}]},
+    {"id":"title","type":"string","label":"Título","default":"Bear Crawl Controlado"},
+    {"id":"variantLabel","type":"string","label":"Nivel","default":"CORE · LOCOMOCIÓN"},
+    {"id":"targetMuscle","type":"string","label":"Músculo","default":"Core · Serrato · Cuádriceps"},
+    {"id":"cue","type":"string","label":"Cue técnico","default":"Rodillas a 2 cm del suelo; avanza cruzado sin rotar"},
+    {"id":"painLimit","type":"string","label":"Umbral dolor","default":"DOLOR <= 2/10"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=720" />
+    <title>KallpaTrain — Functional Flow &amp; Carries</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --bg-canvas:#0a0a0c; --bg-panel:#121216; --ink:#f8fafc; --ink-muted:#9494a0; --magma:#ff5a1f; --magma-soft:#ff8a60; --amber:#ffb800; --border:rgba(255,255,255,0.09); }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:720px; height:720px; overflow:hidden; background:var(--bg-canvas); color:var(--ink); font-family:"Roboto",sans-serif; }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; background:linear-gradient(to right,rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,0.025) 1px,transparent 1px),var(--bg-canvas); background-size:36px 36px; }
+      .hud-top { position:absolute; top:28px; left:32px; right:32px; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+      .brand-row { display:flex; align-items:center; gap:10px; }
+      .brand-dot { width:11px; height:11px; border-radius:3px; background:var(--magma); }
+      .eyebrow { font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:700; letter-spacing:0.08em; color:var(--magma-soft); text-transform:uppercase; }
+      .exercise-title { margin-top:6px; font-size:30px; font-weight:800; letter-spacing:-0.025em; line-height:1.08; color:var(--ink); max-width:410px; }
+      .pill-stack { display:flex; flex-direction:column; align-items:flex-end; gap:8px; flex-shrink:0; }
+      .badge { border-radius:9999px; border:1px solid rgba(255,90,31,0.45); background:rgba(255,90,31,0.14); padding:6px 14px; font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:700; letter-spacing:0.05em; color:var(--magma-soft); text-transform:uppercase; }
+      .badge-amber { border-color:rgba(255,184,0,0.4); background:rgba(255,184,0,0.12); color:var(--amber); }
+      .stage { position:absolute; top:120px; left:16px; right:16px; bottom:110px; display:flex; align-items:center; justify-content:center; }
+      .stage svg { width:100%; height:100%; }
+      .hud-bottom { position:absolute; left:32px; right:32px; bottom:24px; display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid var(--border); padding-top:14px; }
+      .cue-box { display:flex; flex-direction:column; gap:4px; max-width:470px; }
+      .cue-label { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.1em; color:var(--ink-muted); text-transform:uppercase; }
+      .cue-text { font-size:19px; font-weight:600; color:var(--ink); line-height:1.2; }
+      .telemetry-box { display:flex; align-items:baseline; gap:10px; border-radius:14px; border:1px solid var(--border); background:var(--bg-panel); padding:10px 14px; flex-shrink:0; }
+      .telemetry-label { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; color:var(--ink-muted); text-transform:uppercase; }
+      .telemetry-val { font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; font-size:26px; font-weight:700; color:var(--magma); min-width:54px; text-align:right; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.2" data-width="720" data-height="720">
+      <div id="hud-header" class="clip hud-top" data-start="0" data-duration="3.2" data-track-index="0">
+        <div>
+          <div class="brand-row"><span class="brand-dot"></span><span class="eyebrow" data-var-text="targetMuscle" data-layout-ignore>Core · Serrato · Cuádriceps</span></div>
+          <h1 class="exercise-title" data-var-text="title">Bear Crawl Controlado</h1>
+        </div>
+        <div class="pill-stack">
+          <span class="badge" data-var-text="variantLabel" data-layout-ignore>CORE · LOCOMOCIÓN</span>
+          <span class="badge badge-amber" data-var-text="painLimit" data-layout-ignore>DOLOR &lt;= 2/10</span>
+        </div>
+      </div>
+
+      <div id="biomechanical-stage" class="clip stage" data-start="0" data-duration="3.2" data-track-index="1">
+        <svg viewBox="0 0 688 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="366" width="600" height="8" rx="4" fill="#1C1C22" />
+          <line x1="44" y1="366" x2="644" y2="366" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+
+          <path id="leg2-path" d="" fill="#2A2A35" stroke="#9A9AA8" stroke-width="2" stroke-linejoin="round" />
+          <path id="arm2-path" d="" fill="#252530" stroke="#9A9AA8" stroke-width="2" stroke-linejoin="round" />
+          <path id="thigh-path" d="" fill="#3A3A47" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="round" />
+          <path id="shin-path" d="" fill="#353541" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="round" />
+          <path id="torso-path" d="" fill="#1F2430" stroke="#E4E4EA" stroke-width="2.4" stroke-linejoin="round" />
+          <circle id="head-dot" cx="344" cy="90" r="22" fill="#2E2E38" stroke="#E4E4EA" stroke-width="2.2" />
+          <path id="arm1-path" d="" fill="#33333E" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+          <rect id="db-weight" x="-16" y="-7" width="32" height="14" rx="5" fill="#1D1D24" stroke="#FFB800" stroke-width="2.4" style="display:none" />
+
+          <ellipse id="target-hot" cx="344" cy="240" rx="24" ry="16" fill="#FF5A1F" opacity="0.3" />
+          <circle id="joint-dot" cx="344" cy="240" r="5" fill="#FF5A1F" />
+        </svg>
+      </div>
+
+      <div id="hud-footer" class="clip hud-bottom" data-start="0" data-duration="3.2" data-track-index="2">
+        <div class="cue-box">
+          <span class="cue-label" data-layout-ignore>Clave de ejecución</span>
+          <span class="cue-text" data-var-text="cue">Rodillas a 2 cm del suelo; avanza cruzado sin rotar</span>
+        </div>
+        <div class="telemetry-box">
+          <span id="telemetry-lbl" class="telemetry-label" data-layout-ignore>Control</span>
+          <span id="angle-readout" class="telemetry-val">0°</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const vars = window.__hyperframes.getVariables();
+      const variant = vars.variant || "bear_crawl";
+      document.getElementById("db-weight").style.display = ["db_press", "suitcase"].includes(variant) ? "block" : "none";
+      document.getElementById("telemetry-lbl").textContent =
+        variant === "db_press" ? "Empuje" : variant === "suitcase" ? "Alineación" : "Recorrido";
+
+      const leg2 = document.getElementById("leg2-path"), arm2 = document.getElementById("arm2-path");
+      const thigh = document.getElementById("thigh-path"), shin = document.getElementById("shin-path");
+      const torso = document.getElementById("torso-path"), head = document.getElementById("head-dot");
+      const arm1 = document.getElementById("arm1-path"), db = document.getElementById("db-weight");
+      const hot = document.getElementById("target-hot"), jDot = document.getElementById("joint-dot"), readoutEl = document.getElementById("angle-readout");
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function limbD(ax, ay, bx, by, wA, wB) {
+        const dx = bx - ax, dy = by - ay;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = dy / len, ny = -dx / len;
+        return `M ${(ax + nx * wA).toFixed(1)} ${(ay + ny * wA).toFixed(1)} ` +
+          `L ${(bx + nx * wB).toFixed(1)} ${(by + ny * wB).toFixed(1)} ` +
+          `L ${(bx - nx * wB).toFixed(1)} ${(by - ny * wB).toFixed(1)} ` +
+          `L ${(ax - nx * wA).toFixed(1)} ${(ay - ny * wA).toFixed(1)} Z`;
+      }
+
+      function applyPose(t) {
+        if (variant === "bear_crawl") {
+          const ph = t * Math.PI * 2;
+          const step = Math.sin(ph) * 28;
+          torso.setAttribute("d", limbD(268, 250, 424, 248, 21, 22));
+          head.setAttribute("cx", "464"); head.setAttribute("cy", "240");
+          thigh.setAttribute("d", limbD(268, 250, 268 + step, 336, 17, 13));
+          shin.setAttribute("d", limbD(268 + step, 336, 200 + step, 358, 13, 9));
+          leg2.setAttribute("d", limbD(268, 256, 268 - step, 336, 15, 11));
+          arm1.setAttribute("d", limbD(424, 248, 424 - step, 358, 10, 8));
+          arm2.setAttribute("d", limbD(424, 254, 424 + step, 358, 8, 7));
+          hot.setAttribute("cx", "346"); hot.setAttribute("cy", "250");
+          jDot.setAttribute("cx", "346"); jDot.setAttribute("cy", "250");
+          readoutEl.textContent = "98%";
+        } else if (variant === "inchworm") {
+          const hx = lerp(240, 290, t), hy = lerp(194, 290, t);
+          const sx = lerp(310, 476, t), sy = lerp(262, 276, t);
+          thigh.setAttribute("d", limbD(hx, hy, 198, 286, 18, 13));
+          shin.setAttribute("d", limbD(198, 286, 160, 358, 13, 9));
+          torso.setAttribute("d", limbD(hx, hy, sx, sy, 21, 22));
+          head.setAttribute("cx", (sx + 34).toFixed(1)); head.setAttribute("cy", (sy - 8).toFixed(1));
+          arm1.setAttribute("d", limbD(sx, sy, sx + 12, 358, 10, 8));
+          leg2.setAttribute("d", ""); arm2.setAttribute("d", "");
+          hot.setAttribute("cx", lerp(hx, sx, 0.6).toFixed(1)); hot.setAttribute("cy", sy.toFixed(1));
+          jDot.setAttribute("cx", (sx + 12).toFixed(1)); jDot.setAttribute("cy", "358");
+          readoutEl.textContent = `${Math.round(t * 100)}%`;
+        } else if (variant === "tyson") {
+          const hx = lerp(236, 314, t), hy = lerp(280, 270, t);
+          const sx = lerp(346, 488, t), sy = lerp(238, 268, t);
+          thigh.setAttribute("d", limbD(hx, hy, 228, 326, 18, 13));
+          shin.setAttribute("d", limbD(228, 326, 146, 358, 13, 9));
+          torso.setAttribute("d", limbD(hx, hy, sx, sy, 21, 22));
+          head.setAttribute("cx", (sx + 36).toFixed(1)); head.setAttribute("cy", (sy - 8).toFixed(1));
+          arm1.setAttribute("d", limbD(sx, sy, 480, 358, 10, 8));
+          leg2.setAttribute("d", ""); arm2.setAttribute("d", "");
+          hot.setAttribute("cx", (sx - 18).toFixed(1)); hot.setAttribute("cy", (sy + 12).toFixed(1));
+          jDot.setAttribute("cx", sx.toFixed(1)); jDot.setAttribute("cy", sy.toFixed(1));
+          readoutEl.textContent = `${Math.round(t * 100)}%`;
+        } else if (variant === "db_press") {
+          torso.setAttribute("d", limbD(248, 336, 434, 332, 22, 23));
+          head.setAttribute("cx", "478"); head.setAttribute("cy", "330");
+          thigh.setAttribute("d", limbD(248, 336, 178, 244, 19, 14));
+          shin.setAttribute("d", limbD(178, 244, 150, 356, 14, 9));
+          const wy = lerp(310, 206, t), wx = 398;
+          arm1.setAttribute("d", limbD(398, 332, 376, lerp(348, 266, t), 10, 8) + limbD(376, lerp(348, 266, t), wx, wy, 8, 7));
+          db.setAttribute("transform", `translate(${wx}, ${wy.toFixed(1)})`);
+          leg2.setAttribute("d", ""); arm2.setAttribute("d", "");
+          hot.setAttribute("cx", "398"); hot.setAttribute("cy", "316");
+          jDot.setAttribute("cx", wx); jDot.setAttribute("cy", wy.toFixed(1));
+          readoutEl.textContent = `${Math.round(t * 100)}%`;
+        } else {
+          // suitcase carry
+          const ph = t * Math.PI * 2;
+          const step = Math.sin(ph) * 26;
+          torso.setAttribute("d", limbD(344, 214, 344, 126, 23, 24));
+          head.setAttribute("cx", "344"); head.setAttribute("cy", "92");
+          thigh.setAttribute("d", limbD(334, 214, 334 + step * 0.5, 290, 17, 13));
+          shin.setAttribute("d", limbD(334 + step * 0.5, 290, 334 + step, 358, 13, 9));
+          leg2.setAttribute("d", limbD(354, 214, 354 - step * 0.5, 290, 16, 12) + limbD(354 - step * 0.5, 290, 354 - step, 358, 12, 8));
+          arm1.setAttribute("d", limbD(370, 136, 384, 246, 10, 8));
+          arm2.setAttribute("d", limbD(318, 136, 304, 224, 9, 7));
+          db.setAttribute("transform", "translate(384, 254)");
+          hot.setAttribute("cx", "324"); hot.setAttribute("cy", "184");
+          jDot.setAttribute("cx", "344"); jDot.setAttribute("cy", "174");
+          readoutEl.textContent = "99%";
+        }
+        hot.setAttribute("opacity", (0.24 + Math.sin(t * Math.PI) * 0.6).toFixed(2));
+      }
+
+      const state = { progress: 0 };
+      applyPose(0);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(state, { progress: 0 }, { progress: 1, duration: 1.3, ease: "power2.out", onUpdate: () => applyPose(state.progress) }, 0.15)
+        .to(state, { progress: 0, duration: 1.3, ease: "power2.inOut", onUpdate: () => applyPose(state.progress) }, 1.8);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

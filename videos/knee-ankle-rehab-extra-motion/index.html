@@ -1,0 +1,209 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"variant","type":"enum","label":"Variante","default":"tke","options":[{"value":"quad_sets","label":"Quad Sets"},{"value":"short_arc","label":"Short Arc Quad"},{"value":"tke","label":"TKE Banda"},{"value":"heel_slides","label":"Heel Slides"},{"value":"ankle_pumps","label":"Ankle Pumps"},{"value":"knee_to_wall","label":"Rodilla a pared"},{"value":"ankle_4way","label":"Tobillo 4 vías"}]},
+    {"id":"title","type":"string","label":"Título","default":"Terminal Knee Extension"},
+    {"id":"variantLabel","type":"string","label":"Nivel","default":"NIVEL 4 · TKE BANDA"},
+    {"id":"targetMuscle","type":"string","label":"Músculo","default":"Vasto medial · Rodilla"},
+    {"id":"cue","type":"string","label":"Cue técnico","default":"Banda tras rodilla; extiende talón firme en suelo"},
+    {"id":"painLimit","type":"string","label":"Umbral dolor","default":"DOLOR <= 3/10"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=720" />
+    <title>KallpaTrain — Knee &amp; Ankle Rehab</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --bg-canvas:#0a0a0c; --bg-panel:#121216; --ink:#f8fafc; --ink-muted:#9494a0; --magma:#ff5a1f; --magma-soft:#ff8a60; --amber:#ffb800; --border:rgba(255,255,255,0.09); }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:720px; height:720px; overflow:hidden; background:var(--bg-canvas); color:var(--ink); font-family:"Roboto",sans-serif; }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; background:linear-gradient(to right,rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,0.025) 1px,transparent 1px),var(--bg-canvas); background-size:36px 36px; }
+      .hud-top { position:absolute; top:28px; left:32px; right:32px; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+      .brand-row { display:flex; align-items:center; gap:10px; }
+      .brand-dot { width:11px; height:11px; border-radius:3px; background:var(--magma); }
+      .eyebrow { font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:700; letter-spacing:0.08em; color:var(--magma-soft); text-transform:uppercase; }
+      .exercise-title { margin-top:6px; font-size:30px; font-weight:800; letter-spacing:-0.025em; line-height:1.08; color:var(--ink); max-width:410px; }
+      .pill-stack { display:flex; flex-direction:column; align-items:flex-end; gap:8px; flex-shrink:0; }
+      .badge { border-radius:9999px; border:1px solid rgba(255,90,31,0.45); background:rgba(255,90,31,0.14); padding:6px 14px; font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:700; letter-spacing:0.05em; color:var(--magma-soft); text-transform:uppercase; }
+      .badge-amber { border-color:rgba(255,184,0,0.4); background:rgba(255,184,0,0.12); color:var(--amber); }
+      .stage { position:absolute; top:120px; left:16px; right:16px; bottom:110px; display:flex; align-items:center; justify-content:center; }
+      .stage svg { width:100%; height:100%; }
+      .hud-bottom { position:absolute; left:32px; right:32px; bottom:24px; display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid var(--border); padding-top:14px; }
+      .cue-box { display:flex; flex-direction:column; gap:4px; max-width:470px; }
+      .cue-label { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.1em; color:var(--ink-muted); text-transform:uppercase; }
+      .cue-text { font-size:19px; font-weight:600; color:var(--ink); line-height:1.2; }
+      .telemetry-box { display:flex; align-items:baseline; gap:10px; border-radius:14px; border:1px solid var(--border); background:var(--bg-panel); padding:10px 14px; flex-shrink:0; }
+      .telemetry-label { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; color:var(--ink-muted); text-transform:uppercase; }
+      .telemetry-val { font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; font-size:26px; font-weight:700; color:var(--magma); min-width:54px; text-align:right; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.2" data-width="720" data-height="720">
+      <div id="hud-header" class="clip hud-top" data-start="0" data-duration="3.2" data-track-index="0">
+        <div>
+          <div class="brand-row"><span class="brand-dot"></span><span class="eyebrow" data-var-text="targetMuscle" data-layout-ignore>Vasto medial · Rodilla</span></div>
+          <h1 class="exercise-title" data-var-text="title">Terminal Knee Extension</h1>
+        </div>
+        <div class="pill-stack">
+          <span class="badge" data-var-text="variantLabel" data-layout-ignore>NIVEL 4 · TKE BANDA</span>
+          <span class="badge badge-amber" data-var-text="painLimit" data-layout-ignore>DOLOR &lt;= 3/10</span>
+        </div>
+      </div>
+
+      <div id="biomechanical-stage" class="clip stage" data-start="0" data-duration="3.2" data-track-index="1">
+        <svg viewBox="0 0 688 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="366" width="600" height="8" rx="4" fill="#1C1C22" />
+          <line x1="44" y1="366" x2="644" y2="366" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+
+          <circle id="roller-bolster" cx="242" cy="348" r="18" fill="#1D1D24" stroke="#FFB800" stroke-width="2.5" style="display:none" />
+          <rect id="wall-rect" x="460" y="72" width="16" height="294" rx="4" fill="#1D1D24" stroke="#686875" stroke-width="2" style="display:none" />
+          <g id="band-anchor" style="display:none">
+            <rect x="148" y="210" width="12" height="156" rx="4" fill="#1D1D24" stroke="#686875" stroke-width="2" />
+            <line id="band-line" x1="160" y1="274" x2="360" y2="274" stroke="#FFB800" stroke-width="9" stroke-linecap="round" />
+          </g>
+
+          <path id="leg2-path" d="" fill="#2A2A35" stroke="#9A9AA8" stroke-width="2" stroke-linejoin="round" />
+          <path id="torso-path" d="" fill="#1F2430" stroke="#E4E4EA" stroke-width="2.4" stroke-linejoin="round" />
+          <circle id="head-dot" cx="480" cy="336" r="22" fill="#2E2E38" stroke="#E4E4EA" stroke-width="2.2" />
+          <path id="thigh-path" d="" fill="#3A3A47" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="round" />
+          <path id="shin-path" d="" fill="#353541" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="round" />
+          <path id="shoe-path" d="M -16 0 L 38 0 C 46 0, 48 -11, 36 -16 L 8 -22 L -16 -12 Z" fill="#23232C" stroke="#F8FAFC" stroke-width="2.2" stroke-linejoin="round" />
+
+          <ellipse id="target-hot" cx="250" cy="310" rx="22" ry="18" fill="#FF5A1F" opacity="0.3" />
+          <circle id="joint-dot" cx="250" cy="334" r="5" fill="#FF5A1F" />
+        </svg>
+      </div>
+
+      <div id="hud-footer" class="clip hud-bottom" data-start="0" data-duration="3.2" data-track-index="2">
+        <div class="cue-box">
+          <span class="cue-label" data-layout-ignore>Clave de ejecución</span>
+          <span class="cue-text" data-var-text="cue">Banda tras rodilla; extiende talón firme en suelo</span>
+        </div>
+        <div class="telemetry-box">
+          <span id="telemetry-lbl" class="telemetry-label" data-layout-ignore>Extensión</span>
+          <span id="angle-readout" class="telemetry-val">0°</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const vars = window.__hyperframes.getVariables();
+      const variant = vars.variant || "tke";
+      document.getElementById("roller-bolster").style.display = ["quad_sets", "short_arc"].includes(variant) ? "block" : "none";
+      document.getElementById("wall-rect").style.display = variant === "knee_to_wall" ? "block" : "none";
+      document.getElementById("band-anchor").style.display = ["tke", "ankle_4way"].includes(variant) ? "block" : "none";
+      if (variant === "ankle_4way") { document.getElementById("band-anchor").querySelector("rect").setAttribute("x", "520"); }
+
+      document.getElementById("telemetry-lbl").textContent =
+        variant === "quad_sets" ? "Contracción" :
+        variant === "heel_slides" ? "Flexión" :
+        ["ankle_pumps", "knee_to_wall", "ankle_4way"].includes(variant) ? "Rango" : "Extensión";
+
+      const leg2 = document.getElementById("leg2-path"), torso = document.getElementById("torso-path"), head = document.getElementById("head-dot");
+      const thigh = document.getElementById("thigh-path"), shin = document.getElementById("shin-path"), shoe = document.getElementById("shoe-path");
+      const roller = document.getElementById("roller-bolster"), bandLine = document.getElementById("band-line");
+      const hot = document.getElementById("target-hot"), jDot = document.getElementById("joint-dot"), readoutEl = document.getElementById("angle-readout");
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function limbD(ax, ay, bx, by, wA, wB) {
+        const dx = bx - ax, dy = by - ay;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = dy / len, ny = -dx / len;
+        return `M ${(ax + nx * wA).toFixed(1)} ${(ay + ny * wA).toFixed(1)} ` +
+          `L ${(bx + nx * wB).toFixed(1)} ${(by + ny * wB).toFixed(1)} ` +
+          `L ${(bx - nx * wB).toFixed(1)} ${(by - ny * wB).toFixed(1)} ` +
+          `L ${(ax - nx * wA).toFixed(1)} ${(ay - ny * wA).toFixed(1)} Z`;
+      }
+
+      function applyPose(t) {
+        if (variant === "quad_sets") {
+          roller.setAttribute("cx", "268"); roller.setAttribute("cy", "354"); roller.setAttribute("r", "12");
+          torso.setAttribute("d", limbD(356, 344, 496, 300, 21, 22));
+          head.setAttribute("cx", "526"); head.setAttribute("cy", "278");
+          thigh.setAttribute("d", limbD(356, 344, 268, 338 + t * 4, 19, 14));
+          shin.setAttribute("d", limbD(268, 338 + t * 4, 180, 344, 14, 9));
+          shoe.setAttribute("transform", "translate(176, 348) rotate(-90)");
+          leg2.setAttribute("d", "");
+          hot.setAttribute("cx", "310"); hot.setAttribute("cy", "332");
+          jDot.setAttribute("cx", "268"); jDot.setAttribute("cy", "338");
+          readoutEl.textContent = `${Math.round(45 + t * 55)}%`;
+        } else if (variant === "short_arc") {
+          roller.setAttribute("cx", "262"); roller.setAttribute("cy", "338"); roller.setAttribute("r", "24");
+          torso.setAttribute("d", limbD(348, 344, 494, 340, 21, 22));
+          head.setAttribute("cx", "532"); head.setAttribute("cy", "338");
+          thigh.setAttribute("d", limbD(348, 344, 262, 308, 19, 14));
+          const ang = lerp(-152, -182, t) * (Math.PI / 180);
+          const fx = 262 + Math.cos(ang) * 90, fy = 308 + Math.sin(ang) * 90;
+          shin.setAttribute("d", limbD(262, 308, fx, fy, 14, 9));
+          shoe.setAttribute("transform", `translate(${fx.toFixed(1)}, ${fy.toFixed(1)}) rotate(-90)`);
+          leg2.setAttribute("d", "");
+          hot.setAttribute("cx", "306"); hot.setAttribute("cy", "312");
+          jDot.setAttribute("cx", "262"); jDot.setAttribute("cy", "308");
+          readoutEl.textContent = `${Math.round(t * 32)}°`;
+        } else if (variant === "tke") {
+          torso.setAttribute("d", limbD(348, 200, 348, 114, 22, 22));
+          head.setAttribute("cx", "348"); head.setAttribute("cy", "82");
+          leg2.setAttribute("d", limbD(334, 200, 330, 360, 17, 10));
+          const kx = lerp(374, 348, t), ky = 282;
+          thigh.setAttribute("d", limbD(352, 200, kx, ky, 19, 14));
+          shin.setAttribute("d", limbD(kx, ky, 348, 360, 14, 10));
+          shoe.setAttribute("transform", "translate(348, 364)");
+          bandLine.setAttribute("x2", (kx - 8).toFixed(1)); bandLine.setAttribute("y2", ky.toFixed(1));
+          hot.setAttribute("cx", lerp(352, kx, 0.7).toFixed(1)); hot.setAttribute("cy", "256");
+          jDot.setAttribute("cx", kx.toFixed(1)); jDot.setAttribute("cy", ky.toFixed(1));
+          readoutEl.textContent = `${Math.round(lerp(28, 0, t))}°`;
+        } else if (variant === "heel_slides") {
+          torso.setAttribute("d", limbD(312, 344, 486, 340, 21, 22));
+          head.setAttribute("cx", "526"); head.setAttribute("cy", "338");
+          leg2.setAttribute("d", "");
+          const fx = lerp(136, 228, t);
+          const kx = lerp(224, 246, t), ky = lerp(342, 274, t);
+          thigh.setAttribute("d", limbD(312, 344, kx, ky, 19, 14));
+          shin.setAttribute("d", limbD(kx, ky, fx, 356, 14, 9));
+          shoe.setAttribute("transform", `translate(${fx.toFixed(1)}, 360) rotate(-68)`);
+          hot.setAttribute("cx", kx.toFixed(1)); hot.setAttribute("cy", ky.toFixed(1));
+          jDot.setAttribute("cx", fx.toFixed(1)); jDot.setAttribute("cy", "356");
+          readoutEl.textContent = `${Math.round(t * 112)}°`;
+        } else if (variant === "ankle_pumps" || variant === "ankle_4way") {
+          torso.setAttribute("d", limbD(244, 240, 226, 152, 22, 22));
+          head.setAttribute("cx", "226"); head.setAttribute("cy", "120");
+          thigh.setAttribute("d", limbD(244, 240, 336, 244, 20, 15));
+          shin.setAttribute("d", limbD(336, 244, 412, 250, 14, 10));
+          leg2.setAttribute("d", limbD(266, 248, 266, 360, 15, 10));
+          const ang = lerp(-128, -68, t);
+          shoe.setAttribute("transform", `translate(412, 252) rotate(${ang.toFixed(1)})`);
+          if (variant === "ankle_4way") {
+            bandLine.setAttribute("x1", "520"); bandLine.setAttribute("y1", "266");
+            bandLine.setAttribute("x2", "426"); bandLine.setAttribute("y2", (250 - t * 22).toFixed(1));
+          }
+          hot.setAttribute("cx", "404"); hot.setAttribute("cy", "252");
+          jDot.setAttribute("cx", "412"); jDot.setAttribute("cy", "250");
+          readoutEl.textContent = `${Math.round(t * 44)}°`;
+        } else {
+          // knee_to_wall
+          const kx = lerp(396, 456, t), ky = lerp(296, 306, t);
+          torso.setAttribute("d", limbD(352, 210, 370, 128, 22, 22));
+          head.setAttribute("cx", "374"); head.setAttribute("cy", "96");
+          thigh.setAttribute("d", limbD(352, 210, kx, ky, 20, 14));
+          shin.setAttribute("d", limbD(kx, ky, 396, 358, 14, 10));
+          shoe.setAttribute("transform", "translate(396, 364)");
+          leg2.setAttribute("d", limbD(340, 210, 290, 358, 17, 10));
+          hot.setAttribute("cx", "396"); hot.setAttribute("cy", "346");
+          jDot.setAttribute("cx", kx.toFixed(1)); jDot.setAttribute("cy", ky.toFixed(1));
+          readoutEl.textContent = `${Math.round(t * 42)}°`;
+        }
+        hot.setAttribute("opacity", (0.24 + Math.sin(t * Math.PI) * 0.6).toFixed(2));
+      }
+
+      const state = { progress: 0 };
+      applyPose(0);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(state, { progress: 0 }, { progress: 1, duration: 1.25, ease: "power2.out", onUpdate: () => applyPose(state.progress) }, 0.15)
+        .to(state, { progress: 0, duration: 1.25, ease: "power2.inOut", onUpdate: () => applyPose(state.progress) }, 1.8);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

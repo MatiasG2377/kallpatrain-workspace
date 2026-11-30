@@ -1,0 +1,38 @@
+[
+  {
+    "name": "tandem-stance",
+    "variant": "tandem",
+    "title": "Equilibrio en Tándem",
+    "variantLabel": "NIVEL 1 · TÁNDEM",
+    "targetMuscle": "Peroneos · Arco plantar",
+    "cue": "Un pie justo delante del otro mirando punto fijo",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "single-leg-balance",
+    "variant": "single_leg",
+    "title": "Apoyo Monopodal",
+    "variantLabel": "NIVEL 2 · MONOPODAL",
+    "targetMuscle": "Tobillo · Glúteo medio",
+    "cue": "Pie firme en trípode sin colapsar el arco ni cadera",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "star-excursion-balance",
+    "variant": "star",
+    "title": "Alcances en Estrella",
+    "variantLabel": "NIVEL 3 · ESTRELLA",
+    "targetMuscle": "Glúteo medio · Cuádriceps · Peroneos",
+    "cue": "Apoyo a una pierna y toca suave adelante, lado y atrás",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "hip-airplane",
+    "variant": "airplane",
+    "title": "Hip Airplane",
+    "variantLabel": "NIVEL 4 · ROTACIÓN",
+    "targetMuscle": "Glúteo medio · Rotadores profundos",
+    "cue": "Bisagra a una pierna abriendo y cerrando pelvis",
+    "painLimit": "DOLOR <= 1/10"
+  }
+]

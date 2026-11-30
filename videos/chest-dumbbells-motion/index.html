@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es" data-composition-variables='[{"id": "variant", "type": "string", "label": "Variante", "default": "bench_flat"}, {"id": "title", "type": "string", "label": "Título", "default": "Dumbbell Bench Press"}, {"id": "variantLabel", "type": "string", "label": "Subtipo", "default": "BANCO PLANO · BASE"}, {"id": "targetMuscle", "type": "string", "label": "Músculo", "default": "PECTORAL MAYOR · TRÍCEPS"}, {"id": "cue", "type": "string", "label": "Cue", "default": "Escápulas retraídas en banco; baja a línea media y empuja"}, {"id": "painLimit", "type": "string", "label": "Nivel", "default": "NIVEL · INTERMEDIO"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=720" />
+    <title>KallpaTrain — Pecho Mancuernas</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg-canvas: #0a0a0c; --bg-panel: #121216; --ink: #f8fafc; --ink-muted: #9494a0;
+        --magma: #ff5a1f; --magma-soft: #ff8a60; --amber: #ffb800; --border: rgba(255, 255, 255, 0.09);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 720px; height: 720px; overflow: hidden; background: var(--bg-canvas); color: var(--ink); font-family: "Roboto", sans-serif; }
+      #root {
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        background:
+          linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          var(--bg-canvas);
+        background-size: 36px 36px;
+      }
+      .hud-top { position: absolute; top: 28px; left: 32px; right: 32px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+      .brand-row { display: flex; align-items: center; gap: 10px; }
+      .brand-dot { width: 11px; height: 11px; border-radius: 3px; background: var(--magma); }
+      .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--magma-soft); text-transform: uppercase; }
+      .exercise-title { margin-top: 6px; font-size: 28px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; color: var(--ink); max-width: 420px; }
+      .pill-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+      .badge { border-radius: 9999px; border: 1px solid rgba(255, 90, 31, 0.45); background: rgba(255, 90, 31, 0.14); padding: 6px 14px; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; color: var(--magma-soft); text-transform: uppercase; }
+      .badge-amber { border-color: rgba(255, 184, 0, 0.4); background: rgba(255, 184, 0, 0.12); color: var(--amber); }
+      .stage { position: absolute; top: 120px; left: 16px; right: 16px; bottom: 110px; display: flex; align-items: center; justify-content: center; }
+      .stage svg { width: 100%; height: 100%; }
+      .hud-bottom { position: absolute; left: 32px; right: 32px; bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+      .cue-box { display: flex; flex-direction: column; gap: 4px; max-width: 470px; }
+      .cue-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--ink-muted); text-transform: uppercase; }
+      .cue-text { font-size: 19px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+      .telemetry-box { display: flex; align-items: baseline; gap: 10px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-panel); padding: 10px 14px; flex-shrink: 0; }
+      .telemetry-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--ink-muted); text-transform: uppercase; }
+      .telemetry-val { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 700; color: var(--magma); min-width: 58px; text-align: right; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.2" data-width="720" data-height="720">
+      <div id="hud-header" class="clip hud-top" data-start="0" data-duration="3.2" data-track-index="0">
+        <div>
+          <div class="brand-row"><span class="brand-dot"></span><span class="eyebrow" data-var-text="targetMuscle" data-layout-ignore>PECTORAL MAYOR · TRÍCEPS</span></div>
+          <h1 class="exercise-title" data-var-text="title">Dumbbell Bench Press</h1>
+        </div>
+        <div class="pill-stack">
+          <span class="badge" data-var-text="variantLabel" data-layout-ignore>BANCO PLANO · BASE</span>
+          <span class="badge badge-amber" data-var-text="painLimit" data-layout-ignore>NIVEL · INTERMEDIO</span>
+        </div>
+      </div>
+
+      <div id="biomechanical-stage" class="clip stage" data-start="0" data-duration="3.2" data-track-index="1">
+        <svg viewBox="0 0 688 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="378" width="600" height="8" rx="4" fill="#1C1C22" />
+          <line x1="44" y1="378" x2="644" y2="378" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+
+          <!-- Vista lateral banco / suelo -->
+          <g id="side-scene">
+            <g id="bench-group">
+              <rect x="240" y="294" width="14" height="84" rx="4" fill="#22222B" stroke="#646472" stroke-width="1.5" />
+              <rect x="430" y="294" width="14" height="84" rx="4" fill="#22222B" stroke="#646472" stroke-width="1.5" />
+              <path id="bench-pad" d="" fill="#18181F" stroke="#787886" stroke-width="2" />
+            </g>
+            <path id="leg-lower" d="" fill="#353541" stroke="#F8FAFC" stroke-width="2.2" stroke-linejoin="round" />
+            <path id="leg-upper" d="" fill="#3A3A47" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+            <path id="shoe-side" d="M -8 -20 L 14 -20 L 14 6 L -12 6 Z" fill="#23232C" stroke="#F8FAFC" stroke-width="2" />
+            <path id="torso-side" d="" fill="#1F2430" stroke="#E4E4EA" stroke-width="2.4" stroke-linejoin="round" />
+            <circle id="head-side" cx="468" cy="248" r="21" fill="#2E2E38" stroke="#E4E4EA" stroke-width="2.2" />
+            <ellipse id="chest-hot-side" cx="404" cy="248" rx="26" ry="15" fill="#FF5A1F" opacity="0.35" />
+            <!-- Brazo fondo (alternating) -->
+            <g id="arm-bg" opacity="0.5">
+              <path id="ua-bg" d="" fill="#2A2A34" stroke="#9494A0" stroke-width="2" stroke-linejoin="round" />
+              <path id="fa-bg" d="" fill="#24242D" stroke="#9494A0" stroke-width="2" stroke-linejoin="round" />
+              <g id="db-bg">
+                <rect x="-20" y="-6" width="40" height="12" rx="4" fill="#2E2E38" stroke="#9494A0" stroke-width="2" />
+              </g>
+            </g>
+            <!-- Brazo principal -->
+            <path id="ua-side" d="" fill="#33333E" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+            <path id="fa-side" d="" fill="#2B2B34" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+            <g id="db-side">
+              <rect x="-24" y="-8" width="48" height="16" rx="4" fill="#2B2B36" stroke="#FF5A1F" stroke-width="2.2" />
+              <rect x="-12" y="-12" width="24" height="24" rx="4" fill="#1E1E26" stroke="#FFB800" stroke-width="2" />
+            </g>
+            <circle id="sh-side" cx="412" cy="252" r="5" fill="#FF5A1F" />
+            <circle id="el-side" cx="412" cy="310" r="5" fill="#FF5A1F" />
+          </g>
+
+          <!-- Vista frontal (aperturas fly / around the world / fly_to_press) -->
+          <g id="front-scene" style="display:none">
+            <rect id="front-bench" x="288" y="294" width="112" height="24" rx="6" fill="#18181F" stroke="#787886" stroke-width="2" />
+            <rect x="330" y="318" width="28" height="60" rx="4" fill="#22222B" stroke="#646472" stroke-width="1.5" />
+            <rect x="268" y="232" width="152" height="62" rx="22" fill="#1F2430" stroke="#E4E4EA" stroke-width="2.4" />
+            <circle cx="344" cy="202" r="22" fill="#2E2E38" stroke="#E4E4EA" stroke-width="2.2" />
+            <ellipse id="chest-hot-l" cx="316" cy="248" rx="24" ry="15" fill="#FF5A1F" opacity="0.3" />
+            <ellipse id="chest-hot-r" cx="372" cy="248" rx="24" ry="15" fill="#FF5A1F" opacity="0.3" />
+            <path id="arc-guide-l" d="" stroke="rgba(255,184,0,0.35)" stroke-width="2" stroke-dasharray="5 5" fill="none" />
+            <path id="arc-guide-r" d="" stroke="rgba(255,184,0,0.35)" stroke-width="2" stroke-dasharray="5 5" fill="none" />
+            <path id="ua-l" d="" fill="#33333E" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+            <path id="fa-l" d="" fill="#2B2B34" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+            <path id="ua-r" d="" fill="#33333E" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+            <path id="fa-r" d="" fill="#2B2B34" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+            <g id="db-l"><rect x="-12" y="-14" width="24" height="28" rx="5" fill="#1E1E26" stroke="#FF5A1F" stroke-width="2.2" /></g>
+            <g id="db-r"><rect x="-12" y="-14" width="24" height="28" rx="5" fill="#1E1E26" stroke="#FF5A1F" stroke-width="2.2" /></g>
+            <circle cx="272" cy="252" r="5" fill="#FF5A1F" />
+            <circle cx="416" cy="252" r="5" fill="#FF5A1F" />
+            <circle id="el-l" cx="200" cy="252" r="5" fill="#FF5A1F" />
+            <circle id="el-r" cx="488" cy="252" r="5" fill="#FF5A1F" />
+          </g>
+        </svg>
+      </div>
+
+      <div id="hud-footer" class="clip hud-bottom" data-start="0" data-duration="3.2" data-track-index="2">
+        <div class="cue-box">
+          <span class="cue-label" data-layout-ignore>Clave de ejecución</span>
+          <span class="cue-text" data-var-text="cue">Escápulas retraídas en banco; baja a línea media y empuja</span>
+        </div>
+        <div class="telemetry-box">
+          <span class="telemetry-label" data-layout-ignore>Recorrido</span>
+          <span id="rom-readout" class="telemetry-val">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const vars = window.__hyperframes.getVariables();
+      const variant = vars.variant || "bench_flat";
+      const frontModes = ["fly_flat","fly_incline","fly_decline","fly_floor","fly_to_press","around_world"];
+      const isFront = frontModes.includes(variant);
+      const isFloor = variant.includes("floor");
+      const isIncline = variant.includes("incline");
+      const isDecline = variant.includes("decline");
+      const isPullover = variant === "pullover";
+      const isAlt = variant === "alt_floor_press";
+
+      document.getElementById("side-scene").style.display = isFront ? "none" : "block";
+      document.getElementById("front-scene").style.display = isFront ? "block" : "none";
+      document.getElementById("bench-group").style.display = isFloor ? "none" : "block";
+      document.getElementById("arm-bg").style.display = (variant.includes("single") || isPullover) ? "none" : "block";
+      if (variant === "fly_floor") {
+        document.getElementById("front-bench").setAttribute("opacity", "0.25");
+      }
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function limbD(ax, ay, bx, by, wA, wB) {
+        const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1;
+        const nx = dy / len, ny = -dx / len;
+        return `M ${(ax + nx * wA).toFixed(1)} ${(ay + ny * wA).toFixed(1)} ` +
+          `L ${(bx + nx * wB).toFixed(1)} ${(by + ny * wB).toFixed(1)} ` +
+          `L ${(bx - nx * wB).toFixed(1)} ${(by - ny * wB).toFixed(1)} ` +
+          `L ${(ax - nx * wA).toFixed(1)} ${(ay - ny * wA).toFixed(1)} Z`;
+      }
+
+      const readoutEl = document.getElementById("rom-readout");
+
+      function applyPose(t) {
+        if (isFront) {
+          const shLx = 272, shRx = 416, shY = 252;
+          let handLx, handLy, handRx, handRy, elLx, elLy, elRx, elRy;
+          if (variant === "around_world") {
+            const ang = lerp(-1.35, 1.35, t);
+            handLx = shLx - Math.cos(ang) * 112 - 18;
+            handLy = shY + Math.sin(ang) * 104 - 45;
+            handRx = shRx + Math.cos(ang) * 112 + 18;
+            handRy = shY + Math.sin(ang) * 104 - 45;
+            elLx = lerp(shLx, handLx, 0.52); elLy = lerp(shY, handLy, 0.52) + 8;
+            elRx = lerp(shRx, handRx, 0.52); elRy = lerp(shY, handRy, 0.52) + 8;
+          } else if (variant === "fly_to_press") {
+            const ang = lerp(0.18, 1.38, Math.min(1, t * 1.15));
+            const spread = t < 0.5 ? lerp(136, 48, t * 2) : lerp(48, 28, (t - 0.5) * 2);
+            const lift = lerp(12, 134, t);
+            handLx = 344 - spread; handRx = 344 + spread;
+            handLy = handRy = shY - lift + (1 - t) * 18;
+            elLx = lerp(shLx, handLx, 0.55) - (1 - t) * 24;
+            elRx = lerp(shRx, handRx, 0.55) + (1 - t) * 24;
+            elLy = elRy = lerp(shY, handLy, 0.5) + 18;
+            void ang;
+          } else {
+            const arcAng = lerp(0.12, 1.36, t);
+            const r = 136;
+            const yShift = isIncline ? -16 : isDecline ? 16 : 0;
+            handLx = 344 - Math.cos(arcAng) * r - (1 - t) * 12;
+            handRx = 344 + Math.cos(arcAng) * r + (1 - t) * 12;
+            handLy = handRy = shY - Math.sin(arcAng) * 138 + yShift;
+            elLx = lerp(shLx, handLx, 0.52) - (1 - t) * 12;
+            elRx = lerp(shRx, handRx, 0.52) + (1 - t) * 12;
+            elLy = elRy = lerp(shY, handLy, 0.52) + 20;
+          }
+          document.getElementById("ua-l").setAttribute("d", limbD(shLx, shY, elLx, elLy, 11, 9));
+          document.getElementById("fa-l").setAttribute("d", limbD(elLx, elLy, handLx, handLy, 9, 7));
+          document.getElementById("ua-r").setAttribute("d", limbD(shRx, shY, elRx, elRy, 11, 9));
+          document.getElementById("fa-r").setAttribute("d", limbD(elRx, elRy, handRx, handRy, 9, 7));
+          document.getElementById("db-l").setAttribute("transform", `translate(${handLx.toFixed(1)}, ${handLy.toFixed(1)}) rotate(${((1 - t) * 38).toFixed(1)})`);
+          document.getElementById("db-r").setAttribute("transform", `translate(${handRx.toFixed(1)}, ${handRy.toFixed(1)}) rotate(${(-(1 - t) * 38).toFixed(1)})`);
+          document.getElementById("el-l").setAttribute("cx", elLx.toFixed(1));
+          document.getElementById("el-l").setAttribute("cy", elLy.toFixed(1));
+          document.getElementById("el-r").setAttribute("cx", elRx.toFixed(1));
+          document.getElementById("el-r").setAttribute("cy", elRy.toFixed(1));
+          document.getElementById("chest-hot-l").setAttribute("opacity", (0.25 + t * 0.65).toFixed(2));
+          document.getElementById("chest-hot-r").setAttribute("opacity", (0.25 + t * 0.65).toFixed(2));
+          readoutEl.textContent = `${Math.round(t * 100)}%`;
+          return;
+        }
+
+        // Side view coordinates
+        const baseBenchY = isFloor ? 352 : 284;
+        const hipX = 278, hipY = baseBenchY - 12;
+        const shOffsetY = isIncline ? -62 : isDecline ? 26 : 0;
+        const shX = 416, shY = hipY + shOffsetY;
+
+        if (!isFloor) {
+          const padEndX = shX + 36, padEndY = shY + 18;
+          const padStartX = hipX - 42, padStartY = hipY + 18;
+          document.getElementById("bench-pad").setAttribute("d", limbD(padStartX, padStartY, padEndX, padEndY, 10, 10));
+        }
+
+        const kneeX = isFloor ? 198 : 194, kneeY = isFloor ? 286 : baseBenchY - 10;
+        const footX = isFloor ? 132 : 162, footY = 368;
+        document.getElementById("leg-upper").setAttribute("d", limbD(hipX, hipY, kneeX, kneeY, 18, 14));
+        document.getElementById("leg-lower").setAttribute("d", limbD(kneeX, kneeY, footX, footY, 13, 9));
+        document.getElementById("shoe-side").setAttribute("transform", `translate(${footX - 6}, ${footY})`);
+        document.getElementById("torso-side").setAttribute("d", limbD(hipX, hipY, shX, shY, 20, 22));
+        document.getElementById("head-side").setAttribute("cx", (shX + 46).toFixed(1));
+        document.getElementById("head-side").setAttribute("cy", (shY - 6 + (isIncline ? -10 : 0)).toFixed(1));
+
+        if (isPullover) {
+          const ang = lerp(-2.75, -1.25, t);
+          const radius = 148;
+          const handX = shX + Math.cos(ang) * radius;
+          const handY = shY + Math.sin(ang) * radius;
+          const elX = lerp(shX, handX, 0.52) - 4;
+          const elY = lerp(shY, handY, 0.52) - 8;
+          document.getElementById("ua-side").setAttribute("d", limbD(shX, shY, elX, elY, 11, 9));
+          document.getElementById("fa-side").setAttribute("d", limbD(elX, elY, handX, handY, 9, 7));
+          document.getElementById("db-side").setAttribute("transform", `translate(${handX.toFixed(1)}, ${handY.toFixed(1)}) rotate(${((ang + 1.57) * 57.3).toFixed(1)})`);
+          document.getElementById("sh-side").setAttribute("cx", shX.toFixed(1));
+          document.getElementById("sh-side").setAttribute("cy", shY.toFixed(1));
+          document.getElementById("el-side").setAttribute("cx", elX.toFixed(1));
+          document.getElementById("el-side").setAttribute("cy", elY.toFixed(1));
+          document.getElementById("chest-hot-side").setAttribute("cx", (shX - 24).toFixed(1));
+          document.getElementById("chest-hot-side").setAttribute("cy", (shY - 8).toFixed(1));
+          document.getElementById("chest-hot-side").setAttribute("opacity", (0.25 + t * 0.65).toFixed(2));
+          readoutEl.textContent = `${Math.round(t * 100)}%`;
+          return;
+        }
+
+        // Standard / Incline / Decline / Floor / Squeeze Press
+        const pMain = isAlt ? Math.max(0, Math.min(1, t * 1.4)) : t;
+        const pBg = isAlt ? Math.max(0, Math.min(1, (1 - t) * 1.4)) : t;
+
+        const maxReachY = shY - (isFloor ? 116 : 124);
+        const lowY = isFloor ? 344 : shY + 26;
+
+        const hY = lerp(lowY, maxReachY, pMain);
+        const hX = lerp(shX - 8, shX - 2, pMain);
+        const eX = lerp(shX + 10, shX - 4, pMain);
+        const eY = isFloor ? lerp(352, (shY + hY) * 0.5, pMain) : lerp(shY + 46, (shY + hY) * 0.5, pMain);
+
+        document.getElementById("ua-side").setAttribute("d", limbD(shX, shY, eX, eY, 11, 9));
+        document.getElementById("fa-side").setAttribute("d", limbD(eX, eY, hX, hY, 9, 7));
+        const rot = variant === "bench_rotation" ? lerp(0, 45, pMain) : (variant.includes("squeeze") || variant === "bench_neutral") ? 90 : 0;
+        document.getElementById("db-side").setAttribute("transform", `translate(${hX.toFixed(1)}, ${hY.toFixed(1)}) rotate(${rot.toFixed(1)})`);
+
+        const bgHY = lerp(lowY, maxReachY, pBg) - 10;
+        const bgEX = lerp(shX + 18, shX + 6, pBg);
+        const bgEY = isFloor ? lerp(346, (shY + bgHY) * 0.5, pBg) : lerp(shY + 38, (shY + bgHY) * 0.5, pBg);
+        document.getElementById("ua-bg").setAttribute("d", limbD(shX + 6, shY - 6, bgEX, bgEY, 10, 8));
+        document.getElementById("fa-bg").setAttribute("d", limbD(bgEX, bgEY, shX + 4, bgHY, 8, 6));
+        document.getElementById("db-bg").setAttribute("transform", `translate(${(shX + 4).toFixed(1)}, ${bgHY.toFixed(1)})`);
+
+        document.getElementById("sh-side").setAttribute("cx", shX.toFixed(1));
+        document.getElementById("sh-side").setAttribute("cy", shY.toFixed(1));
+        document.getElementById("el-side").setAttribute("cx", eX.toFixed(1));
+        document.getElementById("el-side").setAttribute("cy", eY.toFixed(1));
+        document.getElementById("chest-hot-side").setAttribute("cx", (shX - 20).toFixed(1));
+        document.getElementById("chest-hot-side").setAttribute("cy", (shY - 6).toFixed(1));
+        document.getElementById("chest-hot-side").setAttribute("opacity", (0.22 + pMain * 0.68).toFixed(2));
+        readoutEl.textContent = `${Math.round(pMain * 100)}%`;
+      }
+
+      const state = { progress: 0 };
+      applyPose(0);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(state, { progress: 0 }, { progress: 1, duration: 1.25, ease: "power2.out", onUpdate: () => applyPose(state.progress) }, 0.15)
+        .to(state, { progress: 0, duration: 1.35, ease: "power2.inOut", onUpdate: () => applyPose(state.progress) }, 1.7);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

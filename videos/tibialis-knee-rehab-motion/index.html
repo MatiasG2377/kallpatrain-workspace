@@ -1,0 +1,228 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"variant","type":"enum","label":"Variante","default":"tibialis_wall","options":[{"value":"tibialis_wall","label":"Tibialis pared"},{"value":"tibialis_band","label":"Tibialis banda"},{"value":"tibialis_kb","label":"Tibialis kettlebell"},{"value":"deficit_calf_kb","label":"Déficit talón KB"},{"value":"slr_normal","label":"SLR normal"},{"value":"slr_band","label":"SLR con banda"},{"value":"wall_iso","label":"Wall Isometric Push"}]},
+    {"id":"title","type":"string","label":"Título","default":"Tibialis Raises en Pared"},
+    {"id":"variantLabel","type":"string","label":"Nivel","default":"NIVEL 1 · PARED"},
+    {"id":"targetMuscle","type":"string","label":"Músculo","default":"Tibial anterior"},
+    {"id":"cue","type":"string","label":"Cue técnico","default":"Espalda en pared; eleva puntas al máximo y baja lento"},
+    {"id":"painLimit","type":"string","label":"Umbral dolor","default":"DOLOR <= 3/10"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=720" />
+    <title>KallpaTrain — Tibialis, SLR &amp; Wall Push</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --bg-canvas:#0a0a0c; --bg-panel:#121216; --ink:#f8fafc; --ink-muted:#9494a0; --magma:#ff5a1f; --magma-soft:#ff8a60; --amber:#ffb800; --border:rgba(255,255,255,0.09); }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:720px; height:720px; overflow:hidden; background:var(--bg-canvas); color:var(--ink); font-family:"Roboto",sans-serif; }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; background:linear-gradient(to right,rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,0.025) 1px,transparent 1px),var(--bg-canvas); background-size:36px 36px; }
+      .hud-top { position:absolute; top:28px; left:32px; right:32px; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+      .brand-row { display:flex; align-items:center; gap:10px; }
+      .brand-dot { width:11px; height:11px; border-radius:3px; background:var(--magma); }
+      .eyebrow { font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:700; letter-spacing:0.08em; color:var(--magma-soft); text-transform:uppercase; }
+      .exercise-title { margin-top:6px; font-size:30px; font-weight:800; letter-spacing:-0.025em; line-height:1.08; color:var(--ink); max-width:410px; }
+      .pill-stack { display:flex; flex-direction:column; align-items:flex-end; gap:8px; flex-shrink:0; }
+      .badge { border-radius:9999px; border:1px solid rgba(255,90,31,0.45); background:rgba(255,90,31,0.14); padding:6px 14px; font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:700; letter-spacing:0.05em; color:var(--magma-soft); text-transform:uppercase; }
+      .badge-amber { border-color:rgba(255,184,0,0.4); background:rgba(255,184,0,0.12); color:var(--amber); }
+      .stage { position:absolute; top:120px; left:16px; right:16px; bottom:110px; display:flex; align-items:center; justify-content:center; }
+      .stage svg { width:100%; height:100%; }
+      .hud-bottom { position:absolute; left:32px; right:32px; bottom:24px; display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid var(--border); padding-top:14px; }
+      .cue-box { display:flex; flex-direction:column; gap:4px; max-width:470px; }
+      .cue-label { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.1em; color:var(--ink-muted); text-transform:uppercase; }
+      .cue-text { font-size:19px; font-weight:600; color:var(--ink); line-height:1.2; }
+      .telemetry-box { display:flex; align-items:baseline; gap:10px; border-radius:14px; border:1px solid var(--border); background:var(--bg-panel); padding:10px 14px; flex-shrink:0; }
+      .telemetry-label { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; color:var(--ink-muted); text-transform:uppercase; }
+      .telemetry-val { font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; font-size:26px; font-weight:700; color:var(--magma); min-width:58px; text-align:right; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.2" data-width="720" data-height="720">
+      <div id="hud-header" class="clip hud-top" data-start="0" data-duration="3.2" data-track-index="0">
+        <div>
+          <div class="brand-row"><span class="brand-dot"></span><span class="eyebrow" data-var-text="targetMuscle" data-layout-ignore>Tibial anterior</span></div>
+          <h1 class="exercise-title" data-var-text="title">Tibialis Raises en Pared</h1>
+        </div>
+        <div class="pill-stack">
+          <span class="badge" data-var-text="variantLabel" data-layout-ignore>NIVEL 1 · PARED</span>
+          <span class="badge badge-amber" data-var-text="painLimit" data-layout-ignore>DOLOR &lt;= 3/10</span>
+        </div>
+      </div>
+
+      <div id="biomechanical-stage" class="clip stage" data-start="0" data-duration="3.2" data-track-index="1">
+        <svg viewBox="0 0 688 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="366" width="600" height="8" rx="4" fill="#1C1C22" />
+          <line x1="44" y1="366" x2="644" y2="366" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+
+          <rect id="wall-rect" x="210" y="64" width="16" height="302" rx="4" fill="#1D1D24" stroke="#686875" stroke-width="2" style="display:none" />
+          <rect id="bench-rect" x="190" y="256" width="144" height="110" rx="8" fill="#18181E" stroke="#646472" stroke-width="2" style="display:none" />
+          <g id="band-anchor" style="display:none">
+            <rect x="524" y="260" width="12" height="106" rx="4" fill="#1D1D24" stroke="#686875" stroke-width="2" />
+            <line id="band-line" x1="524" y1="340" x2="400" y2="320" stroke="#FFB800" stroke-width="8" stroke-linecap="round" />
+          </g>
+
+          <path id="leg2-path" d="" fill="#2A2A35" stroke="#9A9AA8" stroke-width="2" stroke-linejoin="round" />
+          <path id="torso-path" d="" fill="#1F2430" stroke="#E4E4EA" stroke-width="2.4" stroke-linejoin="round" />
+          <circle id="head-dot" cx="250" cy="70" r="22" fill="#2E2E38" stroke="#E4E4EA" stroke-width="2.2" />
+          <path id="arm-path" d="" fill="#2B2B34" stroke="#D4D4D8" stroke-width="2.1" stroke-linejoin="round" />
+
+          <path id="thigh-path" d="" fill="#3A3A47" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="round" />
+          <path id="shin-path" d="" fill="#353541" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="round" />
+          <path id="shoe-path" d="M -16 0 L 42 0 C 50 0, 52 -11, 40 -17 L 10 -24 L -16 -12 Z" fill="#23232C" stroke="#F8FAFC" stroke-width="2.2" stroke-linejoin="round" />
+
+          <!-- Kettlebell (tibialis_kb o deficit_calf_kb) -->
+          <g id="kb-group" style="display:none">
+            <circle cx="0" cy="14" r="14" fill="#1D1D24" stroke="#FFB800" stroke-width="3" />
+            <path d="M -8 2 C -8 -8, 8 -8, 8 2" stroke="#FFB800" stroke-width="3" fill="none" />
+          </g>
+
+          <ellipse id="target-hotspot" cx="350" cy="300" rx="16" ry="26" fill="#FF5A1F" opacity="0.3" />
+          <circle id="joint-dot" cx="350" cy="350" r="5" fill="#FF5A1F" />
+        </svg>
+      </div>
+
+      <div id="hud-footer" class="clip hud-bottom" data-start="0" data-duration="3.2" data-track-index="2">
+        <div class="cue-box">
+          <span class="cue-label" data-layout-ignore>Clave de ejecución</span>
+          <span class="cue-text" data-var-text="cue">Espalda en pared; eleva puntas al máximo y baja lento</span>
+        </div>
+        <div class="telemetry-box">
+          <span id="telemetry-lbl" class="telemetry-label" data-layout-ignore>Dorsiflexión</span>
+          <span id="angle-readout" class="telemetry-val">0°</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const vars = window.__hyperframes.getVariables();
+      const variant = vars.variant || "tibialis_wall";
+      document.getElementById("wall-rect").style.display = ["tibialis_wall", "wall_iso"].includes(variant) ? "block" : "none";
+      document.getElementById("bench-rect").style.display = ["tibialis_kb", "deficit_calf_kb"].includes(variant) ? "block" : "none";
+      document.getElementById("band-anchor").style.display = ["tibialis_band", "slr_band"].includes(variant) ? "block" : "none";
+      document.getElementById("kb-group").style.display = ["tibialis_kb", "deficit_calf_kb"].includes(variant) ? "block" : "none";
+
+      if (variant === "wall_iso") {
+        document.getElementById("wall-rect").setAttribute("x", "488");
+      } else if (variant === "deficit_calf_kb") {
+        const b = document.getElementById("bench-rect");
+        b.setAttribute("x", "310"); b.setAttribute("y", "324"); b.setAttribute("width", "120"); b.setAttribute("height", "42");
+      }
+
+      document.getElementById("telemetry-lbl").textContent =
+        variant.startsWith("tibialis") ? "Dorsiflexión" :
+        variant === "deficit_calf_kb" ? "Recorrido" :
+        variant === "wall_iso" ? "Empuje iso" : "Elevación";
+
+      const leg2 = document.getElementById("leg2-path");
+      const torso = document.getElementById("torso-path"), head = document.getElementById("head-dot");
+      const arm = document.getElementById("arm-path");
+      const thigh = document.getElementById("thigh-path"), shin = document.getElementById("shin-path"), shoe = document.getElementById("shoe-path");
+      const kbGroup = document.getElementById("kb-group"), bandLine = document.getElementById("band-line");
+      const hot = document.getElementById("target-hotspot"), jDot = document.getElementById("joint-dot");
+      const readoutEl = document.getElementById("angle-readout");
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function limbD(ax, ay, bx, by, wA, wB) {
+        const dx = bx - ax, dy = by - ay;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = dy / len, ny = -dx / len;
+        return `M ${(ax + nx * wA).toFixed(1)} ${(ay + ny * wA).toFixed(1)} ` +
+          `L ${(bx + nx * wB).toFixed(1)} ${(by + ny * wB).toFixed(1)} ` +
+          `L ${(bx - nx * wB).toFixed(1)} ${(by - ny * wB).toFixed(1)} ` +
+          `L ${(ax - nx * wA).toFixed(1)} ${(ay - ny * wA).toFixed(1)} Z`;
+      }
+
+      function applyPose(t) {
+        if (variant === "tibialis_wall") {
+          torso.setAttribute("d", limbD(248, 206, 248, 120, 22, 22));
+          head.setAttribute("cx", "252"); head.setAttribute("cy", "88");
+          arm.setAttribute("d", limbD(252, 136, 266, 198, 9, 8));
+          thigh.setAttribute("d", limbD(248, 206, 306, 286, 20, 15));
+          shin.setAttribute("d", limbD(306, 286, 360, 356, 14, 10));
+          leg2.setAttribute("d", "");
+          const ang = lerp(0, -34, t);
+          shoe.setAttribute("transform", `translate(360, 366) rotate(${ang.toFixed(1)})`);
+          hot.setAttribute("cx", "336"); hot.setAttribute("cy", "316");
+          jDot.setAttribute("cx", "360"); jDot.setAttribute("cy", "356");
+          readoutEl.textContent = `${Math.round(t * 32)}°`;
+        } else if (variant === "tibialis_band" || variant === "tibialis_kb") {
+          const isKb = variant === "tibialis_kb";
+          torso.setAttribute("d", limbD(244, 240, 226, 152, 22, 22));
+          head.setAttribute("cx", "226"); head.setAttribute("cy", "120");
+          arm.setAttribute("d", limbD(232, 166, 270, 232, 9, 8));
+          thigh.setAttribute("d", limbD(244, 240, 336, 242, 20, 15));
+          const sx = isKb ? 416 : 422, sy = isKb ? 242 : 310;
+          shin.setAttribute("d", limbD(336, 242, sx, sy, 14, 10));
+          leg2.setAttribute("d", isKb ? limbD(268, 248, 268, 360, 15, 10) : limbD(254, 248, 330, 358, 15, 10));
+          const ang = isKb ? lerp(28, -22, t) : lerp(24, -26, t);
+          shoe.setAttribute("transform", `translate(${sx}, ${sy + 12}) rotate(${ang.toFixed(1)})`);
+          if (isKb) {
+            const rad = ang * (Math.PI / 180);
+            kbGroup.setAttribute("transform", `translate(${(sx + Math.cos(rad) * 34).toFixed(1)}, ${(sy + 12 + Math.sin(rad) * 34).toFixed(1)})`);
+          } else {
+            bandLine.setAttribute("x2", (sx + 26).toFixed(1)); bandLine.setAttribute("y2", (sy - 4 - t * 18).toFixed(1));
+          }
+          hot.setAttribute("cx", lerp(336, sx, 0.5).toFixed(1)); hot.setAttribute("cy", lerp(242, sy, 0.5).toFixed(1));
+          jDot.setAttribute("cx", sx); jDot.setAttribute("cy", sy);
+          readoutEl.textContent = `${Math.round(t * 36)}°`;
+        } else if (variant === "deficit_calf_kb") {
+          const lift = lerp(-18, 26, t);
+          const ax = 336, ay = 310 - lift;
+          torso.setAttribute("d", limbD(336, 156 - lift, 336, 72 - lift, 22, 22));
+          head.setAttribute("cx", "336"); head.setAttribute("cy", (42 - lift).toFixed(1));
+          arm.setAttribute("d", limbD(348, 88 - lift, 358, 178 - lift, 10, 8));
+          kbGroup.setAttribute("transform", `translate(358, ${(188 - lift).toFixed(1)})`);
+          thigh.setAttribute("d", limbD(336, 156 - lift, 338, 232 - lift, 20, 15));
+          shin.setAttribute("d", limbD(338, 232 - lift, ax, ay, 15, 10));
+          leg2.setAttribute("d", "");
+          shoe.setAttribute("transform", `translate(362, 323) rotate(${(lift * 1.1).toFixed(1)})`);
+          hot.setAttribute("cx", "324"); hot.setAttribute("cy", (272 - lift).toFixed(1));
+          jDot.setAttribute("cx", ax); jDot.setAttribute("cy", ay.toFixed(1));
+          readoutEl.textContent = `${Math.round(t * 52)}°`;
+        } else if (variant === "slr_normal" || variant === "slr_band") {
+          torso.setAttribute("d", limbD(268, 344, 444, 340, 21, 22));
+          head.setAttribute("cx", "488"); head.setAttribute("cy", "338");
+          arm.setAttribute("d", limbD(444, 348, 344, 354, 9, 8));
+          leg2.setAttribute("d", limbD(268, 348, 198, 268, 16, 12) + limbD(198, 268, 148, 356, 12, 8));
+          const ang = lerp(-174, -126, t) * (Math.PI / 180);
+          const kx = 268 + Math.cos(ang) * 90, ky = 342 + Math.sin(ang) * 90;
+          const fx = 268 + Math.cos(ang) * 176, fy = 342 + Math.sin(ang) * 176;
+          thigh.setAttribute("d", limbD(268, 342, kx, ky, 19, 14));
+          shin.setAttribute("d", limbD(kx, ky, fx, fy, 14, 9));
+          shoe.setAttribute("transform", `translate(${fx.toFixed(1)}, ${fy.toFixed(1)}) rotate(${(ang * 180 / Math.PI + 90).toFixed(1)})`);
+          if (variant === "slr_band") {
+            bandLine.setAttribute("x1", "268"); bandLine.setAttribute("y1", "356");
+            bandLine.setAttribute("x2", fx.toFixed(1)); bandLine.setAttribute("y2", fy.toFixed(1));
+          }
+          hot.setAttribute("cx", kx.toFixed(1)); hot.setAttribute("cy", ky.toFixed(1));
+          jDot.setAttribute("cx", "268"); jDot.setAttribute("cy", "342");
+          readoutEl.textContent = `${Math.round(t * 42)}°`;
+        } else {
+          // wall isometric push
+          torso.setAttribute("d", limbD(312, 240, 412, 162, 22, 22));
+          head.setAttribute("cx", "436"); head.setAttribute("cy", "134");
+          arm.setAttribute("d", limbD(412, 162, 488, 160, 11, 9));
+          thigh.setAttribute("d", limbD(312, 240, 232, 300, 19, 14));
+          shin.setAttribute("d", limbD(232, 300, 174, 360, 14, 9));
+          leg2.setAttribute("d", limbD(312, 240, 358, 294, 17, 13));
+          shoe.setAttribute("transform", "translate(358, 364)");
+          hot.setAttribute("cx", "404"); hot.setAttribute("cy", "168");
+          jDot.setAttribute("cx", "488"); jDot.setAttribute("cy", "160");
+          readoutEl.textContent = `${Math.round(65 + Math.sin(t * Math.PI) * 35)}%`;
+        }
+        hot.setAttribute("opacity", (0.25 + Math.sin(t * Math.PI) * 0.6).toFixed(2));
+      }
+
+      const state = { progress: 0 };
+      applyPose(0);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(state, { progress: 0 }, { progress: 1, duration: 1.25, ease: "power2.out", onUpdate: () => applyPose(state.progress) }, 0.15)
+        .to(state, { progress: 0, duration: 1.25, ease: "power2.inOut", onUpdate: () => applyPose(state.progress) }, 1.8);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

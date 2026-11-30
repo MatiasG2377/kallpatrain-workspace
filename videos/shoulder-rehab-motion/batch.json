@@ -1,0 +1,47 @@
+[
+  {
+    "name": "wall-slides-scapular",
+    "variant": "wall_slides",
+    "title": "Wall Slides Escapular",
+    "variantLabel": "NIVEL 1 · PARED",
+    "targetMuscle": "Serrato anterior · Trapecio inf.",
+    "cue": "Antebrazos contra pared; desliza arriba sin arquear",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "scapular-pushups",
+    "variant": "scapular_pushup",
+    "title": "Scapular Push-ups",
+    "variantLabel": "NIVEL 2 · ESCÁPULA",
+    "targetMuscle": "Serrato anterior · Pectoral menor",
+    "cue": "Codos rectos; junta y empuja escápulas con control",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "isometric-external-rotation",
+    "variant": "isometric",
+    "title": "Rotación Externa Pared",
+    "variantLabel": "NIVEL 1 · ISOMÉTRICO",
+    "targetMuscle": "Manguito rotador",
+    "cue": "Codo a 90° con toalla; empuja suave contra pared",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "side-lying-external-rotation",
+    "variant": "side_lying",
+    "title": "Rotación Externa Lateral",
+    "variantLabel": "NIVEL 2 · LATERAL",
+    "targetMuscle": "Manguito rotador · Infraespinoso",
+    "cue": "Codo fijo al costado con toalla; rota muñeca arriba",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "band-external-rotation",
+    "variant": "band",
+    "title": "Rotación Externa Banda",
+    "variantLabel": "NIVEL 3 · CON BANDA",
+    "targetMuscle": "Manguito rotador · Deltoides post.",
+    "cue": "Hombro bajo; rota hacia afuera con muñeca neutra",
+    "painLimit": "DOLOR <= 2/10"
+  }
+]

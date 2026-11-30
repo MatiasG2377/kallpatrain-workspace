@@ -1,0 +1,29 @@
+[
+  {
+    "name": "step-up",
+    "variant": "step_up",
+    "title": "Step-Up Controlado",
+    "variantLabel": "NIVEL 1 · SUBIDA",
+    "targetMuscle": "Cuádriceps · Glúteo",
+    "cue": "Empuja con pie completo sobre escalón sin salto",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "lateral-step-down",
+    "variant": "step_down",
+    "title": "Lateral Step Down",
+    "variantLabel": "NIVEL 2 · EXCÉNTRICO",
+    "targetMuscle": "Cuádriceps · Glúteo medio",
+    "cue": "Baja lento 3 s sin dejar que la rodilla entre",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "reverse-lunge",
+    "variant": "reverse_lunge",
+    "title": "Zancada Atrás",
+    "variantLabel": "NIVEL 3 · ZANCADA",
+    "targetMuscle": "Cuádriceps · Glúteo mayor",
+    "cue": "Paso largo atrás manteniendo tibia delantera recta",
+    "painLimit": "DOLOR <= 2/10"
+  }
+]

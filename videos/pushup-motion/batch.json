@@ -1,0 +1,137 @@
+[
+  {
+    "name": "chest-knee-pushup-flexion-de-rodillas",
+    "variant": "knee",
+    "title": "Knee Push-up",
+    "variantLabel": "NIVEL 1 · RODILLAS",
+    "targetMuscle": "Pectoral mayor · Tríceps",
+    "cue": "Rodillas firmes; torso recto y codos a 45°",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "chest-incline-pushup-flexion-inclinada",
+    "variant": "incline",
+    "title": "Incline Push-up",
+    "variantLabel": "NIVEL 2 · INCLINADA",
+    "targetMuscle": "Pectoral mayor · Esternocostal",
+    "cue": "Manos sobre cajón/banco; baja pecho al borde",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "chest-banded-incline-pushup",
+    "variant": "banded_incline",
+    "title": "Banded Incline Push-up",
+    "variantLabel": "NIVEL 3 · BANDA INCL.",
+    "targetMuscle": "Pectoral mayor · Tríceps",
+    "cue": "Empuja contra la banda manteniendo escápulas estables",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "chest-pushup-flexion-clasica",
+    "variant": "classic",
+    "title": "Flexión Clásica",
+    "variantLabel": "NIVEL 3 · CLÁSICA",
+    "targetMuscle": "Pectoral mayor · Core",
+    "cue": "Cuerpo en tabla y codos a ~45° controlando el descenso",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "chest-decline-pushup-flexion-declinada",
+    "variant": "decline",
+    "title": "Flexión Declinada",
+    "variantLabel": "NIVEL 4 · DECLINADA",
+    "targetMuscle": "Pectoral clavicular · Deltoides",
+    "cue": "Pies elevados en cajón; mantén abdomen firme",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "chest-hand-release-pushup",
+    "variant": "hand_release",
+    "title": "Hand Release Push-up",
+    "variantLabel": "NIVEL 4 · PAUSA SUELO",
+    "targetMuscle": "Pectoral mayor · Escápulas",
+    "cue": "Toca pecho abajo, despega manos 1 cm y empuja fuerte",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "chest-resistance-pushup-autocarga-con-resistencia",
+    "variant": "resistance",
+    "title": "Resistance Push-up",
+    "variantLabel": "NIVEL 4 · AUTOCARGA",
+    "targetMuscle": "Pectoral mayor · Tríceps",
+    "cue": "Descenso lento de 3 s generando máxima tensión pectoral",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "chest-wide-pushup-flexion-abierta",
+    "variant": "wide",
+    "title": "Flexión Abierta",
+    "variantLabel": "NIVEL 4 · AGARRE ANCHO",
+    "targetMuscle": "Pectoral mayor · Esternocostal",
+    "cue": "Manos algo más anchas sin abrir excesivo los codos",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "chest-band-pushup",
+    "variant": "band",
+    "title": "Band Push-up",
+    "variantLabel": "NIVEL 5 · CON BANDA",
+    "targetMuscle": "Pectoral mayor · Bloqueo",
+    "cue": "Banda cruzando espalda alta; acelera en el empuje",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "chest-close-grip-pushup",
+    "variant": "close",
+    "title": "Close Grip Push-up",
+    "variantLabel": "NIVEL 5 · ESTRECHA",
+    "targetMuscle": "Pectoral · Tríceps braquial",
+    "cue": "Manos al ancho de hombros y codos pegados al torso",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "chest-weighted-pushup",
+    "variant": "weighted",
+    "title": "Weighted Push-up",
+    "variantLabel": "NIVEL 5 · LASTRADA",
+    "targetMuscle": "Pectoral mayor · Fuerza",
+    "cue": "Mochila/chaleco estable sobre espalda alta sin hundir lumbar",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "chest-banded-decline-pushup",
+    "variant": "banded_decline",
+    "title": "Banded Decline Push-up",
+    "variantLabel": "NIVEL 6 · BANDA + PIES",
+    "targetMuscle": "Pectoral clavicular · Tríceps",
+    "cue": "Pies altos + banda elástica; controla todo el recorrido",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "chest-deficit-pushup",
+    "variant": "deficit",
+    "title": "Deficit Push-up",
+    "variantLabel": "NIVEL 6 · DÉFICIT",
+    "targetMuscle": "Pectoral mayor · Rango amplio",
+    "cue": "Manos elevadas para estirar pectoral con control escapular",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "chest-diamond-pushup",
+    "variant": "diamond",
+    "title": "Diamond Push-up",
+    "variantLabel": "NIVEL 6 · DIAMANTE",
+    "targetMuscle": "Tríceps · Pectoral medial",
+    "cue": "Índices y pulgares formando diamante bajo el esternón",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "chest-feet-elevated-wide-pushup",
+    "variant": "feet_wide",
+    "title": "Feet Elevated Wide",
+    "variantLabel": "NIVEL 6 · DECLINADA ANCHA",
+    "targetMuscle": "Pectoral superior · Deltoides",
+    "cue": "Pies elevados y agarre amplio; frena antes de perder escápulas",
+    "painLimit": "DOLOR <= 2/10"
+  }
+]

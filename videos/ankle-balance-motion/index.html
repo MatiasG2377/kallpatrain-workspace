@@ -1,0 +1,255 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"variant","type":"enum","label":"Variante","default":"single_leg","options":[{"value":"tandem","label":"Tándem"},{"value":"single_leg","label":"Monopodal"},{"value":"star","label":"Estrella"},{"value":"airplane","label":"Hip Airplane"}]},
+    {"id":"title","type":"string","label":"Título","default":"Apoyo Monopodal"},
+    {"id":"variantLabel","type":"string","label":"Nivel","default":"NIVEL 2 · MONOPODAL"},
+    {"id":"targetMuscle","type":"string","label":"Músculo","default":"Tobillo · Glúteo medio"},
+    {"id":"cue","type":"string","label":"Cue técnico","default":"Pie firme en trípode sin colapsar el arco ni cadera"},
+    {"id":"painLimit","type":"string","label":"Umbral dolor","default":"DOLOR <= 3/10"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=720" />
+    <title>KallpaTrain — Ankle Balance</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg-canvas: #0a0a0c; --bg-panel: #121216; --ink: #f8fafc; --ink-muted: #9494a0;
+        --magma: #ff5a1f; --magma-soft: #ff8a60; --amber: #ffb800; --border: rgba(255, 255, 255, 0.09);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 720px; height: 720px; overflow: hidden;
+        background: var(--bg-canvas); color: var(--ink);
+        font-family: "Roboto", sans-serif;
+      }
+      #root {
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        background:
+          linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          var(--bg-canvas);
+        background-size: 36px 36px;
+      }
+      .hud-top { position: absolute; top: 28px; left: 32px; right: 32px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+      .brand-row { display: flex; align-items: center; gap: 10px; }
+      .brand-dot { width: 11px; height: 11px; border-radius: 3px; background: var(--magma); }
+      .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--magma-soft); text-transform: uppercase; }
+      .exercise-title { margin-top: 6px; font-size: 32px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; color: var(--ink); max-width: 410px; }
+      .pill-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+      .badge { border-radius: 9999px; border: 1px solid rgba(255, 90, 31, 0.45); background: rgba(255, 90, 31, 0.14); padding: 6px 14px; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; color: var(--magma-soft); text-transform: uppercase; }
+      .badge-amber { border-color: rgba(255, 184, 0, 0.4); background: rgba(255, 184, 0, 0.12); color: var(--amber); }
+      .stage { position: absolute; top: 120px; left: 16px; right: 16px; bottom: 110px; display: flex; align-items: center; justify-content: center; }
+      .stage svg { width: 100%; height: 100%; }
+      .hud-bottom { position: absolute; left: 32px; right: 32px; bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+      .cue-box { display: flex; flex-direction: column; gap: 4px; max-width: 470px; }
+      .cue-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--ink-muted); text-transform: uppercase; }
+      .cue-text { font-size: 19px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+      .telemetry-box { display: flex; align-items: baseline; gap: 10px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-panel); padding: 10px 14px; flex-shrink: 0; }
+      .telemetry-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--ink-muted); text-transform: uppercase; }
+      .telemetry-val { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 700; color: var(--magma); min-width: 58px; text-align: right; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.2" data-width="720" data-height="720">
+      <div id="hud-header" class="clip hud-top" data-start="0" data-duration="3.2" data-track-index="0">
+        <div>
+          <div class="brand-row"><span class="brand-dot"></span><span class="eyebrow" data-var-text="targetMuscle" data-layout-ignore>Tobillo · Glúteo medio</span></div>
+          <h1 class="exercise-title" data-var-text="title">Apoyo Monopodal</h1>
+        </div>
+        <div class="pill-stack">
+          <span class="badge" data-var-text="variantLabel" data-layout-ignore>NIVEL 2 · MONOPODAL</span>
+          <span class="badge badge-amber" data-var-text="painLimit" data-layout-ignore>DOLOR &lt;= 3/10</span>
+        </div>
+      </div>
+
+      <div id="biomechanical-stage" class="clip stage" data-start="0" data-duration="3.2" data-track-index="1">
+        <svg viewBox="0 0 688 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="344" cy="378" rx="240" ry="18" fill="#15151B" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+
+          <!-- Marcadores estrella en el suelo (para Star Excursion) -->
+          <g id="star-guides" style="display:none">
+            <line x1="344" y1="378" x2="174" y2="378" stroke="rgba(255,90,31,0.45)" stroke-width="2.5" stroke-dasharray="6 5" />
+            <line x1="344" y1="378" x2="494" y2="378" stroke="rgba(255,90,31,0.45)" stroke-width="2.5" stroke-dasharray="6 5" />
+            <circle cx="174" cy="378" r="7" fill="#FF5A1F" opacity="0.7" />
+            <circle cx="494" cy="378" r="7" fill="#FFB800" opacity="0.7" />
+          </g>
+
+          <!-- Eje vertical de plomada / estabilidad -->
+          <line x1="344" y1="42" x2="344" y2="380" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" stroke-dasharray="4 6" />
+
+          <!-- Brazos en cruz o equilibrio -->
+          <path id="arm-left" d="" fill="#2B2B34" stroke="#D4D4D8" stroke-width="2.2" stroke-linejoin="round" />
+          <path id="arm-right" d="" fill="#2B2B34" stroke="#D4D4D8" stroke-width="2.2" stroke-linejoin="round" />
+
+          <!-- Pierna libre / trasera -->
+          <path id="free-thigh" d="" fill="#2A2A35" stroke="#9A9AA8" stroke-width="2.2" stroke-linejoin="round" />
+          <path id="free-shin" d="" fill="#24242E" stroke="#9A9AA8" stroke-width="2.2" stroke-linejoin="round" />
+          <ellipse id="free-foot" cx="384" cy="306" rx="18" ry="8" fill="#1D1D24" stroke="#9A9AA8" stroke-width="2" />
+
+          <!-- Pierna de apoyo -->
+          <path id="support-thigh" d="" fill="#3A3A47" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="round" />
+          <path id="support-shin" d="" fill="#353541" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="round" />
+          <path id="support-foot" d="M 320 378 L 368 378 C 374 378, 376 364, 360 360 L 326 360 Z" fill="#23232C" stroke="#F8FAFC" stroke-width="2.2" />
+
+          <!-- Pelvis y torso -->
+          <rect id="pelvis-rect" x="314" y="180" width="60" height="24" rx="10" fill="#252A36" stroke="#E4E4EA" stroke-width="2.2" />
+          <path id="torso-path" d="" fill="#1F2430" stroke="#E4E4EA" stroke-width="2.4" stroke-linejoin="round" />
+          <circle id="head-dot" cx="344" cy="70" r="23" fill="#2E2E38" stroke="#E4E4EA" stroke-width="2.2" />
+
+          <!-- Hotspots tobillo / glúteo medio -->
+          <ellipse id="ankle-hotspot" cx="344" cy="356" rx="15" ry="12" fill="#FF5A1F" opacity="0.4" />
+          <ellipse id="glute-hotspot" cx="318" cy="188" rx="18" ry="12" fill="#FFB800" opacity="0.3" />
+          <circle id="ankle-dot" cx="344" cy="360" r="5" fill="#FF5A1F" />
+        </svg>
+      </div>
+
+      <div id="hud-footer" class="clip hud-bottom" data-start="0" data-duration="3.2" data-track-index="2">
+        <div class="cue-box">
+          <span class="cue-label" data-layout-ignore>Clave de ejecución</span>
+          <span class="cue-text" data-var-text="cue">Pie firme en trípode sin colapsar el arco ni cadera</span>
+        </div>
+        <div class="telemetry-box">
+          <span id="telemetry-lbl" class="telemetry-label" data-layout-ignore>Control</span>
+          <span id="angle-readout" class="telemetry-val">0°</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const vars = window.__hyperframes.getVariables();
+      const variant = vars.variant || "single_leg";
+      document.getElementById("star-guides").style.display = variant === "star" ? "block" : "none";
+      document.getElementById("telemetry-lbl").textContent = variant === "airplane" ? "Apertura" : variant === "star" ? "Alcance" : "Estabilidad";
+
+      const armL = document.getElementById("arm-left");
+      const armR = document.getElementById("arm-right");
+      const freeThigh = document.getElementById("free-thigh");
+      const freeShin = document.getElementById("free-shin");
+      const freeFoot = document.getElementById("free-foot");
+      const supThigh = document.getElementById("support-thigh");
+      const supShin = document.getElementById("support-shin");
+      const supFoot = document.getElementById("support-foot");
+      const pelvisRect = document.getElementById("pelvis-rect");
+      const torsoPath = document.getElementById("torso-path");
+      const headDot = document.getElementById("head-dot");
+      const ankleHotspot = document.getElementById("ankle-hotspot");
+      const gluteHotspot = document.getElementById("glute-hotspot");
+      const readoutEl = document.getElementById("angle-readout");
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function limbD(ax, ay, bx, by, wA, wB) {
+        const dx = bx - ax, dy = by - ay;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = dy / len, ny = -dx / len;
+        return `M ${(ax + nx * wA).toFixed(1)} ${(ay + ny * wA).toFixed(1)} ` +
+          `L ${(bx + nx * wB).toFixed(1)} ${(by + ny * wB).toFixed(1)} ` +
+          `L ${(bx - nx * wB).toFixed(1)} ${(by - ny * wB).toFixed(1)} ` +
+          `L ${(ax - nx * wA).toFixed(1)} ${(ay - ny * wA).toFixed(1)} Z`;
+      }
+
+      function applyPose(t) {
+        const sway = Math.sin(t * Math.PI * 2) * 4;
+        if (variant === "tandem") {
+          const hx = 344 + sway * 0.4, hy = 188;
+          const sx = 344 + sway * 0.7, sy = 104;
+          supThigh.setAttribute("d", limbD(hx - 8, hy, 336, 274, 16, 13));
+          supShin.setAttribute("d", limbD(336, 274, 334, 360, 13, 9));
+          supFoot.setAttribute("transform", "translate(-8, 0)");
+
+          freeThigh.setAttribute("d", limbD(hx + 8, hy, 354, 282, 15, 12));
+          freeShin.setAttribute("d", limbD(354, 282, 360, 366, 12, 8));
+          freeFoot.setAttribute("cx", "362"); freeFoot.setAttribute("cy", "372");
+
+          pelvisRect.setAttribute("x", (hx - 28).toFixed(1)); pelvisRect.setAttribute("y", (hy - 12).toFixed(1));
+          pelvisRect.setAttribute("transform", `rotate(${(sway * 0.5).toFixed(1)} ${hx.toFixed(1)} ${hy.toFixed(1)})`);
+          torsoPath.setAttribute("d", limbD(hx, hy, sx, sy, 22, 23));
+          headDot.setAttribute("cx", sx.toFixed(1)); headDot.setAttribute("cy", (sy - 30).toFixed(1));
+          armL.setAttribute("d", limbD(sx - 20, sy + 6, sx - 68, sy + 52 + sway, 9, 7));
+          armR.setAttribute("d", limbD(sx + 20, sy + 6, sx + 68, sy + 52 - sway, 9, 7));
+          readoutEl.textContent = `${Math.round(95 + Math.cos(t * Math.PI * 2) * 3)}%`;
+        } else if (variant === "single_leg") {
+          const hx = 344 + sway * 0.5, hy = 188;
+          const sx = 344 + sway * 0.7, sy = 104;
+          supThigh.setAttribute("d", limbD(hx - 14, hy, 330, 276, 17, 13));
+          supShin.setAttribute("d", limbD(330, 276, 338, 360, 13, 9));
+          supFoot.setAttribute("transform", "translate(-6, 0)");
+
+          const lift = Math.sin(t * Math.PI) * 16;
+          freeThigh.setAttribute("d", limbD(hx + 14, hy, 386, 246 - lift, 15, 12));
+          freeShin.setAttribute("d", limbD(386, 246 - lift, 388, 306 - lift, 12, 8));
+          freeFoot.setAttribute("cx", "394"); freeFoot.setAttribute("cy", (312 - lift).toFixed(1));
+
+          pelvisRect.setAttribute("x", (hx - 28).toFixed(1)); pelvisRect.setAttribute("y", (hy - 12).toFixed(1));
+          pelvisRect.setAttribute("transform", `rotate(${(sway * 0.4).toFixed(1)} ${hx.toFixed(1)} ${hy.toFixed(1)})`);
+          torsoPath.setAttribute("d", limbD(hx, hy, sx, sy, 22, 23));
+          headDot.setAttribute("cx", sx.toFixed(1)); headDot.setAttribute("cy", (sy - 30).toFixed(1));
+          armL.setAttribute("d", limbD(sx - 20, sy + 6, sx - 76, sy + 36, 9, 7));
+          armR.setAttribute("d", limbD(sx + 20, sy + 6, sx + 76, sy + 36, 9, 7));
+          readoutEl.textContent = `${Math.round(94 + Math.sin(t * Math.PI) * 5)}%`;
+        } else if (variant === "star") {
+          // Alcance en estrella lateral -> frontal -> atrás
+          const reachT = Math.sin(t * Math.PI);
+          const hx = 336, hy = lerp(194, 228, reachT);
+          const kx = lerp(332, 344, reachT), ky = lerp(278, 294, reachT);
+          const sx = lerp(340, 326, reachT), sy = hy - 82;
+
+          supThigh.setAttribute("d", limbD(hx - 10, hy, kx, ky, 17, 13));
+          supShin.setAttribute("d", limbD(kx, ky, 340, 360, 13, 9));
+          supFoot.setAttribute("transform", "translate(-4, 0)");
+
+          const fx = t < 0.5 ? lerp(374, 492, reachT) : lerp(374, 178, reachT);
+          const fy = lerp(322, 372, reachT);
+          const fkx = lerp(hx + 12, fx, 0.48), fky = lerp(hy + 12, fy, 0.45);
+          freeThigh.setAttribute("d", limbD(hx + 12, hy, fkx, fky, 15, 11));
+          freeShin.setAttribute("d", limbD(fkx, fky, fx, fy, 11, 8));
+          freeFoot.setAttribute("cx", fx.toFixed(1)); freeFoot.setAttribute("cy", fy.toFixed(1));
+
+          pelvisRect.setAttribute("x", (hx - 28).toFixed(1)); pelvisRect.setAttribute("y", (hy - 12).toFixed(1));
+          pelvisRect.setAttribute("transform", "");
+          torsoPath.setAttribute("d", limbD(hx, hy, sx, sy, 22, 22));
+          headDot.setAttribute("cx", sx.toFixed(1)); headDot.setAttribute("cy", (sy - 30).toFixed(1));
+          armL.setAttribute("d", limbD(sx - 20, sy + 6, sx - 64, sy + 42, 9, 7));
+          armR.setAttribute("d", limbD(sx + 20, sy + 6, sx + 64, sy + 42, 9, 7));
+          readoutEl.textContent = `${Math.round(reachT * 68)} cm`;
+        } else {
+          // hip airplane: bisagra en cadera + rotación pélvica controlada
+          const rot = Math.sin(t * Math.PI * 2) * 24;
+          const hx = 342, hy = 208;
+          const sx = 248, sy = 196;
+          supThigh.setAttribute("d", limbD(hx, hy, 348, 286, 17, 13));
+          supShin.setAttribute("d", limbD(348, 286, 344, 362, 13, 9));
+          supFoot.setAttribute("transform", "translate(0, 0)");
+
+          freeThigh.setAttribute("d", limbD(hx, hy, 444, 206, 16, 12));
+          freeShin.setAttribute("d", limbD(444, 206, 526, 204, 12, 8));
+          freeFoot.setAttribute("cx", "532"); freeFoot.setAttribute("cy", "204");
+
+          pelvisRect.setAttribute("x", (hx - 24).toFixed(1)); pelvisRect.setAttribute("y", (hy - 12).toFixed(1));
+          pelvisRect.setAttribute("transform", `rotate(${rot.toFixed(1)} ${hx} ${hy})`);
+          torsoPath.setAttribute("d", limbD(hx, hy, sx, sy, 22, 20));
+          headDot.setAttribute("cx", (sx - 28).toFixed(1)); headDot.setAttribute("cy", (sy - 4).toFixed(1));
+          const wing = rot * 1.1;
+          armL.setAttribute("d", limbD(sx, sy, sx + 8, sy - 64 + wing, 9, 7));
+          armR.setAttribute("d", limbD(sx, sy, sx - 8, sy + 64 - wing, 9, 7));
+          readoutEl.textContent = `${Math.round(Math.abs(rot))}°`;
+        }
+
+        ankleHotspot.setAttribute("opacity", (0.28 + Math.abs(Math.sin(t * Math.PI)) * 0.55).toFixed(2));
+        gluteHotspot.setAttribute("opacity", (0.22 + Math.abs(Math.sin(t * Math.PI)) * 0.58).toFixed(2));
+      }
+
+      const state = { progress: 0 };
+      applyPose(0);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(state, { progress: 0 }, { progress: 1, duration: 2.8, ease: "sine.inOut", onUpdate: () => applyPose(state.progress) }, 0.2);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

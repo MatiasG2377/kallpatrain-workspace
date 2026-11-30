@@ -1,0 +1,212 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"variant","type":"enum","label":"Variante","default":"figure_four","options":[{"value":"doorway","label":"Doorway Chest"},{"value":"figure_four","label":"Figure Four"},{"value":"hip_90_90","label":"90/90 Hip Switches"},{"value":"leg_swings","label":"Leg Swings"},{"value":"short_foot","label":"Short Foot"},{"value":"shuffle","label":"Lateral Shuffle"},{"value":"rot_throw","label":"Rotational Throw"},{"value":"wrist","label":"Wrist 4-way"}]},
+    {"id":"title","type":"string","label":"Título","default":"Estiramiento Figure Four"},
+    {"id":"variantLabel","type":"string","label":"Nivel","default":"MOVILIDAD GLÚTEO"},
+    {"id":"targetMuscle","type":"string","label":"Músculo","default":"Piriforme · Glúteo medio"},
+    {"id":"cue","type":"string","label":"Cue técnico","default":"Cruza tobillo sobre rodilla y acerca suave el muslo"},
+    {"id":"painLimit","type":"string","label":"Umbral dolor","default":"DOLOR <= 4/10"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=720" />
+    <title>KallpaTrain — Mobility &amp; Sport Rehab</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --bg-canvas:#0a0a0c; --bg-panel:#121216; --ink:#f8fafc; --ink-muted:#9494a0; --magma:#ff5a1f; --magma-soft:#ff8a60; --amber:#ffb800; --border:rgba(255,255,255,0.09); }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:720px; height:720px; overflow:hidden; background:var(--bg-canvas); color:var(--ink); font-family:"Roboto",sans-serif; }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; background:linear-gradient(to right,rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,0.025) 1px,transparent 1px),var(--bg-canvas); background-size:36px 36px; }
+      .hud-top { position:absolute; top:28px; left:32px; right:32px; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+      .brand-row { display:flex; align-items:center; gap:10px; }
+      .brand-dot { width:11px; height:11px; border-radius:3px; background:var(--magma); }
+      .eyebrow { font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:700; letter-spacing:0.08em; color:var(--magma-soft); text-transform:uppercase; }
+      .exercise-title { margin-top:6px; font-size:30px; font-weight:800; letter-spacing:-0.025em; line-height:1.08; color:var(--ink); max-width:410px; }
+      .pill-stack { display:flex; flex-direction:column; align-items:flex-end; gap:8px; flex-shrink:0; }
+      .badge { border-radius:9999px; border:1px solid rgba(255,90,31,0.45); background:rgba(255,90,31,0.14); padding:6px 14px; font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:700; letter-spacing:0.05em; color:var(--magma-soft); text-transform:uppercase; }
+      .badge-amber { border-color:rgba(255,184,0,0.4); background:rgba(255,184,0,0.12); color:var(--amber); }
+      .stage { position:absolute; top:120px; left:16px; right:16px; bottom:110px; display:flex; align-items:center; justify-content:center; }
+      .stage svg { width:100%; height:100%; }
+      .hud-bottom { position:absolute; left:32px; right:32px; bottom:24px; display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid var(--border); padding-top:14px; }
+      .cue-box { display:flex; flex-direction:column; gap:4px; max-width:470px; }
+      .cue-label { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.1em; color:var(--ink-muted); text-transform:uppercase; }
+      .cue-text { font-size:19px; font-weight:600; color:var(--ink); line-height:1.2; }
+      .telemetry-box { display:flex; align-items:baseline; gap:10px; border-radius:14px; border:1px solid var(--border); background:var(--bg-panel); padding:10px 14px; flex-shrink:0; }
+      .telemetry-label { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; color:var(--ink-muted); text-transform:uppercase; }
+      .telemetry-val { font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; font-size:26px; font-weight:700; color:var(--magma); min-width:54px; text-align:right; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.2" data-width="720" data-height="720">
+      <div id="hud-header" class="clip hud-top" data-start="0" data-duration="3.2" data-track-index="0">
+        <div>
+          <div class="brand-row"><span class="brand-dot"></span><span class="eyebrow" data-var-text="targetMuscle" data-layout-ignore>Piriforme · Glúteo medio</span></div>
+          <h1 class="exercise-title" data-var-text="title">Estiramiento Figure Four</h1>
+        </div>
+        <div class="pill-stack">
+          <span class="badge" data-var-text="variantLabel" data-layout-ignore>MOVILIDAD GLÚTEO</span>
+          <span class="badge badge-amber" data-var-text="painLimit" data-layout-ignore>DOLOR &lt;= 4/10</span>
+        </div>
+      </div>
+
+      <div id="biomechanical-stage" class="clip stage" data-start="0" data-duration="3.2" data-track-index="1">
+        <svg viewBox="0 0 688 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="366" width="600" height="8" rx="4" fill="#1C1C22" />
+          <line x1="44" y1="366" x2="644" y2="366" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+
+          <rect id="wall-rect" x="456" y="72" width="16" height="294" rx="4" fill="#1D1D24" stroke="#686875" stroke-width="2" style="display:none" />
+          <path id="foot-arch" d="" fill="#2A2A35" stroke="#F8FAFC" stroke-width="2.5" stroke-linejoin="round" style="display:none" />
+
+          <path id="leg2-path" d="" fill="#2A2A35" stroke="#9A9AA8" stroke-width="2" stroke-linejoin="round" />
+          <path id="thigh-path" d="" fill="#3A3A47" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="round" />
+          <path id="shin-path" d="" fill="#353541" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="round" />
+          <path id="torso-path" d="" fill="#1F2430" stroke="#E4E4EA" stroke-width="2.4" stroke-linejoin="round" />
+          <circle id="head-dot" cx="344" cy="90" r="22" fill="#2E2E38" stroke="#E4E4EA" stroke-width="2.2" />
+          <path id="arm-path" d="" fill="#33333E" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+          <circle id="medball-dot" cx="440" cy="200" r="14" fill="#1D1D24" stroke="#FFB800" stroke-width="2.6" style="display:none" />
+
+          <ellipse id="target-hot" cx="344" cy="240" rx="22" ry="18" fill="#FF5A1F" opacity="0.3" />
+          <circle id="joint-dot" cx="344" cy="210" r="5" fill="#FF5A1F" />
+        </svg>
+      </div>
+
+      <div id="hud-footer" class="clip hud-bottom" data-start="0" data-duration="3.2" data-track-index="2">
+        <div class="cue-box">
+          <span class="cue-label" data-layout-ignore>Clave de ejecución</span>
+          <span class="cue-text" data-var-text="cue">Cruza tobillo sobre rodilla y acerca suave el muslo</span>
+        </div>
+        <div class="telemetry-box">
+          <span id="telemetry-lbl" class="telemetry-label" data-layout-ignore>Amplitud</span>
+          <span id="angle-readout" class="telemetry-val">0°</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const vars = window.__hyperframes.getVariables();
+      const variant = vars.variant || "figure_four";
+      document.getElementById("wall-rect").style.display = ["doorway", "leg_swings"].includes(variant) ? "block" : "none";
+      document.getElementById("foot-arch").style.display = variant === "short_foot" ? "block" : "none";
+      document.getElementById("medball-dot").style.display = variant === "rot_throw" ? "block" : "none";
+      if (variant === "leg_swings") { document.getElementById("wall-rect").setAttribute("x", "220"); }
+
+      const leg2 = document.getElementById("leg2-path"), thigh = document.getElementById("thigh-path"), shin = document.getElementById("shin-path");
+      const torso = document.getElementById("torso-path"), head = document.getElementById("head-dot"), arm = document.getElementById("arm-path");
+      const footArch = document.getElementById("foot-arch"), mb = document.getElementById("medball-dot");
+      const hot = document.getElementById("target-hot"), jDot = document.getElementById("joint-dot"), readoutEl = document.getElementById("angle-readout");
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function limbD(ax, ay, bx, by, wA, wB) {
+        const dx = bx - ax, dy = by - ay;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = dy / len, ny = -dx / len;
+        return `M ${(ax + nx * wA).toFixed(1)} ${(ay + ny * wA).toFixed(1)} ` +
+          `L ${(bx + nx * wB).toFixed(1)} ${(by + ny * wB).toFixed(1)} ` +
+          `L ${(bx - nx * wB).toFixed(1)} ${(by - ny * wB).toFixed(1)} ` +
+          `L ${(ax - nx * wA).toFixed(1)} ${(ay - ny * wA).toFixed(1)} Z`;
+      }
+
+      function applyPose(t) {
+        if (variant === "doorway") {
+          const sx = lerp(374, 412, t);
+          torso.setAttribute("d", limbD(sx - 8, 226, sx, 134, 22, 22));
+          head.setAttribute("cx", sx.toFixed(1)); head.setAttribute("cy", "100");
+          thigh.setAttribute("d", limbD(sx - 8, 226, 360, 360, 18, 11)); shin.setAttribute("d", ""); leg2.setAttribute("d", "");
+          arm.setAttribute("d", limbD(sx, 146, 456, 150, 9, 8) + limbD(456, 150, 456, 98, 8, 7));
+          hot.setAttribute("cx", (sx + 10).toFixed(1)); hot.setAttribute("cy", "152");
+          jDot.setAttribute("cx", sx.toFixed(1)); jDot.setAttribute("cy", "146");
+          readoutEl.textContent = `${Math.round(t * 36)}°`;
+        } else if (variant === "figure_four") {
+          torso.setAttribute("d", limbD(280, 344, 456, 340, 21, 22));
+          head.setAttribute("cx", "496"); head.setAttribute("cy", "336");
+          const ang = lerp(0, 24, t);
+          const kx = 280 - ang, ky = 258 + ang * 0.4;
+          thigh.setAttribute("d", limbD(280, 344, kx, ky, 19, 14));
+          shin.setAttribute("d", limbD(kx, ky, kx - 58, ky - 24, 14, 9));
+          leg2.setAttribute("d", limbD(280, 344, kx - 30, ky + 34, 16, 12));
+          arm.setAttribute("d", limbD(450, 340, kx + 10, ky + 10, 9, 7));
+          hot.setAttribute("cx", "284"); hot.setAttribute("cy", "336");
+          jDot.setAttribute("cx", kx.toFixed(1)); jDot.setAttribute("cy", ky.toFixed(1));
+          readoutEl.textContent = `${Math.round(t * 95)}°`;
+        } else if (variant === "hip_90_90") {
+          torso.setAttribute("d", limbD(344, 290, 344, 200, 22, 22));
+          head.setAttribute("cx", "344"); head.setAttribute("cy", "166");
+          const rot = (t - 0.5) * 100;
+          thigh.setAttribute("d", limbD(330, 290, 250 + rot * 0.4, 320, 17, 13));
+          shin.setAttribute("d", limbD(250 + rot * 0.4, 320, 220, 358, 13, 9));
+          leg2.setAttribute("d", limbD(358, 290, 438 + rot * 0.4, 320, 17, 13));
+          arm.setAttribute("d", "");
+          hot.setAttribute("cx", "344"); hot.setAttribute("cy", "294");
+          jDot.setAttribute("cx", "344"); jDot.setAttribute("cy", "290");
+          readoutEl.textContent = `${Math.round(45 + t * 45)}°`;
+        } else if (variant === "leg_swings") {
+          torso.setAttribute("d", limbD(320, 204, 320, 118, 22, 22));
+          head.setAttribute("cx", "320"); head.setAttribute("cy", "84");
+          arm.setAttribute("d", limbD(320, 132, 236, 140, 9, 7));
+          leg2.setAttribute("d", limbD(320, 204, 320, 360, 17, 10));
+          const ang = (Math.sin(t * Math.PI * 2) * 58 + 90) * (Math.PI / 180);
+          const fx = 326 + Math.cos(ang) * 144, fy = 204 + Math.sin(ang) * 144;
+          thigh.setAttribute("d", limbD(326, 204, (326 + fx)/2, (204 + fy)/2, 18, 13));
+          shin.setAttribute("d", limbD((326 + fx)/2, (204 + fy)/2, fx, fy, 13, 9));
+          hot.setAttribute("cx", "326"); hot.setAttribute("cy", "208");
+          jDot.setAttribute("cx", fx.toFixed(1)); jDot.setAttribute("cy", fy.toFixed(1));
+          readoutEl.textContent = `${Math.round(Math.abs(Math.sin(t * Math.PI * 2) * 58))}°`;
+        } else if (variant === "short_foot") {
+          torso.setAttribute("d", ""); head.setAttribute("cx", "-100"); arm.setAttribute("d", ""); thigh.setAttribute("d", ""); shin.setAttribute("d", ""); leg2.setAttribute("d", "");
+          const arch = lerp(4, 28, t);
+          footArch.setAttribute("d", `M 210 356 L 260 220 L 320 220 L 340 280 Q 400 ${(276 - arch).toFixed(1)} 478 334 L 478 358 Q 380 ${(358 - arch * 1.1).toFixed(1)} 296 358 Z`);
+          hot.setAttribute("cx", "384"); hot.setAttribute("cy", (330 - arch * 0.5).toFixed(1));
+          jDot.setAttribute("cx", "384"); jDot.setAttribute("cy", (346 - arch * 0.8).toFixed(1));
+          readoutEl.textContent = `${Math.round(t * 100)}%`;
+        } else if (variant === "shuffle") {
+          const sx = lerp(240, 448, t);
+          torso.setAttribute("d", limbD(sx, 240, sx, 160, 22, 22));
+          head.setAttribute("cx", sx.toFixed(1)); head.setAttribute("cy", "128");
+          thigh.setAttribute("d", limbD(sx - 18, 240, sx - 44, 300, 17, 13));
+          shin.setAttribute("d", limbD(sx - 44, 300, sx - 52, 360, 13, 9));
+          leg2.setAttribute("d", limbD(sx + 18, 240, sx + 44, 300, 17, 13) + limbD(sx + 44, 300, sx + 52, 360, 13, 9));
+          arm.setAttribute("d", limbD(sx - 20, 174, sx - 48, 206, 9, 7) + limbD(sx + 20, 174, sx + 48, 206, 9, 7));
+          hot.setAttribute("cx", sx.toFixed(1)); hot.setAttribute("cy", "240");
+          jDot.setAttribute("cx", sx.toFixed(1)); jDot.setAttribute("cy", "360");
+          readoutEl.textContent = `${Math.round(Math.abs(t - 0.5) * 200)}%`;
+        } else if (variant === "rot_throw") {
+          const rot = lerp(-36, 48, t);
+          torso.setAttribute("d", limbD(330, 220, 330 + rot * 0.25, 134, 22, 22));
+          head.setAttribute("cx", (330 + rot * 0.25).toFixed(1)); head.setAttribute("cy", "100");
+          thigh.setAttribute("d", limbD(320, 220, 310, 360, 17, 11));
+          shin.setAttribute("d", limbD(340, 220, 354, 360, 17, 11)); leg2.setAttribute("d", "");
+          const bx = 330 + rot * 2.1, by = 166;
+          arm.setAttribute("d", limbD(330 + rot * 0.25, 148, bx, by, 10, 8));
+          mb.setAttribute("cx", bx.toFixed(1)); mb.setAttribute("cy", by.toFixed(1));
+          hot.setAttribute("cx", "330"); hot.setAttribute("cy", "194");
+          jDot.setAttribute("cx", bx.toFixed(1)); jDot.setAttribute("cy", by.toFixed(1));
+          readoutEl.textContent = `${Math.round(Math.abs(rot))}°`;
+        } else {
+          // wrist 4-way
+          torso.setAttribute("d", limbD(244, 240, 232, 152, 22, 22));
+          head.setAttribute("cx", "232"); head.setAttribute("cy", "120");
+          thigh.setAttribute("d", limbD(244, 240, 352, 244, 20, 15));
+          shin.setAttribute("d", limbD(352, 244, 352, 360, 15, 10)); leg2.setAttribute("d", "");
+          const ang = Math.sin(t * Math.PI * 2) * 44 * (Math.PI / 180);
+          const hx = 368 + Math.cos(ang) * 44, hy = 224 + Math.sin(ang) * 44;
+          arm.setAttribute("d", limbD(244, 170, 290, 224, 10, 8) + limbD(290, 224, 368, 224, 8, 7) + limbD(368, 224, hx, hy, 7, 6));
+          hot.setAttribute("cx", "368"); hot.setAttribute("cy", "224");
+          jDot.setAttribute("cx", hx.toFixed(1)); jDot.setAttribute("cy", hy.toFixed(1));
+          readoutEl.textContent = `${Math.round(Math.abs(Math.sin(t * Math.PI * 2) * 44))}°`;
+        }
+        hot.setAttribute("opacity", (0.24 + Math.sin(t * Math.PI) * 0.6).toFixed(2));
+      }
+
+      const state = { progress: 0 };
+      applyPose(0);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(state, { progress: 0 }, { progress: 1, duration: 1.4, ease: "sine.inOut", onUpdate: () => applyPose(state.progress) }, 0.15)
+        .to(state, { progress: 0, duration: 1.3, ease: "sine.inOut", onUpdate: () => applyPose(state.progress) }, 1.7);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

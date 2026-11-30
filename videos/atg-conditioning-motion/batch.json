@@ -1,0 +1,38 @@
+[
+  {
+    "name": "split-squat-heel-raise",
+    "variant": "split_heel_raise",
+    "title": "Zancada + Elevación Talón",
+    "variantLabel": "NIVEL 4 · SÓLEO ZANCADA",
+    "targetMuscle": "Sóleo · Cuádriceps",
+    "cue": "Sostén zancada abajo y eleva/baja lento talón delantero",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "atg-split-squat",
+    "variant": "atg_split",
+    "title": "Zancada Rodilla Adelante",
+    "variantLabel": "NIVEL 5 · ATG SPLIT",
+    "targetMuscle": "Cuádriceps VMO · Tobillo",
+    "cue": "Lleva rodilla adelante sobre dedos con talón pegado",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "heel-elevated-squat",
+    "variant": "heel_elevated",
+    "title": "Sentadilla Talones Elevados",
+    "variantLabel": "NIVEL 9 · CYCLIST",
+    "targetMuscle": "Cuádriceps VMO · Glúteos",
+    "cue": "Talones en cuña; torso vertical y bajada profunda",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "burpees-controlled",
+    "variant": "burpee",
+    "title": "Burpees Controlados",
+    "variantLabel": "METABÓLICO · FULL BODY",
+    "targetMuscle": "Cuerpo completo · Cardio",
+    "cue": "Plancha sólida atrás, vuelve pies y extiende limpio",
+    "painLimit": "DOLOR = 0/10"
+  }
+]

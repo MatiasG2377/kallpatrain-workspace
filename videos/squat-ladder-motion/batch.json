@@ -1,0 +1,74 @@
+[
+  {
+    "name": "mini-squat",
+    "variant": "mini",
+    "title": "Mini Squat Controlada",
+    "variantLabel": "NIVEL 1 · PARCIAL",
+    "targetMuscle": "Cuádriceps · Glúteos",
+    "cue": "Flexiona 35–45° con rodillas hacia 2° dedo",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "wall-sit",
+    "variant": "wall_sit",
+    "title": "Wall Sit Isométrico",
+    "variantLabel": "NIVEL 2 · PARED",
+    "targetMuscle": "Cuádriceps · Tendón rotuliano",
+    "cue": "Espalda pegada a la pared en ángulo cómodo sin dolor",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "spanish-squat",
+    "variant": "spanish",
+    "title": "Spanish Squat con Banda",
+    "variantLabel": "NIVEL 3 · BANDA",
+    "targetMuscle": "Cuádriceps · Carga controlada",
+    "cue": "Tibia vertical traccionada por banda; torso erguido",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "box-squat",
+    "variant": "box",
+    "title": "Sentadilla a Cajón",
+    "variantLabel": "NIVEL 4 · A CAJÓN",
+    "targetMuscle": "Cuádriceps · Glúteo mayor",
+    "cue": "Baja en 3 s hasta rozar silla sin desplomarte",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "supported-split-squat",
+    "variant": "split",
+    "title": "Split Squat Asistido",
+    "variantLabel": "NIVEL 5 · SPLIT",
+    "targetMuscle": "Cuádriceps · Glúteos",
+    "cue": "Baja recto entre ambos pies controlando valgo",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "single-leg-squat",
+    "variant": "single_leg",
+    "title": "Single Leg Squat a Caja",
+    "variantLabel": "NIVEL 6 · UNILATERAL",
+    "targetMuscle": "Cuádriceps · Glúteo medio",
+    "cue": "Desciende a una pierna manteniendo pelvis nivelada",
+    "painLimit": "DOLOR <= 1/10"
+  },
+  {
+    "name": "sentadilla-libre-caja",
+    "variant": "full",
+    "title": "Sentadilla Libre",
+    "variantLabel": "NIVEL 7 · LIBRE",
+    "targetMuscle": "Cuádriceps · Glúteo mayor",
+    "cue": "Rango profundo cómodo siguiendo la línea de los pies",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "sentadilla-bulgara",
+    "variant": "bulgarian",
+    "title": "Sentadilla Búlgara",
+    "variantLabel": "NIVEL 8 · BÚLGARA",
+    "targetMuscle": "Cuádriceps · Glúteo medio",
+    "cue": "Empeine trasero apoyado; baja controlado 3 segundos",
+    "painLimit": "DOLOR <= 2/10"
+  }
+]

@@ -1,0 +1,233 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"variant","type":"enum","label":"Variante","default":"side_abduction","options":[{"value":"side_abduction","label":"Abducción lateral"},{"value":"side_abduction_band","label":"Abducción lateral banda"},{"value":"standing_abduction_band","label":"Abducción de pie banda"},{"value":"monster_walk","label":"Monster Walk"},{"value":"hip_drop","label":"Pelvic Drop"},{"value":"curtsy","label":"Sentadilla Cruzada"},{"value":"side_adduction","label":"Side Plank Adduction"},{"value":"copenhagen","label":"Copenhagen Plank"}]},
+    {"id":"title","type":"string","label":"Título","default":"Abducción Lateral Acostado"},
+    {"id":"variantLabel","type":"string","label":"Nivel","default":"NIVEL 1 · NORMAL"},
+    {"id":"targetMuscle","type":"string","label":"Músculo","default":"Glúteo medio · TFL"},
+    {"id":"cue","type":"string","label":"Cue técnico","default":"Pierna recta alineada; eleva 30° sin rotar pelvis"},
+    {"id":"painLimit","type":"string","label":"Umbral dolor","default":"DOLOR <= 3/10"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=720" />
+    <title>KallpaTrain — Hip Abduction &amp; Adduction</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --bg-canvas:#0a0a0c; --bg-panel:#121216; --ink:#f8fafc; --ink-muted:#9494a0; --magma:#ff5a1f; --magma-soft:#ff8a60; --amber:#ffb800; --border:rgba(255,255,255,0.09); }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:720px; height:720px; overflow:hidden; background:var(--bg-canvas); color:var(--ink); font-family:"Roboto",sans-serif; }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; background:linear-gradient(to right,rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,0.025) 1px,transparent 1px),var(--bg-canvas); background-size:36px 36px; }
+      .hud-top { position:absolute; top:28px; left:32px; right:32px; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+      .brand-row { display:flex; align-items:center; gap:10px; }
+      .brand-dot { width:11px; height:11px; border-radius:3px; background:var(--magma); }
+      .eyebrow { font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:700; letter-spacing:0.08em; color:var(--magma-soft); text-transform:uppercase; }
+      .exercise-title { margin-top:6px; font-size:30px; font-weight:800; letter-spacing:-0.025em; line-height:1.08; color:var(--ink); max-width:410px; }
+      .pill-stack { display:flex; flex-direction:column; align-items:flex-end; gap:8px; flex-shrink:0; }
+      .badge { border-radius:9999px; border:1px solid rgba(255,90,31,0.45); background:rgba(255,90,31,0.14); padding:6px 14px; font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:700; letter-spacing:0.05em; color:var(--magma-soft); text-transform:uppercase; }
+      .badge-amber { border-color:rgba(255,184,0,0.4); background:rgba(255,184,0,0.12); color:var(--amber); }
+      .stage { position:absolute; top:120px; left:16px; right:16px; bottom:110px; display:flex; align-items:center; justify-content:center; }
+      .stage svg { width:100%; height:100%; }
+      .hud-bottom { position:absolute; left:32px; right:32px; bottom:24px; display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid var(--border); padding-top:14px; }
+      .cue-box { display:flex; flex-direction:column; gap:4px; max-width:470px; }
+      .cue-label { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.1em; color:var(--ink-muted); text-transform:uppercase; }
+      .cue-text { font-size:19px; font-weight:600; color:var(--ink); line-height:1.2; }
+      .telemetry-box { display:flex; align-items:baseline; gap:10px; border-radius:14px; border:1px solid var(--border); background:var(--bg-panel); padding:10px 14px; flex-shrink:0; }
+      .telemetry-label { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; color:var(--ink-muted); text-transform:uppercase; }
+      .telemetry-val { font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; font-size:26px; font-weight:700; color:var(--magma); min-width:54px; text-align:right; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.2" data-width="720" data-height="720">
+      <div id="hud-header" class="clip hud-top" data-start="0" data-duration="3.2" data-track-index="0">
+        <div>
+          <div class="brand-row"><span class="brand-dot"></span><span class="eyebrow" data-var-text="targetMuscle" data-layout-ignore>Glúteo medio · TFL</span></div>
+          <h1 class="exercise-title" data-var-text="title">Abducción Lateral Acostado</h1>
+        </div>
+        <div class="pill-stack">
+          <span class="badge" data-var-text="variantLabel" data-layout-ignore>NIVEL 1 · NORMAL</span>
+          <span class="badge badge-amber" data-var-text="painLimit" data-layout-ignore>DOLOR &lt;= 3/10</span>
+        </div>
+      </div>
+
+      <div id="biomechanical-stage" class="clip stage" data-start="0" data-duration="3.2" data-track-index="1">
+        <svg viewBox="0 0 688 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="366" width="600" height="8" rx="4" fill="#1C1C22" />
+          <line x1="44" y1="366" x2="644" y2="366" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+
+          <!-- Escalón / Banco (hip_drop o copenhagen) -->
+          <rect id="bench-rect" x="150" y="294" width="136" height="72" rx="8" fill="#18181E" stroke="#646472" stroke-width="2" style="display:none" />
+
+          <!-- Pierna secundaria / apoyo -->
+          <path id="leg2-path" d="" fill="#2A2A35" stroke="#9A9AA8" stroke-width="2.2" stroke-linejoin="round" />
+          <ellipse id="foot2" cx="200" cy="360" rx="18" ry="7" fill="#1D1D24" stroke="#9A9AA8" stroke-width="2" />
+
+          <!-- Pelvis y torso -->
+          <path id="torso-path" d="" fill="#1F2430" stroke="#E4E4EA" stroke-width="2.4" stroke-linejoin="round" />
+          <circle id="head-dot" cx="500" cy="316" r="22" fill="#2E2E38" stroke="#E4E4EA" stroke-width="2.2" />
+          <path id="arm-path" d="" fill="#2B2B34" stroke="#D4D4D8" stroke-width="2.1" stroke-linejoin="round" />
+
+          <!-- Pierna activa -->
+          <path id="leg1-path" d="" fill="#3A3A47" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="round" />
+          <ellipse id="foot1" cx="150" cy="336" rx="18" ry="7" fill="#23232C" stroke="#F8FAFC" stroke-width="2" />
+
+          <!-- Banda elástica -->
+          <line id="band-line" x1="200" y1="340" x2="200" y2="300" stroke="#FFB800" stroke-width="10" stroke-linecap="round" style="display:none" />
+
+          <!-- Hotspot cadera / aductores -->
+          <ellipse id="hip-hotspot" cx="356" cy="320" rx="26" ry="16" fill="#FF5A1F" opacity="0.3" />
+          <circle id="hip-dot" cx="356" cy="320" r="5.5" fill="#FF5A1F" />
+        </svg>
+      </div>
+
+      <div id="hud-footer" class="clip hud-bottom" data-start="0" data-duration="3.2" data-track-index="2">
+        <div class="cue-box">
+          <span class="cue-label" data-layout-ignore>Clave de ejecución</span>
+          <span class="cue-text" data-var-text="cue">Pierna recta alineada; eleva 30° sin rotar pelvis</span>
+        </div>
+        <div class="telemetry-box">
+          <span id="telemetry-lbl" class="telemetry-label" data-layout-ignore>Abducción</span>
+          <span id="angle-readout" class="telemetry-val">0°</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const vars = window.__hyperframes.getVariables();
+      const variant = vars.variant || "side_abduction";
+      const hasBand = ["side_abduction_band", "standing_abduction_band", "monster_walk"].includes(variant);
+      const hasBench = ["hip_drop", "copenhagen"].includes(variant);
+      document.getElementById("band-line").style.display = hasBand ? "block" : "none";
+      document.getElementById("bench-rect").style.display = hasBench ? "block" : "none";
+      if (variant === "hip_drop") {
+        const b = document.getElementById("bench-rect");
+        b.setAttribute("x", "270"); b.setAttribute("y", "306"); b.setAttribute("width", "124"); b.setAttribute("height", "60");
+      }
+      document.getElementById("telemetry-lbl").textContent =
+        ["side_adduction", "copenhagen"].includes(variant) ? "Aducción" :
+        variant === "hip_drop" ? "Control pélvico" :
+        variant === "curtsy" ? "Flexión" : "Abducción";
+
+      const leg2 = document.getElementById("leg2-path"), foot2 = document.getElementById("foot2");
+      const leg1 = document.getElementById("leg1-path"), foot1 = document.getElementById("foot1");
+      const torso = document.getElementById("torso-path"), head = document.getElementById("head-dot");
+      const arm = document.getElementById("arm-path"), bandLine = document.getElementById("band-line");
+      const hipHot = document.getElementById("hip-hotspot"), hipDot = document.getElementById("hip-dot");
+      const readoutEl = document.getElementById("angle-readout");
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function limbD(ax, ay, bx, by, wA, wB) {
+        const dx = bx - ax, dy = by - ay;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = dy / len, ny = -dx / len;
+        return `M ${(ax + nx * wA).toFixed(1)} ${(ay + ny * wA).toFixed(1)} ` +
+          `L ${(bx + nx * wB).toFixed(1)} ${(by + ny * wB).toFixed(1)} ` +
+          `L ${(bx - nx * wB).toFixed(1)} ${(by - ny * wB).toFixed(1)} ` +
+          `L ${(ax - nx * wA).toFixed(1)} ${(ay - ny * wA).toFixed(1)} Z`;
+      }
+
+      function applyPose(t) {
+        if (variant === "side_abduction" || variant === "side_abduction_band") {
+          const hx = 340, hy = 330, sx = 496, sy = 324;
+          torso.setAttribute("d", limbD(hx, hy, sx, sy, 22, 22));
+          head.setAttribute("cx", "538"); head.setAttribute("cy", "294");
+          arm.setAttribute("d", limbD(sx, sy, 520, 348, 9, 8));
+          leg2.setAttribute("d", limbD(hx, hy + 8, 174, 354, 17, 10));
+          foot2.setAttribute("cx", "168"); foot2.setAttribute("cy", "354");
+          const ang = lerp(-175, -142, t) * (Math.PI / 180);
+          const fx = hx + Math.cos(ang) * 168, fy = (hy - 6) + Math.sin(ang) * 168;
+          leg1.setAttribute("d", limbD(hx, hy - 6, fx, fy, 18, 10));
+          foot1.setAttribute("cx", fx.toFixed(1)); foot1.setAttribute("cy", fy.toFixed(1));
+          if (hasBand) {
+            bandLine.setAttribute("x1", "192"); bandLine.setAttribute("y1", "352");
+            bandLine.setAttribute("x2", lerp(hx, fx, 0.88).toFixed(1)); bandLine.setAttribute("y2", lerp(hy - 6, fy, 0.88).toFixed(1));
+          }
+          hipHot.setAttribute("cx", hx); hipHot.setAttribute("cy", hy - 10);
+          hipDot.setAttribute("cx", hx); hipDot.setAttribute("cy", hy - 10);
+          readoutEl.textContent = `${Math.round(t * 32)}°`;
+        } else if (variant === "standing_abduction_band" || variant === "monster_walk") {
+          const hx = 344, hy = 200, sx = 344, sy = 114;
+          torso.setAttribute("d", limbD(hx, hy, sx, sy, 22, 22));
+          head.setAttribute("cx", "344"); head.setAttribute("cy", "82");
+          arm.setAttribute("d", limbD(sx, sy + 14, sx + 38, hy + 6, 9, 7));
+          const spread = variant === "monster_walk" ? lerp(18, 44, t) : lerp(18, 66, t);
+          leg2.setAttribute("d", limbD(hx - 12, hy, 326, 360, 17, 10));
+          foot2.setAttribute("cx", "324"); foot2.setAttribute("cy", "362");
+          const fx = 344 + spread, fy = variant === "monster_walk" ? 360 : lerp(360, 336, t);
+          leg1.setAttribute("d", limbD(hx + 12, hy, fx, fy, 17, 10));
+          foot1.setAttribute("cx", fx.toFixed(1)); foot1.setAttribute("cy", fy.toFixed(1));
+          bandLine.setAttribute("x1", "326"); bandLine.setAttribute("y1", "336");
+          bandLine.setAttribute("x2", fx.toFixed(1)); bandLine.setAttribute("y2", (fy - 22).toFixed(1));
+          hipHot.setAttribute("cx", "356"); hipHot.setAttribute("cy", "196");
+          hipDot.setAttribute("cx", "356"); hipDot.setAttribute("cy", "196");
+          readoutEl.textContent = `${Math.round(t * (variant === "monster_walk" ? 28 : 35))}°`;
+        } else if (variant === "hip_drop") {
+          const drop = lerp(0, 20, t);
+          const hx = 336, hy = 152;
+          torso.setAttribute("d", limbD(hx, hy, hx + drop * 0.4, 72, 22, 22));
+          head.setAttribute("cx", (hx + drop * 0.4).toFixed(1)); head.setAttribute("cy", "42");
+          arm.setAttribute("d", limbD(hx + 18, 86, hx + 46, 146, 9, 7));
+          leg2.setAttribute("d", limbD(hx - 14, hy, 320, 302, 17, 10));
+          foot2.setAttribute("cx", "318"); foot2.setAttribute("cy", "302");
+          const fy = 310 + drop;
+          leg1.setAttribute("d", limbD(hx + 16, hy + drop, 376, fy, 17, 10));
+          foot1.setAttribute("cx", "378"); foot1.setAttribute("cy", fy.toFixed(1));
+          hipHot.setAttribute("cx", "322"); hipHot.setAttribute("cy", "152");
+          hipDot.setAttribute("cx", "322"); hipDot.setAttribute("cy", "152");
+          readoutEl.textContent = `${Math.round(t * 14)}°`;
+        } else if (variant === "curtsy") {
+          const hx = 344, hy = lerp(194, 248, t), sx = 344, sy = hy - 84;
+          torso.setAttribute("d", limbD(hx, hy, sx, sy, 22, 22));
+          head.setAttribute("cx", "344"); head.setAttribute("cy", (sy - 30).toFixed(1));
+          arm.setAttribute("d", limbD(sx + 16, sy + 16, sx + 48, sy + 44, 9, 7));
+          leg1.setAttribute("d", limbD(hx + 10, hy, 360, 360, 18, 11));
+          foot1.setAttribute("cx", "362"); foot1.setAttribute("cy", "362");
+          const fx = lerp(322, 266, t);
+          leg2.setAttribute("d", limbD(hx - 10, hy, fx, 360, 16, 10));
+          foot2.setAttribute("cx", fx.toFixed(1)); foot2.setAttribute("cy", "362");
+          hipHot.setAttribute("cx", "356"); hipHot.setAttribute("cy", hy.toFixed(1));
+          hipDot.setAttribute("cx", "356"); hipDot.setAttribute("cy", hy.toFixed(1));
+          readoutEl.textContent = `${Math.round(t * 72)}°`;
+        } else if (variant === "side_adduction") {
+          const hx = 344, hy = 304, sx = 490, sy = 258;
+          torso.setAttribute("d", limbD(hx, hy, sx, sy, 21, 22));
+          head.setAttribute("cx", "530"); head.setAttribute("cy", "238");
+          arm.setAttribute("d", limbD(sx, sy, 488, 356, 10, 8));
+          leg2.setAttribute("d", limbD(hx, hy - 8, 224, 356, 17, 10));
+          foot2.setAttribute("cx", "220"); foot2.setAttribute("cy", "358");
+          const ly = lerp(356, 294, t);
+          leg1.setAttribute("d", limbD(hx, hy + 8, 170, ly, 18, 10));
+          foot1.setAttribute("cx", "166"); foot1.setAttribute("cy", ly.toFixed(1));
+          hipHot.setAttribute("cx", "290"); hipHot.setAttribute("cy", "314");
+          hipDot.setAttribute("cx", hx); hipDot.setAttribute("cy", hy);
+          readoutEl.textContent = `${Math.round(t * 28)}°`;
+        } else {
+          // copenhagen_plank
+          const hx = 368, hy = lerp(296, 282, t), sx = 504, sy = lerp(266, 258, t);
+          torso.setAttribute("d", limbD(hx, hy, sx, sy, 21, 22));
+          head.setAttribute("cx", "544"); head.setAttribute("cy", (sy - 18).toFixed(1));
+          arm.setAttribute("d", limbD(sx, sy, 494, 356, 10, 8));
+          leg1.setAttribute("d", limbD(hx, hy - 6, 226, 294, 18, 10));
+          foot1.setAttribute("cx", "222"); foot1.setAttribute("cy", "294");
+          const ly = lerp(356, 314, t);
+          leg2.setAttribute("d", limbD(hx, hy + 8, 232, ly, 16, 10));
+          foot2.setAttribute("cx", "228"); foot2.setAttribute("cy", ly.toFixed(1));
+          hipHot.setAttribute("cx", "306"); hipHot.setAttribute("cy", "296");
+          hipDot.setAttribute("cx", hx); hipDot.setAttribute("cy", hy.toFixed(1));
+          readoutEl.textContent = `${Math.round(90 + t * 10)}%`;
+        }
+        hipHot.setAttribute("opacity", (0.24 + Math.sin(t * Math.PI) * 0.6).toFixed(2));
+      }
+
+      const state = { progress: 0 };
+      applyPose(0);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(state, { progress: 0 }, { progress: 1, duration: 1.25, ease: "power2.out", onUpdate: () => applyPose(state.progress) }, 0.15)
+        .to(state, { progress: 0, duration: 1.25, ease: "power2.inOut", onUpdate: () => applyPose(state.progress) }, 1.8);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

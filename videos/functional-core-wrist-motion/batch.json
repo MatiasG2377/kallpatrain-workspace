@@ -1,0 +1,7 @@
+[
+  {"name":"bear-crawl","variant":"bear_crawl","title":"Bear Crawl Controlado","variantLabel":"CORE · LOCOMOCIÓN","targetMuscle":"Core · Serrato · Cuádriceps","cue":"Rodillas a 2 cm del suelo; avanza cruzado sin rotar","painLimit":"DOLOR <= 2/10"},
+  {"name":"inchworm-pushup","variant":"inchworm","title":"Inchworm + Flexión","variantLabel":"FULL BODY · RAMP","targetMuscle":"Isquios · Core · Pectoral","cue":"Camina manos a plancha, flexiona limpio y vuelve","painLimit":"DOLOR <= 2/10"},
+  {"name":"flexiones-tyson","variant":"tyson","title":"Flexiones Tyson","variantLabel":"NIVEL 3 · FLUJO PECHO","targetMuscle":"Pectoral · Hombros · Piernas","cue":"Lleva glúteos atrás a talones y desliza pecho adelante","painLimit":"DOLOR <= 2/10"},
+  {"name":"press-mancuernas-pecho","variant":"db_press","title":"Press Mancuernas Pecho","variantLabel":"FUERZA · PECHO","targetMuscle":"Pectoral mayor · Tríceps","cue":"Escápulas fijas, codos a ~45° y bajada en 2 s","painLimit":"DOLOR <= 2/10"},
+  {"name":"suitcase-carry","variant":"suitcase","title":"Suitcase Carry Unilateral","variantLabel":"CORE ANTI-INCLINACIÓN","targetMuscle":"Oblicuos · Cuadrado lumbar","cue":"Camina erguido con peso lateral sin inclinarte","painLimit":"DOLOR <= 2/10"}
+]

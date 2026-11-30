@@ -1,0 +1,65 @@
+[
+  {
+    "name": "tibialis-raises-wall",
+    "variant": "tibialis_wall",
+    "title": "Tibialis Raises en Pared",
+    "variantLabel": "NIVEL 1 · PARED",
+    "targetMuscle": "Tibial anterior",
+    "cue": "Espalda en pared; eleva puntas al máximo y baja lento",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "tibialis-dorsiflexion-band",
+    "variant": "tibialis_band",
+    "title": "Tibial Anterior con Banda",
+    "variantLabel": "NIVEL 2 · CON BANDA",
+    "targetMuscle": "Tibial anterior",
+    "cue": "Pierna estirada; trae empeine hacia ti controlando 3 s",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "tibialis-kettlebell-raise",
+    "variant": "tibialis_kb",
+    "title": "Tibial con Kettlebell",
+    "variantLabel": "NIVEL 3 · KETTLEBELL",
+    "targetMuscle": "Tibial anterior · Fuerza",
+    "cue": "Talón fuera del banco y kettlebell en punta del pie",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "deficit-calf-raise-kb",
+    "variant": "deficit_calf_kb",
+    "title": "Elevación Talones Déficit KB",
+    "variantLabel": "NIVEL 5 · DÉFICIT + KB",
+    "targetMuscle": "Gastrocnemio + Sóleo",
+    "cue": "Sobre escalón con kettlebell; baja profundo y sube firme",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "straight-leg-raises",
+    "variant": "slr_normal",
+    "title": "Elevación Pierna Recta (SLR)",
+    "variantLabel": "NIVEL 2 · NORMAL",
+    "targetMuscle": "Cuádriceps · Iliopsoas",
+    "cue": "Bloquea rodilla recta y eleva 35° con descenso lento",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "straight-leg-raise-band",
+    "variant": "slr_band",
+    "title": "SLR Acostado con Banda",
+    "variantLabel": "NIVEL 5 · CON BANDA",
+    "targetMuscle": "Recto femoral · Cadera",
+    "cue": "Banda en tobillo; sube recto sin despegar lumbar",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "wall-isometric-push",
+    "variant": "wall_iso",
+    "title": "Wall Isometric Push",
+    "variantLabel": "ISOMÉTRICO PARED",
+    "targetMuscle": "Serrato · Hombro · Cuádriceps",
+    "cue": "Presiona fuerte contra pared 20–30 s sin mover tronco",
+    "painLimit": "DOLOR <= 3/10"
+  }
+]

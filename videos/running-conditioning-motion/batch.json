@@ -1,0 +1,11 @@
+[
+  {"name":"a-skips-b-skips","variant":"skips","title":"A-Skips & B-Skips","variantLabel":"TÉCNICA CARRERA","targetMuscle":"Flexores cadera · Reactividad","cue":"Rodilla arriba activa y contacto elástico bajo cadera","painLimit":"DOLOR <= 1/10"},
+  {"name":"light-jog-marching-raise","variant":"march","title":"Trote / Marcha RAMP","variantLabel":"RAMP · RAISE","targetMuscle":"Cardio · Calentamiento","cue":"Eleva pulso progresivamente en postura relajada","painLimit":"DOLOR <= 3/10"},
+  {"name":"progresion-correr-caminar","variant":"caco","title":"Progresión CACO","variantLabel":"RETORNO GRADUAL","targetMuscle":"Cardio · Adaptación","cue":"Alterna bloques suaves de trote y caminata controlada","painLimit":"DOLOR <= 2/10"},
+  {"name":"rodaje-facil-z2","variant":"z2","title":"Rodaje Aeróbico Z2","variantLabel":"BASE AERÓBICA","targetMuscle":"Cardio · Resistencia","cue":"Ritmo conversacional cómodo sin forzar zancada","painLimit":"DOLOR <= 2/10"},
+  {"name":"intervalos-ritmo-run","variant":"intervals","title":"Intervalos Controlados","variantLabel":"VELOCIDAD · Z4","targetMuscle":"Cardio · Potencia","cue":"Bloques vivos cortos con recuperación suave completa","painLimit":"DOLOR <= 1/10"},
+  {"name":"progressive-strides","variant":"strides","title":"Progressive Strides","variantLabel":"RECTAS · 60-80 M","targetMuscle":"Mecánica · Cadencia","cue":"Acelera suave hasta ~80% y frena caminando","painLimit":"DOLOR <= 1/10"},
+  {"name":"pogo-jumps-jump-rope","variant":"pogo","title":"Pogo Jumps / Cuerda","variantLabel":"REACTIVIDAD TOBILLO","targetMuscle":"Sóleo · Tendón Aquiles","cue":"Rebotes cortos sobre antepiés con mínimo tiempo suelo","painLimit":"DOLOR = 0/10"},
+  {"name":"squat-broad-jumps","variant":"broad_jump","title":"Squat & Broad Jumps","variantLabel":"POTENCIA EXPLOSIVA","targetMuscle":"Cuádriceps · Glúteos","cue":"Extiende cadera explosivo y amortigua rodillas alineadas","painLimit":"DOLOR = 0/10"},
+  {"name":"single-leg-landing-hops","variant":"hops","title":"Single Leg Hops Control","variantLabel":"RETORNO IMPACTO F5","targetMuscle":"Cuádriceps · Glúteo medio","cue":"Salta corto y congela aterrizaje 2 s rodilla firme","painLimit":"DOLOR = 0/10"}
+]

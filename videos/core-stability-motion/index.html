@@ -1,0 +1,246 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"variant","type":"enum","label":"Variante","default":"dead_bug","options":[{"value":"dead_bug","label":"Dead Bug"},{"value":"bird_dog","label":"Bird Dog"},{"value":"mcgill","label":"McGill Curl-Up"},{"value":"plank","label":"Plancha Frontal"},{"value":"side_plank","label":"Plancha Lateral"},{"value":"pallof","label":"Pallof Press"}]},
+    {"id":"title","type":"string","label":"Título","default":"Dead Bug"},
+    {"id":"variantLabel","type":"string","label":"Nivel","default":"NIVEL 1 · ANTI-EXTENSIÓN"},
+    {"id":"targetMuscle","type":"string","label":"Músculo","default":"Transverso abdominal · Core"},
+    {"id":"cue","type":"string","label":"Cue técnico","default":"Lumbar pegada al suelo al extender pierna y brazo"},
+    {"id":"painLimit","type":"string","label":"Umbral dolor","default":"DOLOR <= 3/10"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=720" />
+    <title>KallpaTrain — Core Stability</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg-canvas: #0a0a0c; --bg-panel: #121216; --ink: #f8fafc; --ink-muted: #9494a0;
+        --magma: #ff5a1f; --magma-soft: #ff8a60; --amber: #ffb800; --border: rgba(255, 255, 255, 0.09);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 720px; height: 720px; overflow: hidden; background: var(--bg-canvas); color: var(--ink); font-family: "Roboto", sans-serif; }
+      #root {
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        background:
+          linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          var(--bg-canvas);
+        background-size: 36px 36px;
+      }
+      .hud-top { position: absolute; top: 28px; left: 32px; right: 32px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+      .brand-row { display: flex; align-items: center; gap: 10px; }
+      .brand-dot { width: 11px; height: 11px; border-radius: 3px; background: var(--magma); }
+      .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--magma-soft); text-transform: uppercase; }
+      .exercise-title { margin-top: 6px; font-size: 30px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; color: var(--ink); max-width: 410px; }
+      .pill-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+      .badge { border-radius: 9999px; border: 1px solid rgba(255, 90, 31, 0.45); background: rgba(255, 90, 31, 0.14); padding: 6px 14px; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; color: var(--magma-soft); text-transform: uppercase; }
+      .badge-amber { border-color: rgba(255, 184, 0, 0.4); background: rgba(255, 184, 0, 0.12); color: var(--amber); }
+      .stage { position: absolute; top: 120px; left: 16px; right: 16px; bottom: 110px; display: flex; align-items: center; justify-content: center; }
+      .stage svg { width: 100%; height: 100%; }
+      .hud-bottom { position: absolute; left: 32px; right: 32px; bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+      .cue-box { display: flex; flex-direction: column; gap: 4px; max-width: 470px; }
+      .cue-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--ink-muted); text-transform: uppercase; }
+      .cue-text { font-size: 19px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+      .telemetry-box { display: flex; align-items: baseline; gap: 10px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-panel); padding: 10px 14px; flex-shrink: 0; }
+      .telemetry-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--ink-muted); text-transform: uppercase; }
+      .telemetry-val { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 700; color: var(--magma); min-width: 58px; text-align: right; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.2" data-width="720" data-height="720">
+      <div id="hud-header" class="clip hud-top" data-start="0" data-duration="3.2" data-track-index="0">
+        <div>
+          <div class="brand-row"><span class="brand-dot"></span><span class="eyebrow" data-var-text="targetMuscle" data-layout-ignore>Transverso abdominal · Core</span></div>
+          <h1 class="exercise-title" data-var-text="title">Dead Bug</h1>
+        </div>
+        <div class="pill-stack">
+          <span class="badge" data-var-text="variantLabel" data-layout-ignore>NIVEL 1 · ANTI-EXTENSIÓN</span>
+          <span class="badge badge-amber" data-var-text="painLimit" data-layout-ignore>DOLOR &lt;= 3/10</span>
+        </div>
+      </div>
+
+      <div id="biomechanical-stage" class="clip stage" data-start="0" data-duration="3.2" data-track-index="1">
+        <svg viewBox="0 0 688 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="366" width="600" height="8" rx="4" fill="#1C1C22" />
+          <line x1="44" y1="366" x2="644" y2="366" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+
+          <!-- Anclaje y banda (solo pallof) -->
+          <g id="pallof-anchor" style="display:none">
+            <rect x="128" y="130" width="12" height="236" rx="4" fill="#1D1D24" stroke="#686875" stroke-width="2" />
+            <line id="pallof-band" x1="140" y1="216" x2="360" y2="216" stroke="#FFB800" stroke-width="8" stroke-linecap="round" />
+          </g>
+
+          <!-- Línea neutra lumbar/espinal -->
+          <line id="spine-guide" x1="200" y1="260" x2="480" y2="260" stroke="rgba(255,90,31,0.3)" stroke-width="2" stroke-dasharray="6 5" />
+
+          <!-- Extremidades secundarias -->
+          <path id="leg2-thigh" d="" fill="#2A2A35" stroke="#9A9AA8" stroke-width="2" stroke-linejoin="round" />
+          <path id="leg2-shin" d="" fill="#24242E" stroke="#9A9AA8" stroke-width="2" stroke-linejoin="round" />
+          <path id="arm2-path" d="" fill="#252530" stroke="#9A9AA8" stroke-width="2" stroke-linejoin="round" />
+
+          <!-- Torso, cabeza -->
+          <path id="torso-path" d="" fill="#1F2430" stroke="#E4E4EA" stroke-width="2.4" stroke-linejoin="round" />
+          <circle id="head-dot" cx="460" cy="322" r="22" fill="#2E2E38" stroke="#E4E4EA" stroke-width="2.2" />
+
+          <!-- Extremidades principales -->
+          <path id="leg1-thigh" d="" fill="#3A3A47" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="round" />
+          <path id="leg1-shin" d="" fill="#353541" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="round" />
+          <path id="arm1-path" d="" fill="#33333E" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+
+          <!-- Hotspot core -->
+          <ellipse id="core-hotspot" cx="350" cy="316" rx="36" ry="14" fill="#FF5A1F" opacity="0.35" />
+          <circle id="core-dot" cx="350" cy="316" r="5" fill="#FFB800" />
+        </svg>
+      </div>
+
+      <div id="hud-footer" class="clip hud-bottom" data-start="0" data-duration="3.2" data-track-index="2">
+        <div class="cue-box">
+          <span class="cue-label" data-layout-ignore>Clave de ejecución</span>
+          <span class="cue-text" data-var-text="cue">Lumbar pegada al suelo al extender pierna y brazo</span>
+        </div>
+        <div class="telemetry-box">
+          <span id="telemetry-lbl" class="telemetry-label" data-layout-ignore>Control core</span>
+          <span id="angle-readout" class="telemetry-val">100%</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const vars = window.__hyperframes.getVariables();
+      const variant = vars.variant || "dead_bug";
+      document.getElementById("pallof-anchor").style.display = variant === "pallof" ? "block" : "none";
+      document.getElementById("telemetry-lbl").textContent = variant === "dead_bug" || variant === "bird_dog" || variant === "pallof" ? "Extensión" : "Estabilidad";
+
+      const leg1T = document.getElementById("leg1-thigh"), leg1S = document.getElementById("leg1-shin");
+      const leg2T = document.getElementById("leg2-thigh"), leg2S = document.getElementById("leg2-shin");
+      const arm1 = document.getElementById("arm1-path"), arm2 = document.getElementById("arm2-path");
+      const torso = document.getElementById("torso-path"), head = document.getElementById("head-dot");
+      const coreHot = document.getElementById("core-hotspot"), coreDot = document.getElementById("core-dot");
+      const spineGuide = document.getElementById("spine-guide"), pallofBand = document.getElementById("pallof-band");
+      const readoutEl = document.getElementById("angle-readout");
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function limbD(ax, ay, bx, by, wA, wB) {
+        const dx = bx - ax, dy = by - ay;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = dy / len, ny = -dx / len;
+        return `M ${(ax + nx * wA).toFixed(1)} ${(ay + ny * wA).toFixed(1)} ` +
+          `L ${(bx + nx * wB).toFixed(1)} ${(by + ny * wB).toFixed(1)} ` +
+          `L ${(bx - nx * wB).toFixed(1)} ${(by - ny * wB).toFixed(1)} ` +
+          `L ${(ax - nx * wA).toFixed(1)} ${(ay - ny * wA).toFixed(1)} Z`;
+      }
+
+      function applyPose(t) {
+        if (variant === "dead_bug") {
+          const hx = 286, hy = 342, sx = 456, sy = 338;
+          torso.setAttribute("d", limbD(hx, hy, sx, sy, 21, 22));
+          head.setAttribute("cx", "502"); head.setAttribute("cy", "336");
+          spineGuide.setAttribute("x1", "260"); spineGuide.setAttribute("y1", "362"); spineGuide.setAttribute("x2", "490"); spineGuide.setAttribute("y2", "362");
+
+          // Pierna fija a 90° + pierna extendiéndose por arco angular (longitud rígida)
+          leg2T.setAttribute("d", limbD(hx, hy, hx - 8, 258, 17, 13));
+          leg2S.setAttribute("d", limbD(hx - 8, 258, hx - 88, 258, 13, 9));
+          const legAng = lerp(-94, -172, t) * (Math.PI / 180);
+          const kx = hx + Math.cos(legAng) * 84;
+          const ky = hy + Math.sin(legAng) * 84;
+          const shinAng = lerp(-180, -176, t) * (Math.PI / 180);
+          const fx = kx + Math.cos(shinAng) * 80;
+          const fy = ky + Math.sin(shinAng) * 80;
+          leg1T.setAttribute("d", limbD(hx, hy, kx, ky, 18, 13));
+          leg1S.setAttribute("d", limbD(kx, ky, fx, fy, 13, 9));
+
+          // Brazo contrario rotando por arriba de la cabeza sin tocarla
+          arm2.setAttribute("d", limbD(sx, sy, sx - 6, 236, 9, 7));
+          const armAng = lerp(-92, -16, t) * (Math.PI / 180);
+          const ax = sx + Math.cos(armAng) * 98;
+          const ay = sy + Math.sin(armAng) * 98;
+          arm1.setAttribute("d", limbD(sx, sy, ax, ay, 9, 7));
+          coreHot.setAttribute("cx", "370"); coreHot.setAttribute("cy", "336");
+          coreDot.setAttribute("cx", "370"); coreDot.setAttribute("cy", "336");
+          readoutEl.textContent = `${Math.round(t * 100)}%`;
+        } else if (variant === "bird_dog") {
+          const hx = 276, hy = 236, sx = 426, sy = 232;
+          torso.setAttribute("d", limbD(hx, hy, sx, sy, 20, 22));
+          head.setAttribute("cx", "466"); head.setAttribute("cy", "222");
+          spineGuide.setAttribute("x1", "250"); spineGuide.setAttribute("y1", "206"); spineGuide.setAttribute("x2", "450"); spineGuide.setAttribute("y2", "206");
+
+          leg2T.setAttribute("d", limbD(hx, hy, 276, 316, 17, 13));
+          leg2S.setAttribute("d", limbD(276, 316, 208, 360, 12, 8));
+          arm2.setAttribute("d", limbD(sx, sy, 426, 360, 9, 7));
+
+          const fx = lerp(276, 132, t), fy = lerp(356, 232, t);
+          leg1T.setAttribute("d", limbD(hx, hy, lerp(hx, fx, 0.5), lerp(hy, fy, 0.5), 18, 13));
+          leg1S.setAttribute("d", limbD(lerp(hx, fx, 0.5), lerp(hy, fy, 0.5), fx, fy, 13, 9));
+          arm1.setAttribute("d", limbD(sx, sy, lerp(426, 558, t), lerp(356, 224, t), 9, 7));
+          coreHot.setAttribute("cx", "350"); coreHot.setAttribute("cy", "236");
+          coreDot.setAttribute("cx", "350"); coreDot.setAttribute("cy", "236");
+          readoutEl.textContent = `${Math.round(t * 100)}%`;
+        } else if (variant === "mcgill") {
+          const hx = 284, hy = 342, sx = lerp(452, 444, t), sy = lerp(342, 314, t);
+          torso.setAttribute("d", limbD(hx, hy, sx, sy, 21, 22));
+          head.setAttribute("cx", (sx + 40).toFixed(1)); head.setAttribute("cy", (sy - 4).toFixed(1));
+          spineGuide.setAttribute("x1", "270"); spineGuide.setAttribute("y1", "362"); spineGuide.setAttribute("x2", "490"); spineGuide.setAttribute("y2", "362");
+
+          leg2T.setAttribute("d", limbD(hx, hy, 198, 348, 17, 13));
+          leg2S.setAttribute("d", limbD(198, 348, 114, 356, 13, 9));
+          leg1T.setAttribute("d", limbD(hx, hy, 206, 260, 18, 13));
+          leg1S.setAttribute("d", limbD(206, 260, 160, 356, 13, 9));
+          arm2.setAttribute("d", limbD(sx - 18, sy + 12, 358, 358, 8, 7));
+          arm1.setAttribute("d", limbD(sx - 12, sy + 14, 352, 360, 9, 7));
+          coreHot.setAttribute("cx", "366"); coreHot.setAttribute("cy", "330");
+          coreDot.setAttribute("cx", "366"); coreDot.setAttribute("cy", "330");
+          readoutEl.textContent = `${Math.round(92 + t * 8)}%`;
+        } else if (variant === "plank" || variant === "side_plank") {
+          const breathe = Math.sin(t * Math.PI * 2) * 3;
+          const hx = 304, hy = 278 + breathe, sx = 468, sy = 256 + breathe;
+          torso.setAttribute("d", limbD(hx, hy, sx, sy, 20, 22));
+          head.setAttribute("cx", "508"); head.setAttribute("cy", (sy - 6).toFixed(1));
+          spineGuide.setAttribute("x1", "140"); spineGuide.setAttribute("y1", "312"); spineGuide.setAttribute("x2", "510"); spineGuide.setAttribute("y2", "252");
+
+          leg1T.setAttribute("d", limbD(hx, hy, 220, 314, 18, 13));
+          leg1S.setAttribute("d", limbD(220, 314, 140, 356, 13, 9));
+          leg2T.setAttribute("d", limbD(hx, hy + 6, 224, 320, 16, 12));
+          leg2S.setAttribute("d", limbD(224, 320, 146, 358, 12, 8));
+          arm1.setAttribute("d", limbD(sx, sy, 464, 344, 10, 8));
+          arm2.setAttribute("d", limbD(464, 344, 526, 356, 8, 7));
+          coreHot.setAttribute("cx", "384"); coreHot.setAttribute("cy", (276 + breathe).toFixed(1));
+          coreDot.setAttribute("cx", "384"); coreDot.setAttribute("cy", (276 + breathe).toFixed(1));
+          readoutEl.textContent = `${Math.round(96 + Math.sin(t * Math.PI) * 4)}%`;
+        } else {
+          // pallof_press
+          const hx = 356, hy = 224, sx = 356, sy = 136;
+          torso.setAttribute("d", limbD(hx, hy, sx, sy, 23, 22));
+          head.setAttribute("cx", "356"); head.setAttribute("cy", "104");
+          spineGuide.setAttribute("x1", "356"); spineGuide.setAttribute("y1", "80"); spineGuide.setAttribute("x2", "356"); spineGuide.setAttribute("y2", "360");
+
+          leg2T.setAttribute("d", limbD(hx - 14, hy, 336, 294, 17, 13));
+          leg2S.setAttribute("d", limbD(336, 294, 332, 360, 13, 9));
+          leg1T.setAttribute("d", limbD(hx + 14, hy, 378, 294, 17, 13));
+          leg1S.setAttribute("d", limbD(378, 294, 382, 360, 13, 9));
+          const handX = lerp(374, 466, t);
+          arm1.setAttribute("d", limbD(sx + 10, sy + 20, handX, 186, 10, 8));
+          arm2.setAttribute("d", limbD(sx - 10, sy + 20, handX, 186, 9, 7));
+          pallofBand.setAttribute("y1", "186"); pallofBand.setAttribute("x2", handX.toFixed(1)); pallofBand.setAttribute("y2", "186");
+          coreHot.setAttribute("cx", "356"); coreHot.setAttribute("cy", "196");
+          coreDot.setAttribute("cx", "356"); coreDot.setAttribute("cy", "196");
+          readoutEl.textContent = `${Math.round(t * 100)}%`;
+        }
+
+        coreHot.setAttribute("opacity", (0.25 + Math.abs(Math.sin(t * Math.PI)) * 0.6).toFixed(2));
+      }
+
+      const state = { progress: 0 };
+      applyPose(0);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(state, { progress: 0 }, { progress: 1, duration: 1.35, ease: "power2.out", onUpdate: () => applyPose(state.progress) }, 0.15)
+        .to(state, { progress: 0, duration: 1.25, ease: "power2.inOut", onUpdate: () => applyPose(state.progress) }, 1.8);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

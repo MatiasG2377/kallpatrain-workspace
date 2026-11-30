@@ -1,0 +1,197 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"variant","type":"enum","label":"Variante","default":"atg_split","options":[{"value":"split_heel_raise","label":"Zancada talón"},{"value":"atg_split","label":"ATG Split Squat"},{"value":"heel_elevated","label":"Sentadilla talones elevados"},{"value":"burpee","label":"Burpee"}]},
+    {"id":"title","type":"string","label":"Título","default":"Zancada Rodilla Adelante"},
+    {"id":"variantLabel","type":"string","label":"Nivel","default":"NIVEL 5 · ATG SPLIT"},
+    {"id":"targetMuscle","type":"string","label":"Músculo","default":"Cuádriceps VMO · Tobillo"},
+    {"id":"cue","type":"string","label":"Cue técnico","default":"Lleva rodilla adelante sobre dedos con talón pegado"},
+    {"id":"painLimit","type":"string","label":"Umbral dolor","default":"DOLOR <= 2/10"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=720" />
+    <title>KallpaTrain — ATG &amp; Conditioning</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --bg-canvas:#0a0a0c; --bg-panel:#121216; --ink:#f8fafc; --ink-muted:#9494a0; --magma:#ff5a1f; --magma-soft:#ff8a60; --amber:#ffb800; --border:rgba(255,255,255,0.09); }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:720px; height:720px; overflow:hidden; background:var(--bg-canvas); color:var(--ink); font-family:"Roboto",sans-serif; }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; background:linear-gradient(to right,rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,0.025) 1px,transparent 1px),var(--bg-canvas); background-size:36px 36px; }
+      .hud-top { position:absolute; top:28px; left:32px; right:32px; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+      .brand-row { display:flex; align-items:center; gap:10px; }
+      .brand-dot { width:11px; height:11px; border-radius:3px; background:var(--magma); }
+      .eyebrow { font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:700; letter-spacing:0.08em; color:var(--magma-soft); text-transform:uppercase; }
+      .exercise-title { margin-top:6px; font-size:30px; font-weight:800; letter-spacing:-0.025em; line-height:1.08; color:var(--ink); max-width:410px; }
+      .pill-stack { display:flex; flex-direction:column; align-items:flex-end; gap:8px; flex-shrink:0; }
+      .badge { border-radius:9999px; border:1px solid rgba(255,90,31,0.45); background:rgba(255,90,31,0.14); padding:6px 14px; font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:700; letter-spacing:0.05em; color:var(--magma-soft); text-transform:uppercase; }
+      .badge-amber { border-color:rgba(255,184,0,0.4); background:rgba(255,184,0,0.12); color:var(--amber); }
+      .stage { position:absolute; top:120px; left:16px; right:16px; bottom:110px; display:flex; align-items:center; justify-content:center; }
+      .stage svg { width:100%; height:100%; }
+      .hud-bottom { position:absolute; left:32px; right:32px; bottom:24px; display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid var(--border); padding-top:14px; }
+      .cue-box { display:flex; flex-direction:column; gap:4px; max-width:470px; }
+      .cue-label { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.1em; color:var(--ink-muted); text-transform:uppercase; }
+      .cue-text { font-size:19px; font-weight:600; color:var(--ink); line-height:1.2; }
+      .telemetry-box { display:flex; align-items:baseline; gap:10px; border-radius:14px; border:1px solid var(--border); background:var(--bg-panel); padding:10px 14px; flex-shrink:0; }
+      .telemetry-label { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; color:var(--ink-muted); text-transform:uppercase; }
+      .telemetry-val { font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; font-size:26px; font-weight:700; color:var(--magma); min-width:54px; text-align:right; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.2" data-width="720" data-height="720">
+      <div id="hud-header" class="clip hud-top" data-start="0" data-duration="3.2" data-track-index="0">
+        <div>
+          <div class="brand-row"><span class="brand-dot"></span><span class="eyebrow" data-var-text="targetMuscle" data-layout-ignore>Cuádriceps VMO · Tobillo</span></div>
+          <h1 class="exercise-title" data-var-text="title">Zancada Rodilla Adelante</h1>
+        </div>
+        <div class="pill-stack">
+          <span class="badge" data-var-text="variantLabel" data-layout-ignore>NIVEL 5 · ATG SPLIT</span>
+          <span class="badge badge-amber" data-var-text="painLimit" data-layout-ignore>DOLOR &lt;= 2/10</span>
+        </div>
+      </div>
+
+      <div id="biomechanical-stage" class="clip stage" data-start="0" data-duration="3.2" data-track-index="1">
+        <svg viewBox="0 0 688 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="366" width="600" height="8" rx="4" fill="#1C1C22" />
+          <line x1="44" y1="366" x2="644" y2="366" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+
+          <!-- Cuña / disco elevador de talones (heel_elevated) -->
+          <polygon id="heel-wedge" points="318,366 362,366 362,350 318,362" fill="#1D1D24" stroke="#FFB800" stroke-width="2" style="display:none" />
+
+          <path id="back-thigh" d="" fill="#2A2A35" stroke="#9A9AA8" stroke-width="2.1" stroke-linejoin="round" />
+          <path id="back-shin" d="" fill="#24242E" stroke="#9A9AA8" stroke-width="2.1" stroke-linejoin="round" />
+          <path id="back-shoe" d="M -14 0 L 24 0 C 30 0, 32 -10, 22 -14 L -10 -16 Z" fill="#1D1D24" stroke="#9A9AA8" stroke-width="2" />
+
+          <path id="front-thigh" d="" fill="#3A3A47" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="round" />
+          <path id="front-shin" d="" fill="#353541" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="round" />
+          <path id="front-shoe" d="M -18 0 L 32 0 C 38 0, 40 -11, 28 -15 L -14 -16 Z" fill="#23232C" stroke="#F8FAFC" stroke-width="2.2" />
+
+          <path id="torso-path" d="" fill="#1F2430" stroke="#E4E4EA" stroke-width="2.4" stroke-linejoin="round" />
+          <circle id="head-dot" cx="340" cy="80" r="22" fill="#2E2E38" stroke="#E4E4EA" stroke-width="2.2" />
+          <path id="arm-path" d="" fill="#2B2B34" stroke="#D4D4D8" stroke-width="2.1" stroke-linejoin="round" />
+
+          <ellipse id="quad-hot" cx="350" cy="240" rx="18" ry="26" fill="#FF5A1F" opacity="0.3" />
+          <circle id="knee-dot" cx="390" cy="280" r="5.5" fill="#FF5A1F" />
+        </svg>
+      </div>
+
+      <div id="hud-footer" class="clip hud-bottom" data-start="0" data-duration="3.2" data-track-index="2">
+        <div class="cue-box">
+          <span class="cue-label" data-layout-ignore>Clave de ejecución</span>
+          <span class="cue-text" data-var-text="cue">Lleva rodilla adelante sobre dedos con talón pegado</span>
+        </div>
+        <div class="telemetry-box">
+          <span id="telemetry-lbl" class="telemetry-label" data-layout-ignore>Flexión rodilla</span>
+          <span id="angle-readout" class="telemetry-val">0°</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const vars = window.__hyperframes.getVariables();
+      const variant = vars.variant || "atg_split";
+      document.getElementById("heel-wedge").style.display = variant === "heel_elevated" ? "block" : "none";
+      document.getElementById("telemetry-lbl").textContent =
+        variant === "split_heel_raise" ? "Talón" :
+        variant === "burpee" ? "Fase" : "Flexión";
+
+      const bThigh = document.getElementById("back-thigh"), bShin = document.getElementById("back-shin"), bShoe = document.getElementById("back-shoe");
+      const fThigh = document.getElementById("front-thigh"), fShin = document.getElementById("front-shin"), fShoe = document.getElementById("front-shoe");
+      const torso = document.getElementById("torso-path"), head = document.getElementById("head-dot"), arm = document.getElementById("arm-path");
+      const quadHot = document.getElementById("quad-hot"), kneeDot = document.getElementById("knee-dot"), readoutEl = document.getElementById("angle-readout");
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function limbD(ax, ay, bx, by, wA, wB) {
+        const dx = bx - ax, dy = by - ay;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = dy / len, ny = -dx / len;
+        return `M ${(ax + nx * wA).toFixed(1)} ${(ay + ny * wA).toFixed(1)} ` +
+          `L ${(bx + nx * wB).toFixed(1)} ${(by + ny * wB).toFixed(1)} ` +
+          `L ${(bx - nx * wB).toFixed(1)} ${(by - ny * wB).toFixed(1)} ` +
+          `L ${(ax - nx * wA).toFixed(1)} ${(ay - ny * wA).toFixed(1)} Z`;
+      }
+
+      function applyPose(t) {
+        if (variant === "split_heel_raise") {
+          const lift = lerp(0, 26, t);
+          const fax = 402, fay = 358 - lift;
+          const fkx = 414, fky = 278 - lift * 0.7;
+          const hx = 326, hy = 254 - lift * 0.4;
+          const sx = 334, sy = hy - 84;
+          fThigh.setAttribute("d", limbD(hx, hy, fkx, fky, 20, 14));
+          fShin.setAttribute("d", limbD(fkx, fky, fax, fay, 14, 9));
+          fShoe.setAttribute("transform", `translate(418, 364) rotate(${(lift * 1.1).toFixed(1)})`);
+          bThigh.setAttribute("d", limbD(hx - 6, hy + 4, 262, 336, 17, 13));
+          bShin.setAttribute("d", limbD(262, 336, 198, 358, 12, 8));
+          bShoe.setAttribute("transform", "translate(194, 364)");
+          torso.setAttribute("d", limbD(hx, hy, sx, sy, 22, 20));
+          head.setAttribute("cx", "338"); head.setAttribute("cy", (sy - 30).toFixed(1));
+          arm.setAttribute("d", limbD(sx + 4, sy + 14, sx + 22, sy + 64, 9, 8));
+          quadHot.setAttribute("cx", lerp(fkx, fax, 0.5).toFixed(1)); quadHot.setAttribute("cy", lerp(fky, fay, 0.5).toFixed(1));
+          kneeDot.setAttribute("cx", fkx); kneeDot.setAttribute("cy", fky.toFixed(1));
+          readoutEl.textContent = `${Math.round(t * 42)}°`;
+        } else if (variant === "atg_split") {
+          const fax = 398, fay = 358;
+          const fkx = lerp(398, 444, t), fky = lerp(278, 294, t);
+          const hx = lerp(320, 368, t), hy = lerp(218, 286, t);
+          const sx = hx + 10, sy = hy - 84;
+          fThigh.setAttribute("d", limbD(hx, hy, fkx, fky, 21, 15));
+          fShin.setAttribute("d", limbD(fkx, fky, fax, fay, 15, 10));
+          fShoe.setAttribute("transform", `translate(${fax}, 364)`);
+          bThigh.setAttribute("d", limbD(hx - 6, hy + 4, lerp(270, 272, t), lerp(310, 342, t), 18, 13));
+          bShin.setAttribute("d", limbD(lerp(270, 272, t), lerp(310, 342, t), 188, 358, 13, 9));
+          bShoe.setAttribute("transform", "translate(184, 364)");
+          torso.setAttribute("d", limbD(hx, hy, sx, sy, 22, 20));
+          head.setAttribute("cx", (sx + 4).toFixed(1)); head.setAttribute("cy", (sy - 30).toFixed(1));
+          arm.setAttribute("d", limbD(sx + 4, sy + 14, sx + 38, sy + 44, 9, 8));
+          quadHot.setAttribute("cx", lerp(hx, fkx, 0.65).toFixed(1)); quadHot.setAttribute("cy", lerp(hy, fky, 0.65).toFixed(1));
+          kneeDot.setAttribute("cx", fkx.toFixed(1)); kneeDot.setAttribute("cy", fky.toFixed(1));
+          readoutEl.textContent = `${Math.round(lerp(45, 128, t))}°`;
+        } else if (variant === "heel_elevated") {
+          const fax = 342, fay = 350;
+          const fkx = lerp(352, 412, t), fky = lerp(274, 290, t);
+          const hx = lerp(336, 282, t), hy = lerp(192, 286, t);
+          const sx = hx + lerp(4, 24, t), sy = hy - 82;
+          fThigh.setAttribute("d", limbD(hx, hy, fkx, fky, 22, 15));
+          fShin.setAttribute("d", limbD(fkx, fky, fax, fay, 15, 10));
+          fShoe.setAttribute("transform", "translate(342, 358) rotate(12)");
+          bThigh.setAttribute("d", ""); bShin.setAttribute("d", ""); bShoe.setAttribute("transform", "translate(-200,-200)");
+          torso.setAttribute("d", limbD(hx, hy, sx, sy, 23, 21));
+          head.setAttribute("cx", (sx + 4).toFixed(1)); head.setAttribute("cy", (sy - 30).toFixed(1));
+          arm.setAttribute("d", limbD(sx + 6, sy + 14, sx + 66, sy + 20, 10, 8));
+          quadHot.setAttribute("cx", lerp(hx, fkx, 0.62).toFixed(1)); quadHot.setAttribute("cy", lerp(hy, fky, 0.62).toFixed(1));
+          kneeDot.setAttribute("cx", fkx.toFixed(1)); kneeDot.setAttribute("cy", fky.toFixed(1));
+          readoutEl.textContent = `${Math.round(t * 118)}°`;
+        } else {
+          // burpee: de pie (t=0) -> plancha abajo (t=0.55) -> salto vertical (t=1)
+          const p = t < 0.6 ? t / 0.6 : 1 - (t - 0.6) / 0.4;
+          const jump = t > 0.72 ? Math.sin(((t - 0.72) / 0.28) * Math.PI) * 34 : 0;
+          const hx = lerp(340, 260, p), hy = lerp(200 - jump, 282, p);
+          const sx = lerp(344, 466, p), sy = lerp(114 - jump, 276, p);
+          const fx = lerp(346, 150, p), fy = lerp(358 - jump, 358, p);
+          fThigh.setAttribute("d", limbD(hx, hy, lerp(hx, fx, 0.5), lerp(hy, fy, 0.5), 20, 14));
+          fShin.setAttribute("d", limbD(lerp(hx, fx, 0.5), lerp(hy, fy, 0.5), fx, fy, 14, 9));
+          fShoe.setAttribute("transform", `translate(${fx.toFixed(1)}, ${(fy + 6).toFixed(1)})`);
+          bThigh.setAttribute("d", ""); bShin.setAttribute("d", ""); bShoe.setAttribute("transform", "translate(-200,-200)");
+          torso.setAttribute("d", limbD(hx, hy, sx, sy, 22, 22));
+          head.setAttribute("cx", (sx + lerp(0, 38, p)).toFixed(1)); head.setAttribute("cy", (sy - lerp(30, 8, p)).toFixed(1));
+          arm.setAttribute("d", limbD(sx, sy + 10, lerp(sx + 10, 480, p), lerp(sy + 68 - jump * 1.4, 358, p), 10, 8));
+          quadHot.setAttribute("cx", hx.toFixed(1)); quadHot.setAttribute("cy", hy.toFixed(1));
+          kneeDot.setAttribute("cx", lerp(hx, fx, 0.5).toFixed(1)); kneeDot.setAttribute("cy", lerp(hy, fy, 0.5).toFixed(1));
+          readoutEl.textContent = p > 0.6 ? "PLANCHA" : jump > 8 ? "SALTO" : "BASE";
+        }
+        quadHot.setAttribute("opacity", (0.24 + Math.sin(t * Math.PI) * 0.6).toFixed(2));
+      }
+
+      const state = { progress: 0 };
+      applyPose(0);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(state, { progress: 0 }, { progress: 1, duration: 1.35, ease: "power2.out", onUpdate: () => applyPose(state.progress) }, 0.15)
+        .to(state, { progress: 0, duration: 1.25, ease: "power2.inOut", onUpdate: () => applyPose(state.progress) }, 1.8);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

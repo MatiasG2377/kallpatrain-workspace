@@ -1,0 +1,227 @@
+[
+  {
+    "name": "chest-1half-rep-pushup",
+    "variant": "one_half",
+    "title": "1½ Rep Push-up",
+    "variantLabel": "1½ REP · DOBLE ESTÍMULO",
+    "targetMuscle": "PECTORAL MAYOR · RESISTENCIA",
+    "cue": "Baja completo, sube a mitad, vuelve a bajar y arriba",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-amrap-pushup",
+    "variant": "amrap",
+    "title": "AMRAP Push-up",
+    "variantLabel": "AMRAP · RITMO LIMPIO",
+    "targetMuscle": "PECTORAL · RESISTENCIA MUSCULAR",
+    "cue": "Repeticiones limpias continuas conservando línea corporal",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-archer-pushup",
+    "variant": "archer",
+    "title": "Archer Push-up",
+    "variantLabel": "ARQUERO UNILATERAL",
+    "targetMuscle": "PECTORAL MAYOR · UNILATERAL",
+    "cue": "Carga hacia un brazo mientras el opuesto asiste recto",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-banded-tempo-pushup",
+    "variant": "banded_tempo",
+    "title": "Banded Tempo Push-up",
+    "variantLabel": "BANDA + TEMPO 3s",
+    "targetMuscle": "PECTORAL · SOBRECARGA ELÁSTICA",
+    "cue": "Banda en espalda + bajada de 3 s controlando subida",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-bottom-position-pushup-hold",
+    "variant": "iso_bottom",
+    "title": "Bottom Position Push-up Hold",
+    "variantLabel": "ISOMETRÍA A 2 CM",
+    "targetMuscle": "PECTORAL · MÁXIMO ESTIRAMIENTO",
+    "cue": "Isometría a un dedo del suelo sin colapsar hombros",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-clap-pushup",
+    "variant": "clap",
+    "title": "Clap Push-up",
+    "variantLabel": "PLIOMETRÍA CON PALMADA",
+    "targetMuscle": "PECTORAL · FIBRAS TIPO II",
+    "cue": "Impulso pliométrico para aplaudir y amortiguar suave",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-deficit-tempo-pushup",
+    "variant": "deficit_tempo",
+    "title": "Deficit Tempo Push-up",
+    "variantLabel": "DÉFICIT + TEMPO 3s",
+    "targetMuscle": "PECTORAL · RANGO PROFUNDO",
+    "cue": "Déficit sobre bloques con descenso lento de 3 segundos",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-dive-bomber-pushup",
+    "variant": "dive_bomber",
+    "title": "Dive Bomber Push-up",
+    "variantLabel": "DIVE BOMBER · IDA Y VUELTA",
+    "targetMuscle": "PECTORAL · TRÍCEPS · MOVILIDAD",
+    "cue": "Baja en arco hacia adelante y retrocede por misma curva",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-eccentric-pushup",
+    "variant": "eccentric",
+    "title": "Eccentric Push-up",
+    "variantLabel": "EXCÉNTRICA 4 SEGUNDOS",
+    "targetMuscle": "PECTORAL · CONTROL TENDINOSO",
+    "cue": "Excéntrica lenta de 4 s controlando hasta el suelo",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "chest-explosive-pushup",
+    "variant": "explosive",
+    "title": "Explosive Push-up",
+    "variantLabel": "EMPUJE EXPLOSIVO",
+    "targetMuscle": "PECTORAL · POTENCIA RÁPIDA",
+    "cue": "Descenso controlado y empuje veloz despegando palmas",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-forward-lean-pushup",
+    "variant": "forward_lean",
+    "title": "Forward Lean Push-up",
+    "variantLabel": "INCLINACIÓN FRONTAL",
+    "targetMuscle": "PECTORAL SUPERIOR · MUÑECA",
+    "cue": "Inclinación frontal constante cargando fibras claviculares",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-hindu-pushup",
+    "variant": "hindu",
+    "title": "Hindu Push-up",
+    "variantLabel": "HINDU FLOW · ONDA",
+    "targetMuscle": "PECTORAL CLAVICULAR · HOMBROS",
+    "cue": "De V invertida barre rasante hacia extensión fluida",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-isometric-pushup-hold",
+    "variant": "iso_mid",
+    "title": "Isometric Push-up Hold",
+    "variantLabel": "ISOMETRÍA RANGO MEDIO",
+    "targetMuscle": "PECTORAL · CORE ESCAPULAR",
+    "cue": "Sostén rango medio con escápulas encajadas y glúteo firme",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "chest-mechanical-drop-set-pushup",
+    "variant": "drop_set",
+    "title": "Mechanical Drop Set Push-up",
+    "variantLabel": "SERIE MECÁNICA",
+    "targetMuscle": "PECTORAL · VOLUMEN DE FALLO",
+    "cue": "Pasa de ángulo más difícil a más fácil sin descansar",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-one-arm-knee-pushup",
+    "variant": "one_arm_knee",
+    "title": "One Arm Knee Push-up",
+    "variantLabel": "UN BRAZO EN RODILLAS",
+    "targetMuscle": "PECTORAL · PROGRESIÓN UNILATERAL",
+    "cue": "Apoyo en rodillas para progresión limpia a un brazo",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-one-arm-pushup",
+    "variant": "one_arm",
+    "title": "One Arm Push-up",
+    "variantLabel": "A UN BRAZO · EXPERTO",
+    "targetMuscle": "PECTORAL · ANTIROTACIÓN MÁXIMA",
+    "cue": "Pies abiertos antirotación y empuje potente unilateral",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-partial-range-pushup",
+    "variant": "partial",
+    "title": "Partial Range Push-up",
+    "variantLabel": "RANGO PARCIAL CONTINUO",
+    "targetMuscle": "PECTORAL · TRÍCEPS",
+    "cue": "Rango superior continuo manteniendo tensión constante",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "chest-pause-pushup",
+    "variant": "pause",
+    "title": "Pause Push-up",
+    "variantLabel": "PAUSA 2s EN SUELO",
+    "targetMuscle": "PECTORAL · FUERZA CONCÉNTRICA",
+    "cue": "Pausa 2 s a 2 cm del suelo sin perder tensión abdominal",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-plyometric-pushup",
+    "variant": "plyo",
+    "title": "Plyometric Push-up",
+    "variantLabel": "DESPEGUE PLIOMÉTRICO",
+    "targetMuscle": "PECTORAL · POTENCIA BALÍSTICA",
+    "cue": "Despegue vertical explosivo absorbiendo con pecho/tríceps",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-pseudo-planche-pushup",
+    "variant": "pseudo_planche",
+    "title": "Pseudo Planche Push-up",
+    "variantLabel": "PSEUDO PLANCHE · ADELANTE",
+    "targetMuscle": "PECTORAL CLAVICULAR · DELTOIDES",
+    "cue": "Hombros adelantados más allá de muñecas al bajar",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-staggered-pushup",
+    "variant": "staggered",
+    "title": "Staggered Push-up",
+    "variantLabel": "MANOS ESCALONADAS",
+    "targetMuscle": "PECTORAL · TRÍCEPS · CORE",
+    "cue": "Manos escalonadas (una adelantada, otra retrasada)",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-tempo-pushup",
+    "variant": "tempo",
+    "title": "Tempo Push-up",
+    "variantLabel": "TEMPO 3-1-1 · CONTROL",
+    "targetMuscle": "PECTORAL MAYOR · TRÍCEPS",
+    "cue": "Descenso lento 3-1-1 manteniendo codos a ~45°",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chest-top-position-pushup-hold",
+    "variant": "iso_top",
+    "title": "Top Position Push-up Hold",
+    "variantLabel": "PLANCHA ALTA · SERRATO",
+    "targetMuscle": "SERRATO ANTERIOR · PECTORAL",
+    "cue": "Plancha alta empujando el suelo (protracción escapular)",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "chest-typewriter-pushup",
+    "variant": "typewriter",
+    "title": "Typewriter Push-up",
+    "variantLabel": "DESPLAZAMIENTO LATERAL",
+    "targetMuscle": "PECTORAL · TENSIÓN CONSTANTE",
+    "cue": "Desplaza el pecho lateralmente de mano a mano abajo",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "chest-uneven-pushup",
+    "variant": "uneven",
+    "title": "Uneven Push-up",
+    "variantLabel": "DESNIVEL EN BLOQUE",
+    "targetMuscle": "PECTORAL · CARGA ASIMÉTRICA",
+    "cue": "Una mano elevada sobre bloque cargando brazo en suelo",
+    "painLimit": "NIVEL · AVANZADO"
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "name": "side-lying-hip-abduction",
+    "variant": "side_abduction",
+    "title": "Abducción Lateral Acostado",
+    "variantLabel": "NIVEL 1 · NORMAL",
+    "targetMuscle": "Glúteo medio · TFL",
+    "cue": "Pierna recta alineada; eleva 30° sin rotar pelvis",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "side-lying-hip-abduction-band",
+    "variant": "side_abduction_band",
+    "title": "Abducción Lateral con Banda",
+    "variantLabel": "NIVEL 2 · CON BANDA",
+    "targetMuscle": "Glúteo medio · Cadera",
+    "cue": "Mini-band en tobillos; sube controlado sin arquear",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "standing-banded-hip-abduction",
+    "variant": "standing_abduction_band",
+    "title": "Abducción de Pie con Banda",
+    "variantLabel": "NIVEL 3 · DE PIE BANDA",
+    "targetMuscle": "Glúteo medio · Estabilizadores",
+    "cue": "Apoyo firme en una pierna y abre lateral sin inclinar",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "monster-walk-banda",
+    "variant": "monster_walk",
+    "title": "Monster Walk con Banda",
+    "variantLabel": "NIVEL 4 · CAMINATA",
+    "targetMuscle": "Glúteo medio · Abductores",
+    "cue": "Rodillas separadas contra banda y paso en diagonal",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "lateral-hip-drop",
+    "variant": "hip_drop",
+    "title": "Bajada Lateral de Cadera",
+    "variantLabel": "NIVEL 1 · PELVIC DROP",
+    "targetMuscle": "Glúteo medio · Cuadrado lumbar",
+    "cue": "Rodilla recta; baja suave pelvis libre y sube con glúteo",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "curtsy-squat",
+    "variant": "curtsy",
+    "title": "Sentadilla Cruzada",
+    "variantLabel": "NIVEL 2 · CURTSY",
+    "targetMuscle": "Glúteo medio · Cuádriceps",
+    "cue": "Cruza pierna atrás en diagonal manteniendo rodilla recta",
+    "painLimit": "DOLOR <= 2/10"
+  },
+  {
+    "name": "side-plank-hip-adduction",
+    "variant": "side_adduction",
+    "title": "Side Plank Hip Adduction",
+    "variantLabel": "NIVEL 1 · ADUCCIÓN",
+    "targetMuscle": "Aductores · Oblicuos",
+    "cue": "Pie superior apoyado delante; eleva pierna inferior recta",
+    "painLimit": "DOLOR <= 3/10"
+  },
+  {
+    "name": "copenhagen-plank",
+    "variant": "copenhagen",
+    "title": "Plancha Copenhague",
+    "variantLabel": "NIVEL 2 · COPENHAGUE",
+    "targetMuscle": "Aductores · Core lateral",
+    "cue": "Pierna superior en banco; alinea cadera sin hundirla",
+    "painLimit": "DOLOR <= 2/10"
+  }
+]

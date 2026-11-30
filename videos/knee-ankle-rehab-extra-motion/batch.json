@@ -1,0 +1,9 @@
+[
+  {"name":"quad-sets","variant":"quad_sets","title":"Quad Sets Isométrico","variantLabel":"NIVEL 1 · FASE 1","targetMuscle":"Vasto medial · Cuádriceps","cue":"Presiona rodilla suave contra toalla 5 s sin dolor","painLimit":"DOLOR <= 4/10"},
+  {"name":"short-arc-quad","variant":"short_arc","title":"Short Arc Quad","variantLabel":"NIVEL 3 · ARCO CORTO","targetMuscle":"Cuádriceps femoral · VMO","cue":"Sobre rodillo, extiende los últimos 30° con pausa 2 s","painLimit":"DOLOR <= 3/10"},
+  {"name":"terminal-knee-extension","variant":"tke","title":"Terminal Knee Extension","variantLabel":"NIVEL 4 · TKE BANDA","targetMuscle":"Vasto medial · Rodilla","cue":"Banda tras rodilla; extiende talón firme en suelo","painLimit":"DOLOR <= 3/10"},
+  {"name":"heel-slides-knee","variant":"heel_slides","title":"Heel Slides Rodilla","variantLabel":"MOVILIDAD · FASE 1","targetMuscle":"Flexión rodilla · Cuádriceps","cue":"Desliza talón hacia glúteo suave en colchoneta","painLimit":"DOLOR <= 4/10"},
+  {"name":"ankle-pumps-circles","variant":"ankle_pumps","title":"Ankle Pumps & Círculos","variantLabel":"MOVILIDAD SUAVE","targetMuscle":"Tibial anterior · Sóleo","cue":"Bombea punta arriba y abajo dibujando círculos amplios","painLimit":"DOLOR <= 4/10"},
+  {"name":"rodilla-a-pared-ramp","variant":"knee_to_wall","title":"Rodilla a Pared (Tobillo)","variantLabel":"RAMP · DORSIFLEXIÓN","targetMuscle":"Sóleo · Tobillo","cue":"Talón pegado al suelo mientras la rodilla toca pared","painLimit":"DOLOR <= 2/10"},
+  {"name":"banded-ankle-four-way","variant":"ankle_4way","title":"Tobillo 4 Vías con Banda","variantLabel":"REHAB TOBILLO","targetMuscle":"Peroneos · Tibial post.","cue":"Mueve solo el tobillo sin rotar la rodilla ni cadera","painLimit":"DOLOR <= 3/10"}
+]
