@@ -1,0 +1,173 @@
+[
+  {
+    "name": "band-biceps-curl",
+    "variant": "stand_band_curl",
+    "title": "Curl de bíceps con banda elástica",
+    "variantLabel": "BANDA ELÁSTICA · CURL",
+    "targetMuscle": "BÍCEPS BRAQUIAL",
+    "cue": "Pisa la banda y flexiona codos fijos sin balancear",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "band-face-pull",
+    "variant": "face_pull",
+    "title": "Face Pull con banda elástica (Hombro y postura)",
+    "variantLabel": "POSTURAL · REHAB HOMBRO",
+    "targetMuscle": "DELTOIDES POST. · MANGUITO",
+    "cue": "Tira banda hacia la frente rotando pulgares hacia atrás",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "band-hammer-curl",
+    "variant": "stand_band_hammer",
+    "title": "Curl martillo con banda elástica",
+    "variantLabel": "BANDA · MARTILLO NEUTRO",
+    "targetMuscle": "BRAQUIAL · BRAQUIORRADIAL",
+    "cue": "Agarre neutro con banda llevando pulgares a hombros",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "band-lat-pulldown",
+    "variant": "lat_pull",
+    "title": "Jalón al pecho con banda elástica anclada",
+    "variantLabel": "JALÓN ANCLAJE ALTO",
+    "targetMuscle": "DORSAL ANCHO · BÍCEPS",
+    "cue": "Deprime hombros primero y jala banda hacia clavícula",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "band-seated-row",
+    "variant": "seated_row",
+    "title": "Remo sentado con banda elástica",
+    "variantLabel": "REMO SENTADO BANDA",
+    "targetMuscle": "DORSAL ANCHO · ROMBOIDES",
+    "cue": "Piernas estiradas; tira codos atrás juntando escápulas",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "band-tricep-pushdown",
+    "variant": "pushdown",
+    "title": "Extensión de tríceps con banda anclada",
+    "variantLabel": "BANDA ANCLADA ARRIBA",
+    "targetMuscle": "TRÍCEPS BRAQUIAL",
+    "cue": "Codos pegados al torso; extiende antebrazos hacia abajo",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "bench-tricep-dips",
+    "variant": "dips",
+    "title": "Fondos de tríceps en banco o silla",
+    "variantLabel": "EN BANCO / SILLA",
+    "targetMuscle": "TRÍCEPS BRAQUIAL",
+    "cue": "Espalda pegada al banco y codos atrás hasta ~90°",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "bent-over-barbell-backpack-row",
+    "variant": "bent_row",
+    "title": "Remo inclinado con barra o mochila",
+    "variantLabel": "INCLINADO BARRA/MOCHILA",
+    "targetMuscle": "DORSAL · ERECTORES",
+    "cue": "Bisagra lumbar neutra y remo controlado al ombligo",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "chin-up-supino",
+    "variant": "chinup",
+    "title": "Dominada supina (Chin-up) en barra",
+    "variantLabel": "BARRA · PESO CORPORAL",
+    "targetMuscle": "BÍCEPS BRAQUIAL · DORSAL",
+    "cue": "Agarre supino; lleva pecho a barra con escápulas abajo",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "dumbbell-biceps-curl",
+    "variant": "stand_db_curl",
+    "title": "Curl de bíceps clásico con mancuernas o mochila",
+    "variantLabel": "MANCUERNAS / MOCHILA",
+    "targetMuscle": "BÍCEPS BRAQUIAL",
+    "cue": "Palmas al frente, codos fijos y bajada en 2-3 s",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "dumbbell-concentration-curl",
+    "variant": "conc_curl",
+    "title": "Curl concentrado sentado con mancuerna",
+    "variantLabel": "SENTADO · AISLAMIENTO",
+    "targetMuscle": "BÍCEPS BRAQUIAL",
+    "cue": "Codo apoyado en muslo interno aislando todo el bíceps",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "dumbbell-hammer-curl",
+    "variant": "stand_db_hammer",
+    "title": "Curl martillo con mancuernas",
+    "variantLabel": "MANCUERNAS · MARTILLO",
+    "targetMuscle": "BRAQUIAL · BRAQUIORRADIAL",
+    "cue": "Agarre martillo limpio activando braquial y antebrazo",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "dumbbell-overhead-tricep-extension",
+    "variant": "overhead_tri",
+    "title": "Extensión de tríceps sobre cabeza con mancuerna",
+    "variantLabel": "SOBRE CABEZA · CABEZA LARGA",
+    "targetMuscle": "TRÍCEPS BRAQUIAL",
+    "cue": "Codos apuntando arriba estirando cabeza larga atrás",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "dumbbell-skull-crusher",
+    "variant": "skull",
+    "title": "Press francés / Rompecráneos en suelo o banco",
+    "variantLabel": "EN SUELO / BANCO",
+    "targetMuscle": "TRÍCEPS BRAQUIAL",
+    "cue": "Flexiona solo codos hacia la frente y extiende firme",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "dumbbell-tricep-kickback",
+    "variant": "kickback",
+    "title": "Patada de tríceps con mancuerna o banda",
+    "variantLabel": "PATADA UNILATERAL",
+    "targetMuscle": "TRÍCEPS BRAQUIAL",
+    "cue": "Torso inclinado, codo alto fijo y extensión atrás",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "dumbbell-zottman-curl",
+    "variant": "stand_db_curl",
+    "title": "Curl Zottman (Bíceps + Antebrazo excéntrico)",
+    "variantLabel": "PRONO-SUPINO · ANTEBRAZO",
+    "targetMuscle": "BÍCEPS · BRAQUIORRADIAL",
+    "cue": "Sube supino, gira a prono arriba y frena bajada en 3 s",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "inverted-row-table",
+    "variant": "inv_row",
+    "title": "Remo invertido bajo barra o mesa estable",
+    "variantLabel": "PESO CORPORAL · BARRA BAJA",
+    "targetMuscle": "DORSAL · ROMBOIDES · CORE",
+    "cue": "Cuerpo recto en tabla llevando pecho a barra/mesa",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "single-arm-dumbbell-row",
+    "variant": "one_row",
+    "title": "Remo a una mano con mancuerna apoyado",
+    "variantLabel": "UNILATERAL CON APOYO",
+    "targetMuscle": "DORSAL ANCHO · ROMBOIDES",
+    "cue": "Apoyo firme en silla; lleva mancuerna hacia la cadera",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "towel-isometric-biceps-curl",
+    "variant": "stand_towel",
+    "title": "Curl isométrico de bíceps con toalla (Sin equipo)",
+    "variantLabel": "SIN EQUIPO · ISOMÉTRICO",
+    "targetMuscle": "BÍCEPS BRAQUIAL · BRAQUIAL",
+    "cue": "Pisa toalla con codos pegados; tira hacia arriba a 90°",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  }
+]

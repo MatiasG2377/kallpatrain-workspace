@@ -1,0 +1,92 @@
+[
+  {
+    "name": "band-overhead-shoulder-press",
+    "variant": "band_ohp",
+    "title": "Press de hombros con banda elástica",
+    "variantLabel": "BANDA · EMPUJE VERTICAL",
+    "targetMuscle": "DELTOIDES ANT. Y LAT.",
+    "cue": "Pisa banda; empuje vertical con glúteo y abdomen firmes",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "banded-good-morning",
+    "variant": "good_morn",
+    "title": "Buenos días con banda elástica",
+    "variantLabel": "BANDA · BISAGRA CADERA",
+    "targetMuscle": "ISQUIOTIBIALES · GLÚTEO",
+    "cue": "Cadera hacia atrás con banda sin perder espalda neutra",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "bent-over-reverse-fly",
+    "variant": "rev_fly",
+    "title": "Pájaros inclinados (Deltoides posterior)",
+    "variantLabel": "INCLINADO POSTERIOR",
+    "targetMuscle": "DELTOIDES POST. · ROMBOIDES",
+    "cue": "Torso inclinado y brazos en arco cargando hombro posterior",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "dumbbell-arnold-press",
+    "variant": "db_ohp",
+    "title": "Arnold Press con mancuernas",
+    "variantLabel": "ROTACIÓN ARNOLD 180°",
+    "targetMuscle": "DELTOIDES COMPLETO",
+    "cue": "Inicia con palmas hacia ti y rota al empujar arriba",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "dumbbell-overhead-shoulder-press",
+    "variant": "db_ohp",
+    "title": "Press militar con mancuernas",
+    "variantLabel": "MANCUERNAS · PRESS MILITAR",
+    "targetMuscle": "DELTOIDES · TRÍCEPS",
+    "cue": "Plano escapular (~30°) sin hiperextender espalda baja",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "dumbbell-rdl-backpack",
+    "variant": "rdl",
+    "title": "Peso muerto con mancuernas o mochila",
+    "variantLabel": "PESO MUERTO CASERO",
+    "targetMuscle": "ISQUIOTIBIALES · GLÚTEO",
+    "cue": "Carga pegada a muslos y empuje limpio de cadera atrás",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "hip-thrust-home",
+    "variant": "hip_thrust",
+    "title": "Hip Thrust apoyado en sofá o banco",
+    "variantLabel": "APOYADO EN SOFÁ / BANCO",
+    "targetMuscle": "GLÚTEO MAYOR · ISQUIOS",
+    "cue": "Omóplatos en banco/sofá y pausa de 1 s arriba sin arquear",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "hollow-body-hold",
+    "variant": "hollow",
+    "title": "Hollow Body Hold (Plancha hueca)",
+    "variantLabel": "PLANCHA HUECA · CORE",
+    "targetMuscle": "RECTO ABD. · TRANSVERSO",
+    "cue": "Zona lumbar pegada al suelo extendiendo piernas bajas",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "lying-leg-raises",
+    "variant": "leg_raise",
+    "title": "Elevaciones de piernas tumbado (Core inferior)",
+    "variantLabel": "CORE INFERIOR · CONTROL",
+    "targetMuscle": "RECTO ABD. · FLEXORES",
+    "cue": "Sube piernas juntas y frena descenso sin arquear lumbar",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "pike-pushup",
+    "variant": "pike_push",
+    "title": "Pike Push-up (Flexión en pica para hombros)",
+    "variantLabel": "PESO CORPORAL · PICA",
+    "targetMuscle": "DELTOIDES ANT. · TRÍCEPS",
+    "cue": "Cadera alta en V; baja cabeza al frente en triángulo",
+    "painLimit": "NIVEL · INTERMEDIO"
+  }
+]

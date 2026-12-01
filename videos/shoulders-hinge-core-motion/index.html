@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es" data-composition-variables='[{"id": "variant", "type": "string", "label": "Variante", "default": "db_ohp"}, {"id": "title", "type": "string", "label": "Título", "default": "Press militar con mancuernas"}, {"id": "variantLabel", "type": "string", "label": "Subtipo", "default": "MANCUERNAS · PRESS MILITAR"}, {"id": "targetMuscle", "type": "string", "label": "Músculo", "default": "DELTOIDES · TRÍCEPS"}, {"id": "cue", "type": "string", "label": "Cue", "default": "Plano escapular (~30°) sin hiperextender espalda baja"}, {"id": "painLimit", "type": "string", "label": "Nivel", "default": "NIVEL · INTERMEDIO"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=720" />
+    <title>KallpaTrain — Hombros, Bisagra y Core</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg-canvas: #0a0a0c; --bg-panel: #121216; --ink: #f8fafc; --ink-muted: #9494a0;
+        --magma: #ff5a1f; --magma-soft: #ff8a60; --amber: #ffb800; --border: rgba(255, 255, 255, 0.09);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 720px; height: 720px; overflow: hidden; background: var(--bg-canvas); color: var(--ink); font-family: "Roboto", sans-serif; }
+      #root {
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        background:
+          linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          var(--bg-canvas);
+        background-size: 36px 36px;
+      }
+      .hud-top { position: absolute; top: 28px; left: 32px; right: 32px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+      .brand-row { display: flex; align-items: center; gap: 10px; }
+      .brand-dot { width: 11px; height: 11px; border-radius: 3px; background: var(--magma); }
+      .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--magma-soft); text-transform: uppercase; }
+      .exercise-title { margin-top: 6px; font-size: 27px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; color: var(--ink); max-width: 420px; }
+      .pill-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+      .badge { border-radius: 9999px; border: 1px solid rgba(255, 90, 31, 0.45); background: rgba(255, 90, 31, 0.14); padding: 6px 14px; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; color: var(--magma-soft); text-transform: uppercase; }
+      .badge-amber { border-color: rgba(255, 184, 0, 0.4); background: rgba(255, 184, 0, 0.12); color: var(--amber); }
+      .stage { position: absolute; top: 120px; left: 16px; right: 16px; bottom: 110px; display: flex; align-items: center; justify-content: center; }
+      .stage svg { width: 100%; height: 100%; }
+      .hud-bottom { position: absolute; left: 32px; right: 32px; bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+      .cue-box { display: flex; flex-direction: column; gap: 4px; max-width: 470px; }
+      .cue-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--ink-muted); text-transform: uppercase; }
+      .cue-text { font-size: 19px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+      .telemetry-box { display: flex; align-items: baseline; gap: 10px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-panel); padding: 10px 14px; flex-shrink: 0; }
+      .telemetry-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--ink-muted); text-transform: uppercase; }
+      .telemetry-val { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 700; color: var(--magma); min-width: 58px; text-align: right; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.2" data-width="720" data-height="720">
+      <div id="hud-header" class="clip hud-top" data-start="0" data-duration="3.2" data-track-index="0">
+        <div>
+          <div class="brand-row"><span class="brand-dot"></span><span class="eyebrow" data-var-text="targetMuscle" data-layout-ignore>DELTOIDES · TRÍCEPS</span></div>
+          <h1 class="exercise-title" data-var-text="title">Press militar con mancuernas</h1>
+        </div>
+        <div class="pill-stack">
+          <span class="badge" data-var-text="variantLabel" data-layout-ignore>MANCUERNAS · PRESS MILITAR</span>
+          <span class="badge badge-amber" data-var-text="painLimit" data-layout-ignore>NIVEL · INTERMEDIO</span>
+        </div>
+      </div>
+
+      <div id="biomechanical-stage" class="clip stage" data-start="0" data-duration="3.2" data-track-index="1">
+        <svg viewBox="0 0 688 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="378" width="600" height="8" rx="4" fill="#1C1C22" />
+          <line x1="44" y1="378" x2="644" y2="378" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+
+          <rect id="sofa-box" x="258" y="286" width="110" height="92" rx="8" fill="#18181F" stroke="#646472" stroke-width="2" style="display:none" />
+          <g id="anch-post" style="display:none">
+            <rect x="94" y="106" width="16" height="272" rx="5" fill="#18181F" stroke="#646472" stroke-width="2" />
+            <circle cx="110" cy="204" r="7" fill="#FFB800" />
+          </g>
+          <path id="band-path" d="" stroke="#FFB800" stroke-width="6.5" stroke-linecap="round" fill="none" style="display:none" />
+
+          <path id="shin-path" d="" fill="#353541" stroke="#F8FAFC" stroke-width="2.2" stroke-linejoin="round" />
+          <path id="thigh-path" d="" fill="#3A3A47" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+          <path id="shoe-path" d="M -10 -16 L 14 -16 L 14 6 L -12 6 Z" fill="#23232C" stroke="#F8FAFC" stroke-width="2" />
+          <path id="torso-path" d="" fill="#1F2430" stroke="#E4E4EA" stroke-width="2.4" stroke-linejoin="round" />
+          <circle id="head-dot" cx="344" cy="128" r="20" fill="#2E2E38" stroke="#E4E4EA" stroke-width="2.2" />
+          <ellipse id="muscle-hot" cx="344" cy="170" rx="22" ry="15" fill="#FF5A1F" opacity="0.35" />
+          <path id="ua-path" d="" fill="#33333E" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+          <path id="fa-path" d="" fill="#2B2B34" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+          <g id="hand-db" style="display:none">
+            <rect x="-15" y="-8" width="30" height="16" rx="4" fill="#1E1E26" stroke="#FF5A1F" stroke-width="2.2" />
+            <circle cx="-13" cy="0" r="8" fill="#25252E" stroke="#FFB800" stroke-width="2" />
+            <circle cx="13" cy="0" r="8" fill="#25252E" stroke="#FFB800" stroke-width="2" />
+          </g>
+          <circle id="hand-dot" cx="350" cy="160" r="8" fill="#1F2430" stroke="#FF5A1F" stroke-width="2.4" />
+          <circle id="sh-dot" cx="344" cy="164" r="5" fill="#FF5A1F" />
+          <circle id="el-dot" cx="350" cy="212" r="5" fill="#FF5A1F" />
+        </svg>
+      </div>
+
+      <div id="hud-footer" class="clip hud-bottom" data-start="0" data-duration="3.2" data-track-index="2">
+        <div class="cue-box">
+          <span class="cue-label" data-layout-ignore>Clave de ejecución</span>
+          <span class="cue-text" data-var-text="cue">Plano escapular (~30°) sin hiperextender espalda baja</span>
+        </div>
+        <div class="telemetry-box">
+          <span class="telemetry-label" data-layout-ignore>Recorrido</span>
+          <span id="rom-readout" class="telemetry-val">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const vars = window.__hyperframes.getVariables();
+      const v = vars.variant || "db_ohp";
+      const hasBand = v === "band_ohp" || v === "good_morn" || v === "pallof";
+      const hasDB = v === "db_ohp" || v === "rev_fly" || v === "rdl";
+
+      document.getElementById("sofa-box").style.display = v === "hip_thrust" ? "block" : "none";
+      document.getElementById("anch-post").style.display = v === "pallof" ? "block" : "none";
+      document.getElementById("band-path").style.display = hasBand ? "block" : "none";
+      document.getElementById("hand-db").style.display = hasDB ? "block" : "none";
+      document.getElementById("hand-dot").style.display = hasDB ? "none" : "block";
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function limbD(ax, ay, bx, by, wA, wB) {
+        const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1;
+        const nx = dy / len, ny = -dx / len;
+        return `M ${(ax + nx * wA).toFixed(1)} ${(ay + ny * wA).toFixed(1)} ` +
+          `L ${(bx + nx * wB).toFixed(1)} ${(by + ny * wB).toFixed(1)} ` +
+          `L ${(bx - nx * wB).toFixed(1)} ${(by - ny * wB).toFixed(1)} ` +
+          `L ${(ax - nx * wA).toFixed(1)} ${(ay - ny * wA).toFixed(1)} Z`;
+      }
+
+      const readoutEl = document.getElementById("rom-readout");
+
+      function applyPose(t) {
+        const effT = (v === "side_plank" || v === "hollow") ? (0.7 + Math.sin(t * Math.PI) * 0.25) : t;
+        let hipX=326, hipY=254, shX=328, shY=166, kX=334, kY=314, fX=330, fY=370;
+        let eX=344, eY=204, hX=348, hY=158, hotX=330, hotY=168;
+
+        if (v === "band_ohp" || v === "db_ohp") {
+          hX = 338; hY = lerp(154, 78, effT);
+          eX = lerp(346, 336, effT); eY = lerp(206, 120, effT);
+          if (hasBand) document.getElementById("band-path").setAttribute("d", `M ${fX} ${fY} L ${hX.toFixed(1)} ${hY.toFixed(1)}`);
+          hotX = 328; hotY = 166;
+        } else if (v === "pike_push") {
+          fX = 186; fY = 368; kX = 250; kY = 254;
+          hipX = 316; hipY = 136;
+          shX = lerp(420, 444, effT); shY = lerp(244, 316, effT);
+          hX = 456; hY = 366; eX = lerp(438, 396, effT); eY = lerp(304, 326, effT);
+          hotX = shX; hotY = shY;
+        } else if (v === "rev_fly") {
+          hipX = 276; hipY = 248; shX = 376; shY = 204; kX = 280; kY = 314; fX = 274; fY = 370;
+          eX = lerp(374, 358, effT); eY = lerp(260, 178, effT);
+          hX = lerp(372, 344, effT); hY = lerp(318, 148, effT);
+          hotX = shX - 16; hotY = shY + 6;
+        } else if (v === "good_morn" || v === "rdl") {
+          const ang = lerp(-1.55, -0.3, effT);
+          hipX = 286; hipY = 248; kX = 296; kY = 314; fX = 290; fY = 370;
+          shX = hipX + Math.cos(ang) * 92; shY = hipY + Math.sin(ang) * 92;
+          if (v === "good_morn") {
+            eX = shX - 8; eY = shY + 18; hX = shX + 6; hY = shY - 12;
+            document.getElementById("band-path").setAttribute("d", `M ${fX} ${fY} L ${shX.toFixed(1)} ${shY.toFixed(1)}`);
+          } else {
+            eX = shX + 4; eY = shY + 46; hX = shX + 6; hY = shY + 96;
+          }
+          hotX = hipX; hotY = hipY + 12;
+        } else if (v === "hip_thrust") {
+          fX = 486; fY = 370; kX = 472; kY = 274;
+          shX = 340; shY = 280;
+          hipX = 406; hipY = lerp(346, 274, effT);
+          eX = 336; eY = 284; hX = hipX; hY = hipY - 10;
+          hotX = hipX - 12; hotY = hipY;
+        } else if (v === "side_plank") {
+          fX = 160; fY = 368; kX = 246; kY = 330;
+          hipX = lerp(332, 336, effT); hipY = lerp(304, 286, effT);
+          shX = 436; shY = 248; eX = 436; eY = 364; hX = 492; hY = 364;
+          hotX = lerp(hipX, shX, 0.45); hotY = lerp(hipY, shY, 0.45);
+        } else if (v === "pallof") {
+          hipX = 340; hipY = 264; shX = 340; shY = 178; kX = 344; kY = 318; fX = 340; fY = 370;
+          eX = lerp(342, 384, effT); eY = 210;
+          hX = lerp(360, 444, effT); hY = 204;
+          document.getElementById("band-path").setAttribute("d", `M 110 204 L ${hX.toFixed(1)} ${hY.toFixed(1)}`);
+          hotX = 340; hotY = 224;
+        } else {
+          // Hollow body & Lying leg raises
+          shX = v === "hollow" ? 204 : 212; shY = v === "hollow" ? 316 : 344;
+          hipX = 336; hipY = 352;
+          const legAng = v === "hollow" ? lerp(-0.18, -0.35, effT) : lerp(-0.12, -1.45, effT);
+          kX = hipX + Math.cos(legAng) * 68; kY = hipY + Math.sin(legAng) * 68;
+          fX = kX + Math.cos(legAng) * 62; fY = kY + Math.sin(legAng) * 62;
+          eX = v === "hollow" ? 168 : 226; eY = v === "hollow" ? 298 : 352;
+          hX = v === "hollow" ? 132 : 264; hY = v === "hollow" ? 284 : 356;
+          hotX = lerp(shX, hipX, 0.5); hotY = lerp(shY, hipY, 0.5);
+        }
+
+        const horizontal = ["hip_thrust","hollow","leg_raise"].includes(v);
+        document.getElementById("shin-path").setAttribute("d", limbD(kX, kY, fX, fY, 13, 9));
+        document.getElementById("thigh-path").setAttribute("d", limbD(hipX, hipY, kX, kY, 18, 14));
+        document.getElementById("shoe-path").setAttribute("transform", `translate(${fX.toFixed(1)}, ${fY.toFixed(1)})`);
+        document.getElementById("torso-path").setAttribute("d", limbD(hipX, hipY, shX, shY, 20, 22));
+        document.getElementById("head-dot").setAttribute("cx", (shX + (horizontal ? -36 : v === "pike_push" ? 26 : 10)).toFixed(1));
+        document.getElementById("head-dot").setAttribute("cy", (shY + (horizontal ? -12 : v === "pike_push" ? 18 : -34)).toFixed(1));
+        document.getElementById("ua-path").setAttribute("d", limbD(shX, shY, eX, eY, 11, 9));
+        document.getElementById("fa-path").setAttribute("d", limbD(eX, eY, hX, hY, 9, 7));
+        document.getElementById("hand-dot").setAttribute("cx", hX.toFixed(1));
+        document.getElementById("hand-dot").setAttribute("cy", hY.toFixed(1));
+        document.getElementById("hand-db").setAttribute("transform", `translate(${hX.toFixed(1)}, ${hY.toFixed(1)})`);
+        document.getElementById("sh-dot").setAttribute("cx", shX.toFixed(1));
+        document.getElementById("sh-dot").setAttribute("cy", shY.toFixed(1));
+        document.getElementById("el-dot").setAttribute("cx", eX.toFixed(1));
+        document.getElementById("el-dot").setAttribute("cy", eY.toFixed(1));
+        document.getElementById("muscle-hot").setAttribute("cx", hotX.toFixed(1));
+        document.getElementById("muscle-hot").setAttribute("cy", hotY.toFixed(1));
+        document.getElementById("muscle-hot").setAttribute("opacity", (0.24 + effT * 0.66).toFixed(2));
+        readoutEl.textContent = `${Math.round(effT * 100)}%`;
+      }
+
+      const state = { progress: 0 };
+      applyPose(0);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(state, { progress: 0 }, { progress: 1, duration: 1.25, ease: "power2.out", onUpdate: () => applyPose(state.progress) }, 0.15)
+        .to(state, { progress: 0, duration: 1.35, ease: "power2.inOut", onUpdate: () => applyPose(state.progress) }, 1.7);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
