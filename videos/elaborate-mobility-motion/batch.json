@@ -1,0 +1,222 @@
+[
+  {
+    "name": "spine-segmental-cars",
+    "variant": "spine_cars",
+    "title": "Segmental Spine Cat-Cow (Articulación vértebra a vértebra)",
+    "variantLabel": "CARs · SEGMENTAL",
+    "targetMuscle": "MULTÍFIDOS · ERECTORES",
+    "cue": "Articula vértebra a vértebra en gato-camello sin mover cadera",
+    "painLimit": "65°",
+    "difficulty": "PRINCIPIANTE"
+  },
+  {
+    "name": "thread-the-needle-thoracic",
+    "variant": "thread_needle",
+    "title": "Thread the Needle dinámico (Rotación torácica en 4 apoyos)",
+    "variantLabel": "MOVILIDAD · TORÁCICA",
+    "targetMuscle": "COLUMNA TORÁCICA · ESCÁPULA",
+    "cue": "Pasa brazo por debajo y rota dorsal abriendo mano al cielo",
+    "painLimit": "130°",
+    "difficulty": "PRINCIPIANTE"
+  },
+  {
+    "name": "shin-box-hip-extension",
+    "variant": "shin_box",
+    "title": "Shin Box Flow (90/90 a extensión de cadera sin manos)",
+    "variantLabel": "MOVILIDAD · 90/90",
+    "targetMuscle": "ROTADORES · GLÚTEO MAYOR",
+    "cue": "Pasa de 90/90 sentado a extensión arriba apretando glúteos",
+    "painLimit": "180°",
+    "difficulty": "INTERMEDIO"
+  },
+  {
+    "name": "banded-shoulder-overhead-distraction",
+    "variant": "band_shoulder",
+    "title": "Distracción de hombro y dorsal con banda anclada",
+    "variantLabel": "BANDA · DISTRACCIÓN",
+    "targetMuscle": "DORSAL ANCHO · CÁPSULA",
+    "cue": "Deja que la banda traccione brazo arriba relajando dorsal",
+    "painLimit": "175°",
+    "difficulty": "PRINCIPIANTE"
+  },
+  {
+    "name": "thoracic-windmills-floor",
+    "variant": "thoracic_windmills",
+    "title": "Thoracic Windmills (Molinos torácicos de lado en suelo)",
+    "variantLabel": "MOVILIDAD · ROTACIÓN",
+    "targetMuscle": "TORÁCICA · PECTORAL",
+    "cue": "Fija rodilla superior al suelo y traza arco amplio con brazo",
+    "painLimit": "160°",
+    "difficulty": "PRINCIPIANTE"
+  },
+  {
+    "name": "combat-stretch-ankle-hip",
+    "variant": "combat_ankle",
+    "title": "Combat Stretch (Dorsiflexión cargada en zancada profunda)",
+    "variantLabel": "MOVILIDAD · DORSIFLEXIÓN",
+    "targetMuscle": "SÓLEO · TENDÓN AQUILES",
+    "cue": "Empuja rodilla al frente sobre dedos sin despegar el talón",
+    "painLimit": "42°",
+    "difficulty": "PRINCIPIANTE"
+  },
+  {
+    "name": "scapular-cars-circles",
+    "variant": "scapular_cars",
+    "title": "Scapular CARs (Círculos escapulares en 4 direcciones)",
+    "variantLabel": "CARs · ESCAPULAR",
+    "targetMuscle": "SERRATO · TRAPECIO · ROMBOIDES",
+    "cue": "Eleva, junta, deprime y proyecta escápulas con brazos rectos",
+    "painLimit": "360°",
+    "difficulty": "PRINCIPIANTE"
+  },
+  {
+    "name": "crab-walk-reverse",
+    "variant": "crab_walk",
+    "title": "Crab Walk controlado (Estabilidad posterior y hombros)",
+    "variantLabel": "LOCOMOCIÓN · ANIMAL",
+    "targetMuscle": "HOMBROS · CORE · GLÚTEOS",
+    "cue": "Cadera firme elevada; coordina mano y pie opuestos atrás",
+    "painLimit": "3/3",
+    "difficulty": "PRINCIPIANTE"
+  },
+  {
+    "name": "banded-hip-distraction",
+    "variant": "band_hip",
+    "title": "Distracción capsular de cadera con banda gruesa",
+    "variantLabel": "BANDA · DISTRACCIÓN",
+    "targetMuscle": "CÁPSULA DE CADERA · PSOAS",
+    "cue": "Banda en pliegue inguinal tracciona cápsula al avanzar cadera",
+    "painLimit": "95°",
+    "difficulty": "PRINCIPIANTE"
+  },
+  {
+    "name": "deep-squat-to-sky",
+    "variant": "squat_to_sky",
+    "title": "Squat-to-Sky (Sentadilla profunda con rotación torácica)",
+    "variantLabel": "FLOW · SENTADILLA",
+    "targetMuscle": "TORÁCICA · CADERA · TOBILLO",
+    "cue": "Mantén sentadilla profunda y rota un brazo arriba mirando la mano",
+    "painLimit": "150°",
+    "difficulty": "INTERMEDIO"
+  },
+  {
+    "name": "shoulder-cars-360",
+    "variant": "shoulder_cars",
+    "title": "Shoulder CARs (Rotación articular controlada de hombro 360°)",
+    "variantLabel": "CARs · ARTICULAR",
+    "targetMuscle": "CÁPSULA GLENOHUMERAL",
+    "cue": "Traza círculo lento de 360° con brazo extendido sin mover torso",
+    "painLimit": "360°",
+    "difficulty": "PRINCIPIANTE"
+  },
+  {
+    "name": "scorpion-reach-flow",
+    "variant": "scorpion_flow",
+    "title": "Scorpion Reach (Rotación lumbar, cadera y pectoral en prono)",
+    "variantLabel": "FLOW · CADENA CRUZADA",
+    "targetMuscle": "FLEXORES · LUMBAR · PECTORAL",
+    "cue": "Pecho pegado al suelo; cruza talón hacia mano contraria",
+    "painLimit": "125°",
+    "difficulty": "INTERMEDIO"
+  },
+  {
+    "name": "cossack-squat-flow",
+    "variant": "cossack_flow",
+    "title": "Cossack Squat Flow (Transición profunda lado a lado)",
+    "variantLabel": "MOVILIDAD · LATERAL",
+    "targetMuscle": "ADUCTORES · TOBILLO · CADERA",
+    "cue": "Desplaza peso lateral en sentadilla profunda con punta opuesta arriba",
+    "painLimit": "110°",
+    "difficulty": "INTERMEDIO"
+  },
+  {
+    "name": "tabletop-crab-shoulder-opener",
+    "variant": "tabletop_opener",
+    "title": "Tabletop Bridge (Apertura anterior de hombros, pecho y cadera)",
+    "variantLabel": "MOVILIDAD · APERTURA",
+    "targetMuscle": "DELTOIDES ANT. · PECTORAL",
+    "cue": "Sube cadera en mesa invertida abriendo pecho y hombros atrás",
+    "painLimit": "170°",
+    "difficulty": "PRINCIPIANTE"
+  },
+  {
+    "name": "beast-to-crab-flow",
+    "variant": "beast_to_crab",
+    "title": "Beast to Crab Transition (Flujo animal de cadera y core)",
+    "variantLabel": "FLOW · ANIMAL",
+    "targetMuscle": "CORE · HOMBROS · CADERA",
+    "cue": "Desde bestia suspendida rota por debajo hasta puente cangrejo",
+    "painLimit": "180°",
+    "difficulty": "INTERMEDIO"
+  },
+  {
+    "name": "hip-cars-standing",
+    "variant": "hip_cars",
+    "title": "Hip CARs de pie (Círculos articulares lentos de cadera)",
+    "variantLabel": "CARs · CADERA",
+    "targetMuscle": "CÁPSULA COXOFEMORAL",
+    "cue": "Sube rodilla, abre lateral y rota cadera atrás sin mover pelvis",
+    "painLimit": "360°",
+    "difficulty": "INTERMEDIO"
+  },
+  {
+    "name": "banded-ankle-distraction",
+    "variant": "band_ankle",
+    "title": "Distracción articular de tobillo con banda (Astrágalo)",
+    "variantLabel": "BANDA · DISTRACCIÓN",
+    "targetMuscle": "ARTICULACIÓN TIBIOASTRAGALINA",
+    "cue": "Banda tira tobillo atrás mientras llevas rodilla al frente",
+    "painLimit": "45°",
+    "difficulty": "PRINCIPIANTE"
+  },
+  {
+    "name": "jefferson-curl-light",
+    "variant": "jefferson_curl",
+    "title": "Jefferson Curl suave (Articulación espinal y cadena posterior)",
+    "variantLabel": "MOVILIDAD · CARGA LIGERA",
+    "targetMuscle": "ISQUIOS · CADENA POSTERIOR",
+    "cue": "Enrolla mentón, dorsal y lumbar vértebra a vértebra sin rebote",
+    "painLimit": "115°",
+    "difficulty": "INTERMEDIO"
+  },
+  {
+    "name": "frog-rockers-mobility",
+    "variant": "frog_rockers",
+    "title": "Frog Rockers (Balanceos en rana para cápsula de cadera)",
+    "variantLabel": "MOVILIDAD · CADERA",
+    "targetMuscle": "ADUCTORES · CÁPSULA DE CADERA",
+    "cue": "Rodillas abiertas en 90°; balancea cadera atrás sin arquear lumbar",
+    "painLimit": "90°",
+    "difficulty": "PRINCIPIANTE"
+  },
+  {
+    "name": "lizard-pose-elbow-instep",
+    "variant": "lizard_flow",
+    "title": "Lizard Pose + Codo al empeine con rotación torácica",
+    "variantLabel": "FLOW · CADENA COMPLETA",
+    "targetMuscle": "FLEXORES CADERA · TORÁCICA",
+    "cue": "Baja codo al empeine y rota brazo abriendo pecho al techo",
+    "painLimit": "145°",
+    "difficulty": "INTERMEDIO"
+  },
+  {
+    "name": "crab-reach-thoracic-bridge",
+    "variant": "crab_reach",
+    "title": "Crab Reach / Thoracic Bridge (Puente torácico con alcance)",
+    "variantLabel": "FLOW · PUENTE",
+    "targetMuscle": "HOMBROS · GLÚTEOS · TORÁCICA",
+    "cue": "Empuja cadera a puente y proyecta brazo en arco sobre cabeza",
+    "painLimit": "175°",
+    "difficulty": "INTERMEDIO"
+  },
+  {
+    "name": "pigeon-dynamic-flow",
+    "variant": "pigeon_flow",
+    "title": "Pigeon Pose dinámico (Rotación externa + extensión cadera)",
+    "variantLabel": "FLOW · GLÚTEO",
+    "targetMuscle": "PIRIFORME · GLÚTEO PROFUNDO",
+    "cue": "Inclina torso sobre espinilla delantera y sube con control",
+    "painLimit": "85°",
+    "difficulty": "PRINCIPIANTE"
+  }
+]

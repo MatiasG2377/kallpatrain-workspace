@@ -1,0 +1,155 @@
+[
+  {
+    "name": "banded-calf-raise",
+    "variant": "band_calf",
+    "title": "Elevación de pantorrillas con banda o mochila",
+    "variantLabel": "PANTORRILLA CON BANDA",
+    "targetMuscle": "GASTROCNEMIO · SÓLEO",
+    "cue": "Sube explosivo y baja lento 3 s estirando completo",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "banded-squat",
+    "variant": "band_squat",
+    "title": "Sentadilla con banda elástica (Resistencia vertical o rodillas)",
+    "variantLabel": "SENTADILLA CON BANDA",
+    "targetMuscle": "CUÁDRICEPS · GLÚTEO MEDIO",
+    "cue": "Empuja rodillas alineadas contra tensión elástica",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "bulgarian-split-squat-band",
+    "variant": "bulgarian_band",
+    "title": "Sentadilla búlgara con banda elástica",
+    "variantLabel": "BÚLGARA CON BANDA",
+    "targetMuscle": "CUÁDRICEPS · GLÚTEO",
+    "cue": "Pisa banda adelante y desciende vertical en 3 segundos",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "curtsy-squat-band",
+    "variant": "curtsy_band",
+    "title": "Sentadilla cruzada con banda elástica (Curtsy + Banda)",
+    "variantLabel": "CRUZADA + MINI-BAND",
+    "targetMuscle": "GLÚTEO MEDIO · CUÁDRICEPS",
+    "cue": "Paso cruzado manteniendo tensión constante en banda",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "fire-hydrant-band",
+    "variant": "hydrant_band",
+    "title": "Fire Hydrant (Abducción en cuadrupedia · Peso corporal / Banda)",
+    "variantLabel": "ABDUCCIÓN EN CUADRUPEDIA",
+    "targetMuscle": "GLÚTEO MEDIO · CADERA",
+    "cue": "Abre rodilla lateral a 90° sin inclinar el torso",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "forward-lunge",
+    "variant": "fwd_lunge",
+    "title": "Zancada frontal / Caminando (Peso corporal o Mancuernas)",
+    "variantLabel": "ZANCADA FRONTAL",
+    "targetMuscle": "CUÁDRICEPS · GLÚTEO MAYOR",
+    "cue": "Paso adelante frenando impacto a ~90° con torso alto",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "glute-kickback-band",
+    "variant": "kickback_band",
+    "title": "Patada de glúteo con banda elástica (Cuadrupedia / De pie)",
+    "variantLabel": "CUADRUPEDIA CON BANDA",
+    "targetMuscle": "GLÚTEO MAYOR · EXTENSIÓN",
+    "cue": "Extiende pierna atrás contra banda sin arquear lumbar",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "goblet-squat-home",
+    "variant": "goblet",
+    "title": "Goblet Squat (Sentadilla copa con mancuerna, kettlebell o mochila)",
+    "variantLabel": "SENTADILLA COPA",
+    "targetMuscle": "CUÁDRICEPS · GLÚTEO MAYOR",
+    "cue": "Carga pegada al pecho, torso erguido y codos dentro",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "hip-thrust-band",
+    "variant": "hip_thrust_band",
+    "title": "Hip Thrust en sofá o banco con banda elástica",
+    "variantLabel": "SOFÁ / BANCO + BANDA",
+    "targetMuscle": "GLÚTEO MAYOR · ABDUCTORES",
+    "cue": "Omóplatos en banco, banda tensa y retroversión arriba",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "lateral-hip-drop-band",
+    "variant": "hip_hike_band",
+    "title": "Hip Hike / Bajada lateral de cadera con banda o lastre",
+    "variantLabel": "ESCALÓN · BANDA / CARGA",
+    "targetMuscle": "GLÚTEO MEDIO · ESTABILIDAD PÉLVICA",
+    "cue": "Pelvis nivelada subiendo desde glúteo medio de apoyo",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "lateral-lunge",
+    "variant": "lat_lunge",
+    "title": "Zancada lateral (Side Lunge · Plano frontal)",
+    "variantLabel": "ZANCADA LATERAL",
+    "targetMuscle": "ADUCTORES · CUÁDRICEPS · GLÚTEO",
+    "cue": "Paso lateral amplio enviando cadera atrás sobre talón",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "reverse-lunge-band",
+    "variant": "rev_lunge_band",
+    "title": "Zancada atrás con banda elástica (Reverse Lunge Banda)",
+    "variantLabel": "ZANCADA ATRÁS + BANDA",
+    "targetMuscle": "CUÁDRICEPS · GLÚTEO MAYOR",
+    "cue": "Pisa banda adelante, paso atrás y empuje de talón",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "single-leg-bent-knee-calf-raise",
+    "variant": "bent_calf_sl",
+    "title": "Elevación de pantorrilla unilateral rodilla doblada (Sóleo)",
+    "variantLabel": "SÓLEO UNILATERAL DE PIE",
+    "targetMuscle": "SÓLEO · TENDÓN DE AQUILES",
+    "cue": "Rodilla fija a ~25° subiendo y bajando lento en apoyo",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "single-leg-glute-bridge-band",
+    "variant": "sl_bridge_band",
+    "title": "Puente de glúteos unilateral con banda o mancuerna",
+    "variantLabel": "UNILATERAL + BANDA",
+    "targetMuscle": "GLÚTEO MAYOR · GLÚTEO MEDIO",
+    "cue": "Empuje desde talón con pelvis nivelada 2 s arriba",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "single-leg-rdl-band",
+    "variant": "sl_rdl_band",
+    "title": "Peso muerto rumano unilateral con banda elástica",
+    "variantLabel": "UNILATERAL CON BANDA",
+    "targetMuscle": "ISQUIOTIBIALES · GLÚTEO",
+    "cue": "Pisa banda con pie de apoyo y cuadra la cadera al suelo",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "sliding-hamstring-curl-towel",
+    "variant": "slide_ham",
+    "title": "Curl femoral deslizante en suelo (Toalla o calcetines · Sin banda)",
+    "variantLabel": "DESLIZANTE CON TOALLA",
+    "targetMuscle": "ISQUIOTIBIALES · GLÚTEO",
+    "cue": "Pelvis en puente deslizando talones lento en 3 segundos",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "wall-sit-band",
+    "variant": "wall_sit_band",
+    "title": "Wall Sit isométrico con banda sobre rodillas",
+    "variantLabel": "WALL SIT + MINI-BAND",
+    "targetMuscle": "CUÁDRICEPS · TENDÓN ROTULIANO",
+    "cue": "Mantén 60-90° empujando rodillas suave contra banda",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  }
+]

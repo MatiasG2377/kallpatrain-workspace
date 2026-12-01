@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es" data-composition-variables='[{"id": "variant", "type": "string", "label": "Variante", "default": "itb_stand"}, {"id": "title", "type": "string", "label": "Título", "default": "Estiramiento de cintilla iliotibial de pie (Cruzado lateral)"}, {"id": "variantLabel", "type": "string", "label": "Subtipo", "default": "CINTILLA ILIOTIBIAL · DE PIE"}, {"id": "targetMuscle", "type": "string", "label": "Músculo", "default": "TFL · CINTILLA · GLÚTEO MEDIO"}, {"id": "cue", "type": "string", "label": "Cue", "default": "Cruza pierna atrás, empuja cadera lateral e inclina tronco"}, {"id": "painLimit", "type": "string", "label": "Dosis", "default": "SUAVE · 30-40 s / LADO"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=720" />
+    <title>KallpaTrain — Estiramientos Terapéuticos</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg-canvas: #0a0a0c; --bg-panel: #121216; --ink: #f8fafc; --ink-muted: #9494a0;
+        --magma: #ff5a1f; --magma-soft: #ff8a60; --amber: #ffb800; --border: rgba(255, 255, 255, 0.09);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 720px; height: 720px; overflow: hidden; background: var(--bg-canvas); color: var(--ink); font-family: "Roboto", sans-serif; }
+      #root {
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        background:
+          linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          var(--bg-canvas);
+        background-size: 36px 36px;
+      }
+      .hud-top { position: absolute; top: 28px; left: 32px; right: 32px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+      .brand-row { display: flex; align-items: center; gap: 10px; }
+      .brand-dot { width: 11px; height: 11px; border-radius: 3px; background: var(--magma); }
+      .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--magma-soft); text-transform: uppercase; }
+      .exercise-title { margin-top: 6px; font-size: 27px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; color: var(--ink); max-width: 420px; }
+      .pill-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+      .badge { border-radius: 9999px; border: 1px solid rgba(255, 90, 31, 0.45); background: rgba(255, 90, 31, 0.14); padding: 6px 14px; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; color: var(--magma-soft); text-transform: uppercase; }
+      .badge-amber { border-color: rgba(255, 184, 0, 0.4); background: rgba(255, 184, 0, 0.12); color: var(--amber); }
+      .stage { position: absolute; top: 120px; left: 16px; right: 16px; bottom: 110px; display: flex; align-items: center; justify-content: center; }
+      .stage svg { width: 100%; height: 100%; }
+      .hud-bottom { position: absolute; left: 32px; right: 32px; bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+      .cue-box { display: flex; flex-direction: column; gap: 4px; max-width: 470px; }
+      .cue-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--ink-muted); text-transform: uppercase; }
+      .cue-text { font-size: 19px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+      .telemetry-box { display: flex; align-items: baseline; gap: 10px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-panel); padding: 10px 14px; flex-shrink: 0; }
+      .telemetry-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--ink-muted); text-transform: uppercase; }
+      .telemetry-val { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 700; color: var(--magma); min-width: 58px; text-align: right; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.2" data-width="720" data-height="720">
+      <div id="hud-header" class="clip hud-top" data-start="0" data-duration="3.2" data-track-index="0">
+        <div>
+          <div class="brand-row"><span class="brand-dot"></span><span class="eyebrow" data-var-text="targetMuscle" data-layout-ignore>TFL · CINTILLA · GLÚTEO MEDIO</span></div>
+          <h1 class="exercise-title" data-var-text="title">Estiramiento de cintilla iliotibial de pie</h1>
+        </div>
+        <div class="pill-stack">
+          <span class="badge" data-var-text="variantLabel" data-layout-ignore>CINTILLA ILIOTIBIAL · DE PIE</span>
+          <span class="badge badge-amber" data-var-text="painLimit" data-layout-ignore>SUAVE · 30-40 s / LADO</span>
+        </div>
+      </div>
+
+      <div id="biomechanical-stage" class="clip stage" data-start="0" data-duration="3.2" data-track-index="1">
+        <svg viewBox="0 0 688 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="378" width="600" height="8" rx="4" fill="#1C1C22" />
+          <line x1="44" y1="378" x2="644" y2="378" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+
+          <!-- Banda / Toalla o Camilla según variante -->
+          <rect id="bench-bed" x="170" y="308" width="320" height="70" rx="8" fill="#18181F" stroke="#646472" stroke-width="2" style="display:none" />
+          <path id="strap-line" d="" stroke="#FFB800" stroke-width="5" stroke-linecap="round" style="display:none" />
+
+          <!-- Pierna fondo / soporte -->
+          <path id="leg-bg-thigh" d="" fill="#2A2A35" stroke="#9494A0" stroke-width="2" stroke-linejoin="round" />
+          <path id="leg-bg-shin" d="" fill="#24242E" stroke="#9494A0" stroke-width="2" stroke-linejoin="round" />
+
+          <!-- Pierna principal -->
+          <path id="shin-path" d="" fill="#353541" stroke="#F8FAFC" stroke-width="2.2" stroke-linejoin="round" />
+          <path id="thigh-path" d="" fill="#3A3A47" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+          <path id="shoe-path" d="M -10 -16 L 14 -16 L 14 6 L -12 6 Z" fill="#23232C" stroke="#F8FAFC" stroke-width="2" />
+
+          <!-- Torso y cabeza -->
+          <path id="torso-path" d="" fill="#1F2430" stroke="#E4E4EA" stroke-width="2.4" stroke-linejoin="round" />
+          <circle id="head-dot" cx="344" cy="128" r="20" fill="#2E2E38" stroke="#E4E4EA" stroke-width="2.2" />
+
+          <!-- Zona en estiramiento (pulsando en naranja magma) -->
+          <ellipse id="stretch-hot" cx="340" cy="240" rx="28" ry="18" fill="#FF5A1F" opacity="0.35" />
+
+          <!-- Brazo articulado -->
+          <path id="ua-path" d="" fill="#33333E" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+          <path id="fa-path" d="" fill="#2B2B34" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+          <circle id="hand-dot" cx="340" cy="200" r="8" fill="#1F2430" stroke="#FF5A1F" stroke-width="2.4" />
+        </svg>
+      </div>
+
+      <div id="hud-footer" class="clip hud-bottom" data-start="0" data-duration="3.2" data-track-index="2">
+        <div class="cue-box">
+          <span class="cue-label" data-layout-ignore>Clave de ejecución</span>
+          <span class="cue-text" data-var-text="cue">Cruza pierna atrás, empuja cadera lateral e inclina tronco</span>
+        </div>
+        <div class="telemetry-box">
+          <span class="telemetry-label" data-layout-ignore>Elongación</span>
+          <span id="rom-readout" class="telemetry-val">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const vars = window.__hyperframes.getVariables();
+      const v = vars.variant || "itb_stand";
+      document.getElementById("bench-bed").style.display = v === "tfl_side" ? "block" : "none";
+      document.getElementById("strap-line").style.display = (v === "ham_supine" || v === "quad_stand") ? "block" : "none";
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function limbD(ax, ay, bx, by, wA, wB) {
+        const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1;
+        const nx = dy / len, ny = -dx / len;
+        return `M ${(ax + nx * wA).toFixed(1)} ${(ay + ny * wA).toFixed(1)} ` +
+          `L ${(bx + nx * wB).toFixed(1)} ${(by + ny * wB).toFixed(1)} ` +
+          `L ${(bx - nx * wB).toFixed(1)} ${(by - ny * wB).toFixed(1)} ` +
+          `L ${(ax - nx * wA).toFixed(1)} ${(ay - ny * wA).toFixed(1)} Z`;
+      }
+
+      const readoutEl = document.getElementById("rom-readout");
+
+      function applyPose(t) {
+        let hipX=344, hipY=248, shX=344, shY=160, kX=348, kY=310, fX=344, fY=370;
+        let bgKX=334, bgKY=310, bgFX=330, bgFY=370;
+        let eX=360, eY=204, hX=364, hY=244, hotX=344, hotY=248;
+        let headX=344, headY=124;
+
+        if (v === "itb_stand") {
+          hipX = lerp(344, 376, t); hipY = 246;
+          shX = lerp(344, 314, t); shY = 160;
+          headX = shX - lerp(0, 10, t); headY = 124;
+          kX = lerp(352, 366, t); kY = 310; fX = 360; fY = 370;
+          bgKX = 324; bgKY = 310; bgFX = 316; bgFY = 370;
+          eX = shX + lerp(24, -18, t); eY = lerp(164, 108, t);
+          hX = shX + lerp(36, -54, t); hY = lerp(176, 86, t);
+          hotX = hipX - 4; hotY = hipY + 34;
+        } else if (v === "tfl_side") {
+          hipX = 340; hipY = 294; shX = 224; shY = 292;
+          headX = 186; headY = 286;
+          bgKX = 398; bgKY = 278; bgFX = 342; bgFY = 304;
+          const legAng = lerp(0.05, 0.58, t);
+          kX = hipX + Math.cos(legAng) * 76; kY = hipY + Math.sin(legAng) * 76;
+          fX = kX + Math.cos(legAng + 0.1) * 72; fY = kY + Math.sin(legAng + 0.1) * 72;
+          eX = 224; eY = 258; hX = 248; hY = 294;
+          hotX = hipX + 18; hotY = hipY + 12;
+        } else if (v === "quad_stand") {
+          hipX = 336; hipY = 246; shX = 336; shY = 158; headX = 338; headY = 122;
+          bgKX = 342; bgKY = 310; bgFX = 342; bgFY = 370;
+          kX = 330; kY = 314;
+          const heelAng = lerp(1.5, 2.75, t);
+          fX = kX + Math.cos(heelAng) * 60; fY = kY + Math.sin(heelAng) * 60;
+          eX = lerp(318, 304, t); eY = lerp(218, 232, t);
+          hX = fX; hY = fY;
+          document.getElementById("strap-line").setAttribute("d", `M ${eX} ${eY} L ${hX.toFixed(1)} ${hY.toFixed(1)}`);
+          hotX = lerp(hipX, kX, 0.5) - 4; hotY = lerp(hipY, kY, 0.5);
+        } else if (v === "ham_supine") {
+          hipX = 332; hipY = 344; shX = 204; shY = 340; headX = 164; headY = 334;
+          bgKX = 412; bgKY = 314; bgFX = 466; bgFY = 368;
+          const ang = lerp(-0.55, -1.48, t);
+          kX = hipX + Math.cos(ang) * 74; kY = hipY + Math.sin(ang) * 74;
+          fX = kX + Math.cos(ang) * 70; fY = kY + Math.sin(ang) * 70;
+          eX = 246; eY = 320; hX = 286; hY = 278;
+          document.getElementById("strap-line").setAttribute("d", `M ${hX} ${hY} L ${fX.toFixed(1)} ${fY.toFixed(1)}`);
+          hotX = lerp(hipX, kX, 0.45) + 8; hotY = lerp(hipY, kY, 0.45) + 8;
+        } else if (v === "shin_stand") {
+          hipX = 338; hipY = 250; shX = 342; shY = 162; headX = 346; headY = 126;
+          bgKX = 358; bgKY = 310; bgFX = 358; bgFY = 370;
+          kX = lerp(322, 312, t); kY = lerp(312, 326, t);
+          fX = lerp(296, 276, t); fY = 368;
+          eX = 342; eY = 212; hX = 350; hY = 256;
+          hotX = lerp(kX, fX, 0.5) + 6; hotY = lerp(kY, fY, 0.5);
+        } else if (v === "adductor") {
+          hipX = 344; hipY = 326; shX = 344; shY = 224; headX = 344; headY = 186;
+          const spread = lerp(64, 118, t);
+          kX = 344 - spread; kY = lerp(304, 344, t); fX = 344 - 24; fY = 362;
+          bgKX = 344 + spread; bgKY = lerp(304, 344, t); bgFX = 344 + 24; bgFY = 362;
+          eX = 326; eY = 278; hX = 336; hY = 336;
+          hotX = 344; hotY = 336;
+        } else if (v === "lumbar_twist") {
+          hipX = 354; hipY = 344; shX = 224; shY = 340; headX = 184; headY = 334;
+          bgKX = 426; bgKY = 346; bgFX = 492; bgFY = 352;
+          kX = lerp(374, 368, t); kY = lerp(274, 320, t);
+          fX = lerp(418, 412, t); fY = lerp(294, 356, t);
+          eX = 248; eY = 326; hX = lerp(294, 344, t); hY = lerp(314, 306, t);
+          hotX = lerp(hipX, shX, 0.45); hotY = 338;
+        } else if (v === "childs_pose") {
+          fX = 186; fY = 364; kX = 266; kY = 356;
+          hipX = lerp(236, 206, t); hipY = lerp(290, 326, t);
+          shX = lerp(338, 376, t); shY = lerp(276, 336, t);
+          headX = shX + 18; headY = shY + 18;
+          eX = lerp(396, 444, t); eY = lerp(318, 354, t);
+          hX = lerp(448, 512, t); hY = lerp(356, 362, t);
+          hotX = lerp(hipX, shX, 0.55); hotY = lerp(hipY, shY, 0.55) - 6;
+        } else if (v === "cross_shoulder") {
+          hipX = 344; hipY = 266; shX = 344; shY = 176; headX = 344; headY = 138;
+          kX = 344; kY = 320; fX = 344; fY = 370;
+          eX = lerp(372, 314, t); eY = 190;
+          hX = lerp(392, 276, t); hY = 188;
+          hotX = 366; hotY = 180;
+        } else if (v === "neck_trap") {
+          hipX = 344; hipY = 266; shX = 344; shY = 176;
+          headX = lerp(344, 314, t); headY = lerp(138, 146, t);
+          kX = 344; kY = 320; fX = 344; fY = 370;
+          eX = 318; eY = 148; hX = headX + 8; hY = headY - 12;
+          hotX = 358; hotY = 164;
+        } else if (v === "tricep_oh") {
+          hipX = 344; hipY = 266; shX = 344; shY = 176; headX = 344; headY = 138;
+          kX = 344; kY = 320; fX = 344; fY = 370;
+          eX = lerp(360, 348, t); eY = lerp(120, 96, t);
+          hX = lerp(352, 336, t); hY = lerp(150, 142, t);
+          hotX = lerp(shX, eX, 0.5); hotY = lerp(shY, eY, 0.5);
+        } else {
+          // forearm_wrist
+          hipX = 316; hipY = 266; shX = 316; shY = 176; headX = 320; headY = 138;
+          kX = 316; kY = 320; fX = 316; fY = 370;
+          eX = 368; eY = 186; hX = 432; hY = lerp(180, 198, t);
+          hotX = lerp(eX, hX, 0.55); hotY = lerp(eY, hY, 0.55);
+        }
+
+        document.getElementById("leg-bg-thigh").setAttribute("d", limbD(hipX, hipY, bgKX, bgKY, 16, 12));
+        document.getElementById("leg-bg-shin").setAttribute("d", limbD(bgKX, bgKY, bgFX, bgFY, 12, 8));
+        document.getElementById("thigh-path").setAttribute("d", limbD(hipX, hipY, kX, kY, 18, 14));
+        document.getElementById("shin-path").setAttribute("d", limbD(kX, kY, fX, fY, 13, 9));
+        document.getElementById("shoe-path").setAttribute("transform", `translate(${fX.toFixed(1)}, ${fY.toFixed(1)})`);
+        document.getElementById("torso-path").setAttribute("d", limbD(hipX, hipY, shX, shY, 20, 22));
+        document.getElementById("head-dot").setAttribute("cx", headX.toFixed(1));
+        document.getElementById("head-dot").setAttribute("cy", headY.toFixed(1));
+        document.getElementById("ua-path").setAttribute("d", limbD(shX, shY, eX, eY, 11, 9));
+        document.getElementById("fa-path").setAttribute("d", limbD(eX, eY, hX, hY, 9, 7));
+        document.getElementById("hand-dot").setAttribute("cx", hX.toFixed(1));
+        document.getElementById("hand-dot").setAttribute("cy", hY.toFixed(1));
+        document.getElementById("stretch-hot").setAttribute("cx", hotX.toFixed(1));
+        document.getElementById("stretch-hot").setAttribute("cy", hotY.toFixed(1));
+        document.getElementById("stretch-hot").setAttribute("opacity", (0.25 + t * 0.65).toFixed(2));
+        readoutEl.textContent = `${Math.round(t * 100)}%`;
+      }
+
+      const state = { progress: 0 };
+      applyPose(0);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(state, { progress: 0 }, { progress: 1, duration: 1.45, ease: "sine.inOut", onUpdate: () => applyPose(state.progress) }, 0.15)
+        .to(state, { progress: 0, duration: 1.35, ease: "sine.inOut", onUpdate: () => applyPose(state.progress) }, 1.75);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

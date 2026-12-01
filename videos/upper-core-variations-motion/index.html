@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es" data-composition-variables='[{"id": "variant", "type": "string", "label": "Variante", "default": "sa_band_curl"}, {"id": "title", "type": "string", "label": "Título", "default": "Curl unilateral con banda"}, {"id": "variantLabel", "type": "string", "label": "Subtipo", "default": "UNILATERAL CON BANDA"}, {"id": "targetMuscle", "type": "string", "label": "Músculo", "default": "BÍCEPS BRAQUIAL"}, {"id": "cue", "type": "string", "label": "Cue", "default": "Codo fijo al costado graduando tensión bajo pie"}, {"id": "painLimit", "type": "string", "label": "Nivel", "default": "NIVEL · PRINCIPIANTE"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=720" />
+    <title>KallpaTrain — Variaciones Torso y Core</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg-canvas: #0a0a0c; --bg-panel: #121216; --ink: #f8fafc; --ink-muted: #9494a0;
+        --magma: #ff5a1f; --magma-soft: #ff8a60; --amber: #ffb800; --border: rgba(255, 255, 255, 0.09);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 720px; height: 720px; overflow: hidden; background: var(--bg-canvas); color: var(--ink); font-family: "Roboto", sans-serif; }
+      #root {
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        background:
+          linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          var(--bg-canvas);
+        background-size: 36px 36px;
+      }
+      .hud-top { position: absolute; top: 28px; left: 32px; right: 32px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+      .brand-row { display: flex; align-items: center; gap: 10px; }
+      .brand-dot { width: 11px; height: 11px; border-radius: 3px; background: var(--magma); }
+      .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--magma-soft); text-transform: uppercase; }
+      .exercise-title { margin-top: 6px; font-size: 27px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; color: var(--ink); max-width: 420px; }
+      .pill-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+      .badge { border-radius: 9999px; border: 1px solid rgba(255, 90, 31, 0.45); background: rgba(255, 90, 31, 0.14); padding: 6px 14px; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; color: var(--magma-soft); text-transform: uppercase; }
+      .badge-amber { border-color: rgba(255, 184, 0, 0.4); background: rgba(255, 184, 0, 0.12); color: var(--amber); }
+      .stage { position: absolute; top: 120px; left: 16px; right: 16px; bottom: 110px; display: flex; align-items: center; justify-content: center; }
+      .stage svg { width: 100%; height: 100%; }
+      .hud-bottom { position: absolute; left: 32px; right: 32px; bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+      .cue-box { display: flex; flex-direction: column; gap: 4px; max-width: 470px; }
+      .cue-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--ink-muted); text-transform: uppercase; }
+      .cue-text { font-size: 19px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+      .telemetry-box { display: flex; align-items: baseline; gap: 10px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-panel); padding: 10px 14px; flex-shrink: 0; }
+      .telemetry-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--ink-muted); text-transform: uppercase; }
+      .telemetry-val { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 700; color: var(--magma); min-width: 58px; text-align: right; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.2" data-width="720" data-height="720">
+      <div id="hud-header" class="clip hud-top" data-start="0" data-duration="3.2" data-track-index="0">
+        <div>
+          <div class="brand-row"><span class="brand-dot"></span><span class="eyebrow" data-var-text="targetMuscle" data-layout-ignore>BÍCEPS BRAQUIAL</span></div>
+          <h1 class="exercise-title" data-var-text="title">Variaciones Torso y Core</h1>
+        </div>
+        <div class="pill-stack">
+          <span class="badge" data-var-text="variantLabel" data-layout-ignore>UNILATERAL CON BANDA</span>
+          <span class="badge badge-amber" data-var-text="painLimit" data-layout-ignore>NIVEL · PRINCIPIANTE</span>
+        </div>
+      </div>
+
+      <div id="biomechanical-stage" class="clip stage" data-start="0" data-duration="3.2" data-track-index="1">
+        <svg viewBox="0 0 688 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="378" width="600" height="8" rx="4" fill="#1C1C22" />
+          <line x1="44" y1="378" x2="644" y2="378" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+
+          <g id="anchor-post" style="display:none">
+            <rect x="92" y="96" width="16" height="282" rx="5" fill="#18181F" stroke="#646472" stroke-width="2" />
+            <circle id="anchor-ring" cx="108" cy="180" r="7" fill="#FFB800" />
+          </g>
+          <rect id="bench-box" x="150" y="294" width="104" height="84" rx="8" fill="#18181F" stroke="#646472" stroke-width="2" style="display:none" />
+          <path id="band-path" d="" stroke="#FFB800" stroke-width="6.5" stroke-linecap="round" fill="none" style="display:none" />
+
+          <path id="shin-path" d="" fill="#353541" stroke="#F8FAFC" stroke-width="2.2" stroke-linejoin="round" />
+          <path id="thigh-path" d="" fill="#3A3A47" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+          <path id="shoe-path" d="M -10 -16 L 14 -16 L 14 6 L -12 6 Z" fill="#23232C" stroke="#F8FAFC" stroke-width="2" />
+          <path id="torso-path" d="" fill="#1F2430" stroke="#E4E4EA" stroke-width="2.4" stroke-linejoin="round" />
+          <circle id="head-dot" cx="344" cy="128" r="20" fill="#2E2E38" stroke="#E4E4EA" stroke-width="2.2" />
+          <ellipse id="muscle-hot" cx="344" cy="200" rx="22" ry="15" fill="#FF5A1F" opacity="0.35" />
+          <path id="ua-path" d="" fill="#33333E" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+          <path id="fa-path" d="" fill="#2B2B34" stroke="#F8FAFC" stroke-width="2.3" stroke-linejoin="round" />
+          <circle id="hand-dot" cx="350" cy="220" r="8" fill="#1F2430" stroke="#FF5A1F" stroke-width="2.4" />
+        </svg>
+      </div>
+
+      <div id="hud-footer" class="clip hud-bottom" data-start="0" data-duration="3.2" data-track-index="2">
+        <div class="cue-box">
+          <span class="cue-label" data-layout-ignore>Clave de ejecución</span>
+          <span class="cue-text" data-var-text="cue">Codo fijo al costado graduando tensión bajo pie</span>
+        </div>
+        <div class="telemetry-box">
+          <span class="telemetry-label" data-layout-ignore>Recorrido</span>
+          <span id="rom-readout" class="telemetry-val">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const vars = window.__hyperframes.getVariables();
+      const v = vars.variant || "sa_band_curl";
+      const hasAnchor = v === "towel_row" || v === "stand_row" || v === "pullover_band" || v === "int_rot";
+      const hasBand = hasAnchor || v === "sa_band_curl" || v === "oh_tri_band" || v === "band_lat" || v === "band_front";
+      document.getElementById("anchor-post").style.display = hasAnchor ? "block" : "none";
+      document.getElementById("bench-box").style.display = v === "pike_elev" ? "block" : "none";
+      document.getElementById("band-path").style.display = hasBand ? "block" : "none";
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function limbD(ax, ay, bx, by, wA, wB) {
+        const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1;
+        const nx = dy / len, ny = -dx / len;
+        return `M ${(ax + nx * wA).toFixed(1)} ${(ay + ny * wA).toFixed(1)} ` +
+          `L ${(bx + nx * wB).toFixed(1)} ${(by + ny * wB).toFixed(1)} ` +
+          `L ${(bx - nx * wB).toFixed(1)} ${(by - ny * wB).toFixed(1)} ` +
+          `L ${(ax - nx * wA).toFixed(1)} ${(ay - ny * wA).toFixed(1)} Z`;
+      }
+
+      const readoutEl = document.getElementById("rom-readout");
+
+      function applyPose(t) {
+        const effT = (v === "towel_row" || v === "side_plank_k") ? (0.72 + Math.sin(t * Math.PI) * 0.22) : t;
+        let hipX=326, hipY=252, shX=328, shY=166, headX=332, headY=130, kX=332, kY=312, fX=328, fY=370;
+        let eX=330, eY=224, hX=364, hY=224, hotX=332, hotY=196;
+
+        if (v === "sa_band_curl" || v === "alt_db_curl" || v === "bb_curl") {
+          eX = 330; eY = 228;
+          const ang = lerp(1.42, -1.02, effT);
+          hX = eX + Math.cos(ang) * 60; hY = eY + Math.sin(ang) * 60;
+          if (hasBand) document.getElementById("band-path").setAttribute("d", `M ${fX} ${fY} L ${hX.toFixed(1)} ${hY.toFixed(1)}`);
+          hotX = 340; hotY = 196;
+        } else if (v === "oh_tri_band") {
+          eX = 324; eY = 108;
+          const ang = lerp(2.1, -1.55, effT);
+          hX = eX + Math.cos(ang) * 56; hY = eY + Math.sin(ang) * 56;
+          document.getElementById("band-path").setAttribute("d", `M ${fX} ${fY} L ${hX.toFixed(1)} ${hY.toFixed(1)}`);
+          hotX = 320; hotY = 138;
+        } else if (v === "bw_tri" || v === "shoulder_taps" || v === "climbers") {
+          fX = 160; fY = 368; kX = v === "climbers" ? lerp(250, 396, effT) : 250; kY = v === "climbers" ? lerp(346, 286, effT) : 344;
+          hipX = 336; hipY = 312; shX = 468; shY = v === "bw_tri" ? lerp(322, 244, effT) : 254;
+          headX = shX + 34; headY = shY + 6;
+          eX = v === "bw_tri" ? lerp(488, 496, effT) : 482; eY = v === "bw_tri" ? 364 : (v === "shoulder_taps" ? lerp(310, 260, effT) : 310);
+          hX = v === "shoulder_taps" ? lerp(486, 466, effT) : 512; hY = v === "shoulder_taps" ? lerp(366, 256, effT) : 366;
+          hotX = v === "bw_tri" ? (shX + eX) * 0.5 : (hipX + shX) * 0.5; hotY = v === "bw_tri" ? (shY + eY) * 0.5 : 300;
+        } else if (v === "towel_row" || v === "stand_row" || v === "pullover_band" || v === "int_rot") {
+          const anchY = v === "pullover_band" ? 104 : 186;
+          document.getElementById("anchor-ring").setAttribute("cy", anchY);
+          shX = v === "towel_row" ? 366 : 344; hipX = v === "towel_row" ? 344 : 344;
+          if (v === "pullover_band") {
+            const ang = lerp(-0.6, 1.15, effT);
+            eX = shX - Math.cos(ang) * 58; eY = shY + Math.sin(ang) * 58;
+            hX = shX - Math.cos(ang) * 112; hY = shY + Math.sin(ang) * 112;
+          } else {
+            eX = lerp(296, 366, effT); eY = lerp(186, 206, effT);
+            hX = lerp(240, 326, effT); hY = 186;
+          }
+          document.getElementById("band-path").setAttribute("d", `M 108 ${anchY} L ${hX.toFixed(1)} ${hY.toFixed(1)}`);
+          hotX = shX - 12; hotY = shY + 14;
+        } else if (v === "superman") {
+          hipX = 326; hipY = 346; shX = 436; shY = lerp(346, 306, effT); headX = shX + 34; headY = shY - 6;
+          kX = 248; kY = lerp(352, 328, effT); fX = 176; fY = lerp(358, 312, effT);
+          eX = shX + 34; eY = lerp(346, 290, effT); hX = eX + 34; hY = lerp(346, 278, effT);
+          hotX = lerp(hipX, shX, 0.5); hotY = lerp(hipY, shY, 0.5);
+        } else if (v === "band_lat" || v === "band_front") {
+          const ang = lerp(1.5, 0.05, effT);
+          eX = shX + Math.cos(ang) * 56; eY = shY + Math.sin(ang) * 56;
+          hX = eX + Math.cos(ang) * 52; hY = eY + Math.sin(ang) * 52;
+          document.getElementById("band-path").setAttribute("d", `M ${fX} ${fY} L ${hX.toFixed(1)} ${hY.toFixed(1)}`);
+          hotX = shX + 12; hotY = shY;
+        } else if (v === "pike_elev") {
+          fX = 200; fY = 290; kX = 256; kY = 210; hipX = 316; hipY = 124;
+          shX = lerp(420, 444, effT); shY = lerp(236, 312, effT); headX = shX + 26; headY = shY + 18;
+          eX = lerp(438, 396, effT); eY = lerp(300, 322, effT); hX = 456; hY = 366;
+          hotX = shX; hotY = shY;
+        } else if (v === "side_plank_k") {
+          fX = 186; fY = 364; kX = 246; kY = 364;
+          hipX = lerp(326, 332, effT); hipY = lerp(310, 290, effT);
+          shX = 436; shY = 248; headX = 468; headY = 232;
+          eX = 436; eY = 364; hX = 492; hY = 364;
+          hotX = lerp(hipX, shX, 0.45); hotY = lerp(hipY, shY, 0.45);
+        } else {
+          // russian_twist
+          hipX = 326; hipY = 342; shX = lerp(266, 286, effT); shY = 256; headX = shX - 10; headY = shY - 32;
+          kX = 408; kY = 298; fX = 460; fY = 344;
+          eX = shX + 28; eY = shY + 34; hX = shX + lerp(58, 22, effT); hY = shY + 38;
+          hotX = lerp(hipX, shX, 0.5); hotY = lerp(hipY, shY, 0.5);
+        }
+
+        document.getElementById("shin-path").setAttribute("d", limbD(kX, kY, fX, fY, 13, 9));
+        document.getElementById("thigh-path").setAttribute("d", limbD(hipX, hipY, kX, kY, 18, 14));
+        document.getElementById("shoe-path").setAttribute("transform", `translate(${fX.toFixed(1)}, ${fY.toFixed(1)})`);
+        document.getElementById("torso-path").setAttribute("d", limbD(hipX, hipY, shX, shY, 20, 22));
+        document.getElementById("head-dot").setAttribute("cx", headX.toFixed(1));
+        document.getElementById("head-dot").setAttribute("cy", headY.toFixed(1));
+        document.getElementById("ua-path").setAttribute("d", limbD(shX, shY, eX, eY, 11, 9));
+        document.getElementById("fa-path").setAttribute("d", limbD(eX, eY, hX, hY, 9, 7));
+        document.getElementById("hand-dot").setAttribute("cx", hX.toFixed(1));
+        document.getElementById("hand-dot").setAttribute("cy", hY.toFixed(1));
+        document.getElementById("muscle-hot").setAttribute("cx", hotX.toFixed(1));
+        document.getElementById("muscle-hot").setAttribute("cy", hotY.toFixed(1));
+        document.getElementById("muscle-hot").setAttribute("opacity", (0.24 + effT * 0.66).toFixed(2));
+        readoutEl.textContent = `${Math.round(effT * 100)}%`;
+      }
+
+      const state = { progress: 0 };
+      applyPose(0);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(state, { progress: 0 }, { progress: 1, duration: 1.25, ease: "power2.out", onUpdate: () => applyPose(state.progress) }, 0.15)
+        .to(state, { progress: 0, duration: 1.35, ease: "power2.inOut", onUpdate: () => applyPose(state.progress) }, 1.7);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,155 @@
+[
+  {
+    "name": "alternating-dumbbell-curl",
+    "variant": "alt_db_curl",
+    "title": "Curl alternado de bíceps con mancuernas",
+    "variantLabel": "ALTERNADO SUPINO",
+    "targetMuscle": "BÍCEPS BRAQUIAL",
+    "cue": "Alterna brazos rotando palma arriba sin balancear torso",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "backpack-barbell-biceps-curl",
+    "variant": "bb_curl",
+    "title": "Curl de bíceps con barra o mochila a dos manos",
+    "variantLabel": "BARRA / MOCHILA BILATERAL",
+    "targetMuscle": "BÍCEPS · BRAQUIORRADIAL",
+    "cue": "Agarre supino con codos pegados y abdomen firme",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "band-front-raise",
+    "variant": "band_front",
+    "title": "Elevaciones frontales con banda o mancuernas",
+    "variantLabel": "FRONTALES BANDA/MANC.",
+    "targetMuscle": "DELTOIDES ANTERIOR",
+    "cue": "Sube al frente hasta altura de ojos sin balanceo lumbar",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "band-internal-rotation",
+    "variant": "int_rot",
+    "title": "Rotación interna de hombro con banda elástica (Manguito)",
+    "variantLabel": "MANGUITO ROTADOR INTERNO",
+    "targetMuscle": "SUBESCAPULAR · MANGUITO",
+    "cue": "Codo a 90° sobre toalla rotando antebrazo hacia adentro",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "band-lateral-raise",
+    "variant": "band_lat",
+    "title": "Elevaciones laterales de hombro con banda elástica",
+    "variantLabel": "LATERALES CON BANDA",
+    "targetMuscle": "DELTOIDES LATERAL",
+    "cue": "Eleva a ~30° en plano escapular con cuello relajado",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "band-overhead-tricep-extension",
+    "variant": "oh_tri_band",
+    "title": "Extensión de tríceps sobre cabeza con banda elástica",
+    "variantLabel": "SOBRE CABEZA + BANDA",
+    "targetMuscle": "TRÍCEPS CABEZA LARGA",
+    "cue": "Brazos junto a orejas extendiendo hacia el techo",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "band-pullover-lat",
+    "variant": "pullover_band",
+    "title": "Pullover dorsal de pie con banda anclada arriba",
+    "variantLabel": "ANCLAJE ALTO RECTO",
+    "targetMuscle": "DORSAL ANCHO · CORE",
+    "cue": "Brazos casi rectos bajando manos en arco al muslo",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "bodyweight-tricep-extension",
+    "variant": "bw_tri",
+    "title": "Extensión de tríceps corporal en pared o suelo (Sin equipo)",
+    "variantLabel": "CORP. PARED / SUELO",
+    "targetMuscle": "TRÍCEPS BRAQUIAL · CORE",
+    "cue": "Plancha recta empujando palmas hasta extender codos",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "mountain-climbers-controlled",
+    "variant": "climbers",
+    "title": "Mountain Climbers controlados (Core dinámico y cardio)",
+    "variantLabel": "CORE DINÁMICO CONTROLADO",
+    "targetMuscle": "TRANSVERSO · FLEXORES CADERA",
+    "cue": "Alterna rodillas al pecho sin subir ni oscilar glúteos",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "pike-pushup-elevated",
+    "variant": "pike_elev",
+    "title": "Pike Push-up pies elevados (Hombro avanzado sin equipo)",
+    "variantLabel": "PIES ELEVADOS · PICA",
+    "targetMuscle": "DELTOIDES ANT. · TRÍCEPS",
+    "cue": "Torso casi vertical bajando cabeza en triángulo",
+    "painLimit": "NIVEL · AVANZADO"
+  },
+  {
+    "name": "plank-shoulder-taps",
+    "variant": "shoulder_taps",
+    "title": "Plancha con toque de hombros (Antirotación sin equipo)",
+    "variantLabel": "TOQUE HOMBROS ANTIROT.",
+    "targetMuscle": "TRANSVERSO · OBLICUOS",
+    "cue": "Toca hombro opuesto lento manteniendo caderas quietas",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "russian-twist-home",
+    "variant": "russian_twist",
+    "title": "Giros rusos controlados (Sin equipo / Mancuerna / Balón)",
+    "variantLabel": "GIROS RUSOS CONTROLADOS",
+    "targetMuscle": "OBLICUOS · RECTO ABD.",
+    "cue": "Gira torso desde costillas con columna larga y controlada",
+    "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "side-plank-knee",
+    "variant": "side_plank_k",
+    "title": "Plancha lateral sobre rodillas (Side Plank Regresión)",
+    "variantLabel": "SOBRE RODILLAS · NIVEL 1",
+    "targetMuscle": "OBLICUOS · GLÚTEO MEDIO",
+    "cue": "Línea recta de rodillas a hombro sin hundir cintura",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "single-arm-band-biceps-curl",
+    "variant": "sa_band_curl",
+    "title": "Curl de bíceps unilateral con banda elástica",
+    "variantLabel": "UNILATERAL CON BANDA",
+    "targetMuscle": "BÍCEPS BRAQUIAL",
+    "cue": "Codo fijo al costado graduando tensión bajo pie",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "standing-band-row",
+    "variant": "stand_row",
+    "title": "Remo de pie con banda elástica anclada",
+    "variantLabel": "DE PIE ANCLADA",
+    "targetMuscle": "DORSAL ANCHO · ROMBOIDES",
+    "cue": "Codos atrás pegados al cuerpo apretando escápulas 1 s",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "superman-back-extension",
+    "variant": "superman",
+    "title": "Superman / Extensión lumbar y dorsal en suelo (Sin equipo)",
+    "variantLabel": "SUELO SIN EQUIPO",
+    "targetMuscle": "ERECTORES · DORSAL · GLÚTEO",
+    "cue": "Alarga pecho y brazos en W/Y sin comprimir cuello",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
+    "name": "towel-isometric-row-door",
+    "variant": "towel_row",
+    "title": "Remo isométrico con toalla en marco o poste (Sin equipo)",
+    "variantLabel": "ISOMÉTRICO SIN EQUIPO",
+    "targetMuscle": "DORSAL ANCHO · ROMBOIDES",
+    "cue": "Tira de toalla rodeando pilar juntando escápulas 20-30 s",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  }
+]

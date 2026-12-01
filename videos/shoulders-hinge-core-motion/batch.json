@@ -9,6 +9,15 @@
     "painLimit": "NIVEL · PRINCIPIANTE"
   },
   {
+    "name": "band-pallof-press",
+    "variant": "pallof",
+    "title": "Pallof Press antirotación con banda",
+    "variantLabel": "BANDA · ANTIROTACIÓN",
+    "targetMuscle": "OBLICUOS · TRANSVERSO",
+    "cue": "Extiende al frente resistiendo que la banda gire tu torso",
+    "painLimit": "NIVEL · PRINCIPIANTE"
+  },
+  {
     "name": "banded-good-morning",
     "variant": "good_morn",
     "title": "Buenos días con banda elástica",
@@ -88,5 +97,14 @@
     "targetMuscle": "DELTOIDES ANT. · TRÍCEPS",
     "cue": "Cadera alta en V; baja cabeza al frente en triángulo",
     "painLimit": "NIVEL · INTERMEDIO"
+  },
+  {
+    "name": "side-plank-hold",
+    "variant": "side_plank",
+    "title": "Plancha lateral (Side Plank)",
+    "variantLabel": "ISOMETRÍA LATERAL",
+    "targetMuscle": "OBLICUOS · GLÚTEO MEDIO",
+    "cue": "Alinea hombro, cadera y tobillo empujando el suelo",
+    "painLimit": "NIVEL · PRINCIPIANTE"
   }
 ]

@@ -1,0 +1,110 @@
+[
+  {
+    "name": "adductor-butterfly-frog-stretch",
+    "variant": "adductor",
+    "title": "Estiramiento de aductores (Mariposa / Rana controlada)",
+    "variantLabel": "ADUCTORES · MARIPOSA / RANA",
+    "targetMuscle": "ADUCTORES · CADERA INTERNA",
+    "cue": "Plantas juntas y rodillas caen sin rebotes con espalda recta",
+    "painLimit": "SUAVE · 30-40 s / LADO"
+  },
+  {
+    "name": "childs-pose-lat-reach",
+    "variant": "childs_pose",
+    "title": "Posición del niño con alcance lateral (Lumbar y dorsal)",
+    "variantLabel": "CHILD'S POSE ALCANCE DIAGONAL",
+    "targetMuscle": "LUMBAR · DORSAL ANCHO",
+    "cue": "Glúteos a talones caminando manos en diagonal lateral",
+    "painLimit": "SUAVE · 30-40 s / LADO"
+  },
+  {
+    "name": "cross-body-posterior-shoulder-stretch",
+    "variant": "cross_shoulder",
+    "title": "Estiramiento posterior de hombro (Cruzado al pecho)",
+    "variantLabel": "HOMBRO POSTERIOR CRUZADO",
+    "targetMuscle": "DELTOIDES POST. · CÁPSULA",
+    "cue": "Cruza brazo frente al pecho con hombro bajo lejos de oreja",
+    "painLimit": "SUAVE · 30-40 s / LADO"
+  },
+  {
+    "name": "forearm-wrist-flexor-extensor-stretch",
+    "variant": "forearm_wrist",
+    "title": "Estiramiento de antebrazo (Flexores y extensores de muñeca)",
+    "variantLabel": "ANTEBRAZO FLEXORES / EXTENSORES",
+    "targetMuscle": "FLEXORES · EXTENSORES MUÑECA",
+    "cue": "Codo extendido traccionando palma arriba y luego dorso abajo",
+    "painLimit": "SUAVE · 30-40 s / LADO"
+  },
+  {
+    "name": "itb-standing-stretch",
+    "variant": "itb_stand",
+    "title": "Estiramiento de cintilla iliotibial de pie (Cruzado lateral)",
+    "variantLabel": "CINTILLA ILIOTIBIAL · DE PIE",
+    "targetMuscle": "TFL · CINTILLA · GLÚTEO MEDIO",
+    "cue": "Cruza pierna atrás, empuja cadera lateral e inclina tronco",
+    "painLimit": "SUAVE · 30-40 s / LADO"
+  },
+  {
+    "name": "shin-anterior-tibialis-stretch",
+    "variant": "shin_stand",
+    "title": "Estiramiento de tibial anterior y empeine (Periostitis)",
+    "variantLabel": "TIBIAL ANTERIOR · PERIOSTITIS",
+    "targetMuscle": "TIBIAL ANTERIOR · EMPEINE",
+    "cue": "Apoya empeine suave atrás y presiona leve hacia abajo",
+    "painLimit": "SUAVE · 30-40 s / LADO"
+  },
+  {
+    "name": "standing-quad-stretch",
+    "variant": "quad_stand",
+    "title": "Estiramiento de cuádriceps controlado (Pelvis neutra)",
+    "variantLabel": "CUÁDRICEPS · PELVIS NEUTRA",
+    "targetMuscle": "CUÁDRICEPS · RECTO FEMORAL",
+    "cue": "Rodillas juntas llevando talón al glúteo y pelvis neutra",
+    "painLimit": "SUAVE · 30-40 s / LADO"
+  },
+  {
+    "name": "supine-hamstring-band-stretch",
+    "variant": "ham_supine",
+    "title": "Estiramiento de isquiotibiales tumbado con banda o toalla",
+    "variantLabel": "ISQUIOS CON BANDA / TOALLA",
+    "targetMuscle": "ISQUIOTIBIALES · LUMBAR SEGURA",
+    "cue": "Lumbar pegada al suelo elevando pierna con banda o toalla",
+    "painLimit": "SUAVE · 30-40 s / LADO"
+  },
+  {
+    "name": "supine-lumbar-twist-stretch",
+    "variant": "lumbar_twist",
+    "title": "Torsión espinal supina y rodillas al pecho (Lumbar)",
+    "variantLabel": "TORSIÓN LUMBAR DESCOMPRESIVA",
+    "targetMuscle": "ERECTORES · GLÚTEO · OBLICUOS",
+    "cue": "Cruza rodilla suavemente manteniendo ambos hombros en suelo",
+    "painLimit": "SUAVE · 30-40 s / LADO"
+  },
+  {
+    "name": "tfl-side-lying-stretch",
+    "variant": "tfl_side",
+    "title": "Estiramiento de TFL y cintilla tumbado de lado",
+    "variantLabel": "CINTILLA Y TFL · EN BORDE",
+    "targetMuscle": "TFL · CINTILLA ILIOTIBIAL",
+    "cue": "Tumbado de lado; deja caer pie atrás sin arquear lumbar",
+    "painLimit": "SUAVE · 30-40 s / LADO"
+  },
+  {
+    "name": "tricep-lat-overhead-stretch",
+    "variant": "tricep_oh",
+    "title": "Estiramiento de tríceps y dorsal sobre la cabeza",
+    "variantLabel": "TRÍCEPS Y DORSAL ARRIBA",
+    "targetMuscle": "TRÍCEPS CABEZA LARGA · DORSAL",
+    "cue": "Codo tras cabeza empujando suave con abdomen firme",
+    "painLimit": "SUAVE · 30-40 s / LADO"
+  },
+  {
+    "name": "upper-trap-levator-neck-stretch",
+    "variant": "neck_trap",
+    "title": "Estiramiento de trapecio superior y cervical",
+    "variantLabel": "TRAPECIO SUPERIOR Y CUELLO",
+    "targetMuscle": "TRAPECIO SUP. · CERVICAL",
+    "cue": "Brazo atrás fijando hombro e inclinación cervical muy suave",
+    "painLimit": "SUAVE · 30-40 s / LADO"
+  }
+]
