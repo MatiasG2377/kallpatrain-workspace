@@ -13,19 +13,20 @@
 - [x] **App móvil (`Hoy`, `Plan`, `Mapa`, `Perfil`, `WorkoutSessionScreen`)**: reproductor paso a paso, encuadre `.webp`, háptica, `Semantics`, touch targets `≥ 44–48dp`, sin overflows hasta `320px`.
 - [x] **QA automatizado**: `pytest` (`45 passed`), `flutter analyze` (`No issues found!`), `flutter test` (`15 passed`), `backoffice` (`vite build` OK).
 
+- [x] **Explorador libre de ejercicios en Móvil (`ExerciseLibraryScreen`)**: buscador y filtros por músculo, categoría, impacto y rehabilitación para consultar los 310 ejercicios y sus `.webp` desde `Mi Plan IA`.
+- [x] **Histórico de cargas previas en el Reproductor**: `WorkoutSessionScreen` muestra `"Última marca: X kg × Y reps"` desde `item.setLogs`.
+- [x] **Dockerfile / Producción Backend (`backend/Dockerfile`)**: incluye `alembic.ini`, `alembic/` y `media/` con ejecución automática de `alembic upgrade head`.
+- [x] **CI/CD en GitHub Actions (`.github/workflows/ci.yml`)**: pipeline automático para `backoffice` (`npm run build`), `app` (`flutter analyze && flutter test`) y `backend` (`pytest -q`).
+
 ---
 
 ## Plan Maestro de Lo Que Falta (Priorizado)
 
 ### P1 — Experiencia Completa de Producto
-- [ ] **Explorador libre de ejercicios en Móvil (`BibliotecaScreen`)**: buscador y filtros por músculo, equipo, impacto y lesión para consultar los 310 ejercicios y sus `.webp` fuera del plan semanal.
-- [ ] **Histórico de cargas previas por ejercicio en el Reproductor**: mostrar la última marca lograda (`"Última vez: 20 kg × 10"`) consultando los `workout_set_logs` previos al abrir un ejercicio.
 - [ ] **Orquestación LLM multi-agente en vivo (`weekly_reviewer` & `strength_progression`)**: invocar estos 2 agentes con Gemini cuando haya `GEMINI_API_KEY` válida para enriquecer resúmenes semanales y mensajes de progresión.
 - [ ] **Prueba E2E visual en emulador / dispositivo real**: correr `kallpatrain-api` + `kallpatrain-mobile` en emulador verificando carga real de `.webp` y flujo completo con Gemini.
 
-### P2 — Retención, Resiliencia, Infraestructura y Auth
-- [ ] **Dockerfile / Producción Backend (`backend/Dockerfile`)**: asegurar inclusión de `alembic/`, `media/exercises/` (o volumen/CDN S3) y `entrypoint.sh` con `alembic upgrade head`.
-- [ ] **CI/CD en GitHub Actions**: workflows automáticos para `pytest`, `flutter analyze && flutter test` y `backoffice` `npm run build`.
+### P2 — Retención, Resiliencia y Auth
 - [ ] **Modo offline y caché `.webp`**: precarga local de la semana activa y cola de sincronización de check-ins sin conexión.
 - [ ] **Recordatorios locales / Push notifications**: alertas según `preferred_training_slot` (`mañana`, `tarde`, `noche`).
 - [ ] **Recuperación de contraseña y OAuth nativo**: flujo `forgot-password` por email y Google / Apple Sign-In.
