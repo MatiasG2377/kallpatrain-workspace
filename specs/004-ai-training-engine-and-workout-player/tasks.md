@@ -1,33 +1,35 @@
-# Tasks & Backlog: Motor IA Semanal, Catálogo 306+ y Reproductor Guiado
+# Plan Maestro y Backlog: `kallpaTrain`
 
 **Spec**: [spec.md](file:///c:/Users/matia/OneDrive/Desktop/kallpaTrain/specs/004-ai-training-engine-and-workout-player/spec.md)
 
 ## Completado (Verificado)
 
-- [x] **Catálogo biomecánico 306 ejercicios**: fuerza pecho/espalda/hombros/brazos/piernas/core, 12 estiramientos por lesión, variaciones en casa/bandas y 22 flujos de movilidad elaborada (`CARs`, flows, distracciones, locomoción) en `backend/app/db/comprehensive_library_data.py` y `seed.py`.
-- [x] **Cobertura 100% HyperFrames `.webp` (`306/306`)**: proyectos en `videos/` renderizados a `24 fps` en `backend/media/exercises/*.webp` y validados con `pytest` (`25 passed`).
-- [x] **Motor IA semanal + Guardrails + Mapa Muscular**: endpoints en `backend/app/routers/plans.py`, `ai_orchestrator.py` y `muscle_progress_service.py`.
-- [x] **App móvil — Shell de 4 tabs (`Hoy`, `Plan`, `Mapa`, `Perfil`)**: navegación principal en `home_screen.dart`, `plan_screen.dart` y `body_progress_screen.dart`.
-- [x] **App móvil — Reproductor guiado (`WorkoutSessionScreen`)**: avance ejercicio por ejercicio, control serie por serie, timer de descanso (`-15s/+15s/Saltar`), encuadre `.webp` sobre figura biomecánica, guía técnica modal, háptica, `Semantics`, touch targets `≥ 44–48dp`, registro local de peso/reps por serie y cierre con RPE/dolor.
-- [x] **App móvil — Personalización con grupos generales**: `Piernas y Glúteos`, `Brazos y Hombros`, `Pecho`, `Espalda`, `Core y Rehab`, `Full Body` en `weekly_customization_screen.dart`.
-- [x] **QA automatizado móvil**: `flutter analyze` (`No issues found!`) y `flutter test` (`15 passed`, incluyendo pruebas a `320×720`).
+- [x] **Catálogo biomecánico 310 ejercicios + 100% `.webp`**: fuerza completa, 12 estiramientos por lesión, variaciones en casa/bandas, 22 flujos de movilidad elaborada (`CARs`, flows, distracciones, locomoción) y 4 variantes de salto de cuerda (`jump-rope-*`).
+- [x] **Piso clínico determinista + Readiness / Veto IA (Sprint 0 + Sprint 1)**: `clinical_rules.py`, `readiness_service.py`, endpoints `/users/me/checkins`, `/users/me/readiness/today`, tarjeta de decisión diaria y alternativa protectora en Flutter.
+- [x] **Equipo Multi-Agente IA (6 agentes sembrados)**: `onboarding_plan_architect`, `readiness_triage`, `clinical_safety_gate`, `run_return_gate`, `strength_progression`, `weekly_reviewer`.
+- [x] **Persistencia de series reales (`workout_set_logs`)**: migración `b2c3d4e5f6a7`, almacenamiento `kg × reps` por serie en `POST /users/me/plan/sessions/{id}/feedback` y envío desde `WorkoutSessionScreen`.
+- [x] **Progresión multi-semana (`Semana 2+`)**: endpoint `POST /users/me/plan/next-week` (`advance_to_next_week`) ajustando volumen y RPE según feedback previo + botón `"Semana N+1"` en `PlanScreen`.
+- [x] **Manejo automático de sesión expirada (`401`)**: interceptor `onUnauthorized` en `ApiClient` conectado a `AuthRepository.logout()`.
+- [x] **App móvil (`Hoy`, `Plan`, `Mapa`, `Perfil`, `WorkoutSessionScreen`)**: reproductor paso a paso, encuadre `.webp`, háptica, `Semantics`, touch targets `≥ 44–48dp`, sin overflows hasta `320px`.
+- [x] **QA automatizado**: `pytest` (`45 passed`), `flutter analyze` (`No issues found!`), `flutter test` (`15 passed`), `backoffice` (`vite build` OK).
 
 ---
 
-## Pendiente por Implementar (Priorizado)
+## Plan Maestro de Lo Que Falta (Priorizado)
 
-### P1 — Funcionalidad Core de Producto
-- [ ] **Persistencia de series reales (`kg × reps`) en Backend**: crear tabla/modelo `workout_set_logs` (UUID, `session_item_id`, `set_number`, `reps_completed`, `weight_kg`, `rpe`) y endpoint para guardar y mostrar el histórico de cargas reales en el reproductor (`"Marca anterior: 20 kg × 10"`).
-- [ ] **Progresión automática multi-semana (Semana 2+)**: generar la siguiente semana usando el feedback real acumulado (`athlete_rpe`, `athlete_pain_level`, `athlete_next_intensity` y series completadas) para subir/bajar `progression_level` o volumen automáticamente.
-- [ ] **Explorador libre de ejercicios en Móvil**: nueva vista o buscador dentro de `Plan` / `Biblioteca` para filtrar y practicar cualquiera de los 306 ejercicios por músculo, equipo o lesión fuera del plan semanal.
-- [ ] **Prueba E2E visual en emulador / dispositivo real**: correr `kallpatrain-api` + `kallpatrain-mobile` en emulador Android/iOS verificando carga real de `.webp`, flujo completo `Onboarding -> Generar Semana (Gemini) -> Reproductor -> Mapa Muscular`.
+### P1 — Experiencia Completa de Producto
+- [ ] **Explorador libre de ejercicios en Móvil (`BibliotecaScreen`)**: buscador y filtros por músculo, equipo, impacto y lesión para consultar los 310 ejercicios y sus `.webp` fuera del plan semanal.
+- [ ] **Histórico de cargas previas por ejercicio en el Reproductor**: mostrar la última marca lograda (`"Última vez: 20 kg × 10"`) consultando los `workout_set_logs` previos al abrir un ejercicio.
+- [ ] **Orquestación LLM multi-agente en vivo (`weekly_reviewer` & `strength_progression`)**: invocar estos 2 agentes con Gemini cuando haya `GEMINI_API_KEY` válida para enriquecer resúmenes semanales y mensajes de progresión.
+- [ ] **Prueba E2E visual en emulador / dispositivo real**: correr `kallpatrain-api` + `kallpatrain-mobile` en emulador verificando carga real de `.webp` y flujo completo con Gemini.
 
-### P2 — Retención, Resiliencia y Auth
-- [ ] **Modo offline de sesión y caché `.webp`**: descargar/cachear localmente los `.webp` de la semana activa y encolar el check-in post-sesión si no hay conexión en el gimnasio.
-- [ ] **Recordatorios locales / Push notifications**: programar alertas según `preferred_training_slot` (`mañana`, `tarde`, `noche`) y días asignados.
-- [ ] **Recuperación de contraseña y OAuth nativo (Google / Apple Sign-In)**: aprovechar `hashed_password` nullable en `users` para login social real y flujo `forgot-password`.
-- [ ] **Adaptividad Tablet / Landscape avanzada**: layouts de 2 columnas en `Hoy`, `Plan` y `WorkoutSessionScreen` cuando `width >= 720dp`.
+### P2 — Retención, Resiliencia, Infraestructura y Auth
+- [ ] **Dockerfile / Producción Backend (`backend/Dockerfile`)**: asegurar inclusión de `alembic/`, `media/exercises/` (o volumen/CDN S3) y `entrypoint.sh` con `alembic upgrade head`.
+- [ ] **CI/CD en GitHub Actions**: workflows automáticos para `pytest`, `flutter analyze && flutter test` y `backoffice` `npm run build`.
+- [ ] **Modo offline y caché `.webp`**: precarga local de la semana activa y cola de sincronización de check-ins sin conexión.
+- [ ] **Recordatorios locales / Push notifications**: alertas según `preferred_training_slot` (`mañana`, `tarde`, `noche`).
+- [ ] **Recuperación de contraseña y OAuth nativo**: flujo `forgot-password` por email y Google / Apple Sign-In.
+- [ ] **Adaptividad Tablet / Landscape avanzada**: layouts de 2 columnas cuando `width >= 720dp`.
 
-### P3 — Ecosistema e Infraestructura
-- [ ] **Integración con Wearables / Salud**: sincronización bidireccional con Health Connect (Android), Apple HealthKit (iOS) y Strava/Garmin para importar sesiones de running automáticamente.
-- [ ] **Storage CDN/S3 para media `.webp` y CI/CD**: servir `media/exercises/*.webp` desde object storage/CDN en producción y configurar GitHub Actions (`pytest`, `flutter analyze && flutter test`, `backoffice` build).
+### P3 — Ecosistema
+- [ ] **Integración con Wearables / Salud**: Health Connect (Android), Apple HealthKit (iOS) y Strava/Garmin.
