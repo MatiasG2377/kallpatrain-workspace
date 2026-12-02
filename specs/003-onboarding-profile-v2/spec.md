@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-27
 
-**Status**: Draft
+**Status**: Implemented (2026-12-01)
 
 **Input**: Auditoría completa de brechas de datos, mejoras de experiencia por pasos y hoja de ruta priorizada manteniendo la aplicación enfocada en su funcionamiento propio sólido (sin integraciones externas ni LLM todavía, dejando la base lista para la futura tabla de ejercicios e integración IA).
 

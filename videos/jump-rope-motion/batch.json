@@ -1,0 +1,42 @@
+[
+  {
+    "name": "jump-rope-basic-bounce",
+    "variant": "basic_bounce",
+    "title": "Salto de cuerda básico",
+    "variantLabel": "CUERDA · IMPACTO MODERADO",
+    "targetMuscle": "PANTORRILLAS · SÓLEO · CARDIO",
+    "cue": "Despega 2-3 cm en puntas con muñecas rápidas y codos pegados",
+    "painLimit": "120 rpm",
+    "difficulty": "PRINCIPIANTE"
+  },
+  {
+    "name": "jump-rope-boxer-step",
+    "variant": "boxer_step",
+    "title": "Salto paso de boxeador",
+    "variantLabel": "CUERDA · ALTERNO",
+    "targetMuscle": "SÓLEO · COORDINACIÓN · AERÓBICO",
+    "cue": "Alterna el peso pie a pie con micro-rebote fluido y talones suaves",
+    "painLimit": "135 rpm",
+    "difficulty": "INTERMEDIO"
+  },
+  {
+    "name": "jump-rope-high-knees",
+    "variant": "high_knees",
+    "title": "Salto rodillas altas HIIT",
+    "variantLabel": "CUERDA · IMPACTO ALTO",
+    "targetMuscle": "PANTORRILLAS · CUÁDRICEPS · HIIT",
+    "cue": "Eleva rodillas rápido al frente con torso erguido y apoyo reactivo",
+    "painLimit": "155 rpm",
+    "difficulty": "INTERMEDIO"
+  },
+  {
+    "name": "jump-rope-double-unders",
+    "variant": "double_unders",
+    "title": "Double Unders con cuerda",
+    "variantLabel": "CUERDA · POTENCIA",
+    "targetMuscle": "POTENCIA ELÁSTICA · PANTORRILLAS",
+    "cue": "Salto vertical limpio y doble giro rápido desde muñecas",
+    "painLimit": "2x GIRO",
+    "difficulty": "AVANZADO"
+  }
+]
